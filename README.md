@@ -257,10 +257,10 @@ For other hosting platforms (GitHub Pages, Netlify, Vercel, etc.):
 - 💬 **Live Chat**: Available via Tawk.to widget on the website
 
 **Expertise:**
-- Laravel (94%), PHP (92%), React.js (95%), Node.js (88%), PostgreSQL (85%)
-- WordPress & Elementor Pro (90%)
-- Python (82%), AI/ML Integration (78%)
-- UI/UX Design (85%)
+- Laravel (94%), PHP (92%), React.js (95%), JavaScript (92%)
+- Node.js (88%), WordPress & Elementor Pro (90%)
+- MySQL (90%), PostgreSQL (88%)
+- Docker (84%), Python (82%), AI/ML Integration (80%), UI/UX Design (85%)
 
 ## 📄 License
 

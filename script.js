@@ -128,11 +128,13 @@ const skills = [
   { name: "PHP", level: 92, color: "bg-purple-500" },
   { name: "React.js", level: 95, color: "bg-blue-500" },
   { name: "JavaScript", level: 92, color: "bg-yellow-500" },
-  { name: "WordPress", level: 90, color: "bg-indigo-500" },
   { name: "Node.js", level: 88, color: "bg-emerald-500" },
-  { name: "PostgreSQL", level: 85, color: "bg-green-500" },
+  { name: "WordPress", level: 90, color: "bg-indigo-500" },
+  { name: "MySQL", level: 90, color: "bg-amber-500" },
+  { name: "PostgreSQL", level: 88, color: "bg-green-500" },
+  { name: "Docker", level: 84, color: "bg-sky-500" },
   { name: "Python", level: 82, color: "bg-red-500" },
-  { name: "AI/ML", level: 78, color: "bg-purple-500" },
+  { name: "AI/ML", level: 80, color: "bg-purple-500" },
   { name: "UI/UX", level: 85, color: "bg-pink-500" }
 ];
 
