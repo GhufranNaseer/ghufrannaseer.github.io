@@ -124,6 +124,8 @@ const services = [
 ];
 
 const skills = [
+  { name: "Laravel", level: 94, color: "bg-red-500" },
+  { name: "PHP", level: 92, color: "bg-purple-500" },
   { name: "React.js", level: 95, color: "bg-blue-500" },
   { name: "JavaScript", level: 92, color: "bg-yellow-500" },
   { name: "WordPress", level: 90, color: "bg-indigo-500" },
