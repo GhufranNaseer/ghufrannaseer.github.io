@@ -109,46 +109,50 @@
         <div class="header-container">
             <div class="header-content">
                 <div class="logo" data-testid="header-logo">
-                    <a href="../../index.html" style="text-decoration:none; color:inherit;">Muhammad Ghufran</a>
+                    <a href="../../index.html" class="logo-link">
+                        <span class="logo-mark" aria-hidden="true">MG</span>
+                        <span class="logo-text">Muhammad Ghufran</span>
+                    </a>
                 </div>
-                <nav class="nav-desktop">
-                    <a href="../../index.html#services">Professional Services</a>
-                    <a href="../../index.html#about">About Muhammad</a>
-                    <a href="../../index.html#projects">Featured Projects</a>
+                <nav class="nav-desktop" aria-label="Primary">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
                     <a href="../../blog/">Articles</a>
-                    <a href="../../index.html#testimonials">Client Reviews</a>
-                    <a href="../../index.html#contact">Get In Touch</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
+                    <a href="../../index.html#contact">Contact</a>
                 </nav>
                 <div class="header-actions">
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                         <i data-lucide="sun" class="sun-icon"></i>
                         <i data-lucide="moon" class="moon-icon"></i>
                     </button>
                     <a href="../../index.html#contact" class="btn-primary header-cta" style="text-decoration:none;">
-                        Get Quote
+                        Discuss Project
                     </a>
-                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
                         <i data-lucide="menu" class="menu-icon"></i>
                         <i data-lucide="x" class="close-icon"></i>
                     </button>
                 </div>
             </div>
             <div class="mobile-menu" id="mobile-menu">
-                <nav class="mobile-nav">
-                    <a href="../../index.html#services">Services</a>
-                    <a href="../../index.html#about">About</a>
-                    <a href="../../index.html#projects">Projects</a>
+                <nav class="mobile-nav" aria-label="Mobile">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
                     <a href="../../blog/">Articles</a>
-                    <a href="../../index.html#testimonials">Testimonials</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
                     <a href="../../index.html#contact">Contact</a>
                     <div class="mobile-theme-toggle">
-                        <button class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+                        <span class="mobile-theme-label">Theme</span>
+                        <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
                             <i data-lucide="sun" class="sun-icon"></i>
                             <i data-lucide="moon" class="moon-icon"></i>
                         </button>
                     </div>
                     <a href="../../index.html#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
-                        Get Quote
+                        Discuss Your Project
                     </a>
                 </nav>
             </div>
@@ -232,15 +236,29 @@ spec:
                 <span class="blog-tag-chip">#Kubernetes</span><span class="blog-tag-chip">#GitOps</span><span class="blog-tag-chip">#Progressive Delivery</span><span class="blog-tag-chip">#Site Reliability</span>
             </div>
 
+            <aside class="blog-cta-box">
+                <h2 class="blog-cta-title">Need a Custom Laravel System, CRM, or API Integration?</h2>
+                <p class="blog-cta-desc">I help businesses replace spreadsheets, customize management platforms, and connect payment or workflow APIs reliably, with starting scopes from $500.</p>
+                <div class="blog-cta-actions">
+                    <a href="../../index.html#contact" class="btn-primary" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                    <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20Laravel%20or%20business%20system%20project." target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </aside>
+
             <aside class="blog-author-box">
                 <div class="blog-author-avatar">MG</div>
                 <div class="blog-author-info">
                     <div class="blog-author-name">Muhammad Ghufran Naseer</div>
-                    <p class="blog-author-bio">Full Stack Developer &amp; AI Integration Specialist building scalable web systems, backend APIs, DevOps pipelines, and production-grade software.</p>
+                    <p class="blog-author-bio">Laravel Developer specializing in custom business management systems, CRM/PMS/EMS platforms, registration portals, and API integrations.</p>
                     <div class="blog-author-links">
+                        <a href="../../index.html#projects">Case Studies</a>
                         <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="../../index.html#contact">Work With Me</a>
+                        <a href="../../index.html#contact">Discuss Project</a>
                     </div>
                 </div>
             </aside>
@@ -271,16 +289,16 @@ spec:
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="footer-name">Muhammad Ghufran</div>
-                    <p class="footer-tagline">Full Stack Developer &amp; AI Integration Specialist</p>
-                    <p class="footer-description">Building modern web applications, scalable backends, and production engineering workflows.</p>
+                    <div class="footer-name">Muhammad Ghufran Naseer</div>
+                    <p class="footer-tagline">Laravel Developer | Custom Business Systems, CRM &amp; API Integrations</p>
+                    <p class="footer-description">Building and customizing reliable Laravel business platforms, registration portals, and API integrations.</p>
                 </div>
                 <div class="footer-links">
                     <h4 class="footer-links-title">Quick Links</h4>
                     <div class="footer-links-list">
-                        <a href="../../index.html#services">Services</a>
-                        <a href="../../index.html#about">About</a>
-                        <a href="../../index.html#projects">Projects</a>
+                        <a href="../../index.html#services">Services &amp; Pricing</a>
+                        <a href="../../index.html#about">Capabilities</a>
+                        <a href="../../index.html#projects">Case Studies</a>
                         <a href="../../blog/">Articles</a>
                         <a href="../../index.html#contact">Contact</a>
                     </div>
@@ -292,6 +310,10 @@ spec:
                             <i data-lucide="mail"></i>
                             Email
                         </a>
+                        <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="message-circle"></i>
+                            WhatsApp
+                        </a>
                         <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">
                             <i data-lucide="linkedin"></i>
                             LinkedIn
@@ -299,6 +321,10 @@ spec:
                         <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">
                             <i data-lucide="github"></i>
                             GitHub
+                        </a>
+                        <a href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener noreferrer" class="footer-profile-btn">
+                            <i data-lucide="download"></i>
+                            Download Profile
                         </a>
                     </div>
                 </div>
@@ -310,6 +336,30 @@ spec:
     </footer>
     <script>
         (function () {
+            const ANALYTICS_CONFIG = {
+                CLOUDFLARE_TOKEN: '',
+                GA4_MEASUREMENT_ID: ''
+            };
+
+            if (ANALYTICS_CONFIG.CLOUDFLARE_TOKEN) {
+                const cf = document.createElement('script');
+                cf.defer = true;
+                cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+                cf.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS_CONFIG.CLOUDFLARE_TOKEN }));
+                document.head.appendChild(cf);
+            }
+
+            if (ANALYTICS_CONFIG.GA4_MEASUREMENT_ID) {
+                const ga = document.createElement('script');
+                ga.async = true;
+                ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_CONFIG.GA4_MEASUREMENT_ID);
+                document.head.appendChild(ga);
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
+            }
+
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.body.className = savedTheme + '-theme';
 
@@ -354,6 +404,17 @@ spec:
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
+        })();
+    </script>
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/68d839db5028ac194d1f8a3c/1j66a4168';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
         })();
     </script>
 </body>
