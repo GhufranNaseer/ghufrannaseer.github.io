@@ -900,14 +900,13 @@ img {
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--muted-foreground);
-  margin-bottom: 1.25rem;
-  flex-grow: 1;
+  margin-bottom: 1.125rem;
 }
 
 .service-features {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1.25rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -928,9 +927,10 @@ img {
 
 .service-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
   padding-top: 1rem;
   margin-bottom: 1rem;
   border-top: 1px solid var(--border);
@@ -938,19 +938,24 @@ img {
 
 .service-price {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.1875rem, 1.05rem + 0.35vw, 1.375rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--foreground);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .service-timeline {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--muted-foreground);
   background-color: var(--secondary);
-  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.65rem;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
 }
 
 .service-card .btn-primary {
@@ -2455,3 +2460,358 @@ a.contact-value:hover {
     background: Highlight;
   }
 }
+
+/* ============================================================
+   Portfolio Transformation Additions (Pricing, Capabilities, Filters, Form, Blog CTA)
+   ============================================================ */
+.stats-card .stat-value {
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+
+.service-badge-muted {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.service-scope-note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.8rem;
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .service-scope-note {
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.pricing-guide {
+  margin-top: 2.5rem;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.pricing-guide-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-guide-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.pricing-guide-subtitle {
+  font-size: 0.925rem;
+  color: var(--muted-foreground);
+  max-width: 66ch;
+}
+
+.pricing-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.9rem;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-table th {
+  background-color: var(--muted);
+  color: var(--foreground);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pricing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pricing-amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Proven Production Capabilities Grid */
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.capability-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.capability-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.capability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.capability-tag {
+  background-color: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Case Studies Filter Tabs & Neutral Placeholders */
+.projects-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.project-filter-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-filter-btn:hover,
+.project-filter-btn.active {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.project-placeholder,
+.modal-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, var(--muted) 0%, var(--secondary) 100%);
+  color: var(--muted-foreground);
+}
+
+.modal-placeholder {
+  min-height: 16rem;
+}
+
+.project-placeholder svg,
+.modal-placeholder svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.65rem;
+}
+
+.project-placeholder-title,
+.modal-placeholder-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.3rem;
+}
+
+.project-placeholder-sub,
+.modal-placeholder-sub {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  max-width: 34ch;
+}
+
+/* Modal Action Button */
+.modal-cta-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Responsive Two-Column Form Rows & Select Styling */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-group select {
+  width: 100%;
+  min-block-size: 2.875rem;
+  padding: 0.75rem 0.9375rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-group select:user-invalid {
+  border-color: var(--destructive);
+}
+
+.required-mark {
+  color: var(--destructive);
+}
+
+.optional-label {
+  font-weight: 400;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Blog Article B2B Lead CTA Banner */
+.blog-cta-box {
+  margin-top: 2.25rem;
+  padding: 1.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--primary-border);
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.blog-cta-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.blog-cta-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  margin-bottom: 1.15rem;
+}
+
+.blog-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-connect-list a.footer-profile-btn {
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  min-block-size: 2.35rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--footer-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-connect-list a.footer-profile-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-1px);
+}
+
+.contact-value-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.contact-value-secondary {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
