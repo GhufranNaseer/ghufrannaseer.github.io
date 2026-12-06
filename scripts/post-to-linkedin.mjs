@@ -140,7 +140,9 @@ async function uploadImageToLinkedIn(token, personUrn, pngPath, versions) {
 
 function buildCommentary(linkedinPost, blogUrl) {
   const base = (linkedinPost || '').trim();
-  const linkBlock = `\n\nRead the full technical deep dive:\n${blogUrl}`;
+  const separator = blogUrl.includes('?') ? '&' : '?';
+  const trackedUrl = `${blogUrl}${separator}utm_source=linkedin&utm_medium=social&utm_campaign=weekly_blog`;
+  const linkBlock = `\n\nRead the full technical deep dive:\n${trackedUrl}`;
 
   // Insert the link right before trailing hashtags if hashtags are at the end
   const hashtagMatch = base.match(/(\n+#[A-Za-z0-9_]+(?:\s+#[A-Za-z0-9_]+)*)\s*$/);

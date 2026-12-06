@@ -19,44 +19,28 @@ import { buildAllBlogPages } from './build-blog.mjs';
 
 const TOPIC_PILLARS = [
   {
-    category: 'Full Stack Engineering',
-    focus: 'Laravel, PHP, React, JavaScript, REST/GraphQL APIs, state synchronization, form concurrency, local-vs-production environment mismatches',
+    category: 'Custom Laravel Systems',
+    focus: 'Replacing manual Excel spreadsheets with custom Laravel portals, role-based access control, audit trails, and automated approvals for SMEs',
   },
   {
-    category: 'Enterprise Systems & Automation',
-    focus: 'ERP/PMS data integrity, inventory reconciliation, idempotent approval workflows, audit trails, background queues on constrained servers',
+    category: 'CRM & Workflow Management',
+    focus: 'When businesses outgrow off-the-shelf CRMs, customizing PMS/Worksuite platforms vs building from scratch, lead intake pipelines, and reporting exports',
   },
   {
-    category: 'AI Integration & Agents',
-    focus: 'Production RAG reliability, structured output validation, AI agent failure modes beyond demos, tool-call guardrails, latency and fallback routing',
+    category: 'Registration & Operations Portals',
+    focus: 'Multi-role registration forms, vendor onboarding workflows, validation rules, Excel/PDF exports, and preventing duplicate or lost inquiries',
   },
   {
-    category: 'DevOps & Production Infrastructure',
-    focus: 'Docker resource limits, VPS hosting constraints, reverse proxies, zero-downtime deployments, CI/CD failure gates, environment drift',
+    category: 'API & Payment Integrations',
+    focus: 'Connecting Stripe, PayPal, QuickBooks, Twilio SMS, Slack, and email systems reliably so billing and notifications never silently fail',
   },
   {
-    category: 'Database Architecture & Recovery',
-    focus: 'PostgreSQL/MySQL indexing and execution plans, locking & race conditions, backup verification vs actual disaster recovery, safe schema migrations',
+    category: 'Application Maintenance & Upgrades',
+    focus: 'Diagnosing slow Laravel applications, fixing queue/scheduler failures, upgrading PHP/Laravel safely, and adding features without costly full rewrites',
   },
   {
-    category: 'Web Performance & Scalability',
-    focus: 'Core Web Vitals (LCP, INP, CLS), N+1 query bottlenecks, caching invalidation traps, payload budgeting, main-thread blocking diagnosis',
-  },
-  {
-    category: 'Software Architecture & Multi-Tenancy',
-    focus: 'Multi-tenant data isolation, modular monolith vs microservices trade-offs, boundary contracts, event-driven decoupling, failure containment',
-  },
-  {
-    category: 'WordPress Engineering & Migrations',
-    focus: 'Zero-downtime WordPress migrations, Elementor/plugin performance bloat, database serialization pitfalls, security hardening, headless trade-offs',
-  },
-  {
-    category: 'API Integrations & Security',
-    focus: 'Debugging flaky third-party APIs, webhook signature verification & replay protection, OAuth/JWT rotation, rate-limit backoff, SSRF/IDOR prevention',
-  },
-  {
-    category: 'Engineering Workflows & Maintainability',
-    focus: 'Managing changing requirements, legacy code refactoring without rewrites, regression testing strategies, observability and post-incident debugging',
+    category: 'WordPress & WooCommerce Business Sites',
+    focus: 'Improving WooCommerce and WordPress page speed with LiteSpeed Cache, clean custom themes vs heavy page builders, and technical SEO readiness',
   },
 ];
 
@@ -249,28 +233,29 @@ function buildArticlePrompt({ pillar, existingPosts, todayIso }) {
     .map((p, i) => `${i + 1}. [${p.category || 'General'}] ${p.title} — ${(p.excerpt || '').slice(0, 110)}`)
     .join('\n');
 
-  return `You are a pragmatic Senior Full Stack & Systems Engineer writing an original technical article for Muhammad Ghufran Naseer's engineering portfolio (${todayIso}).
+  return `You are a pragmatic Senior Laravel & Business Systems Engineer writing an original, practical article for business owners, operations leads, and technical decision-makers on Muhammad Ghufran Naseer's portfolio (${todayIso}).
 
 SUGGESTED DOMAIN PILLAR: ${pillar.category}
 RELEVANT FOCUS AREAS: ${pillar.focus}
-(You may also bridge across adjacent domains or emerging real-world engineering challenges when it produces a stronger, non-overlapping problem.)
+(Keep the content accessible to founders and managers evaluating custom business software, while remaining technically accurate for engineering leads.)
 
 EXISTING PUBLISHED ARTICLES — ANALYZE CAREFULLY & DO NOT OVERLAP OR REWORD THESE TOPICS:
 ${existingSummary || '(none yet)'}
 
 CONTENT STRATEGY & TOPIC SELECTION:
-1. Choose a specific, practical, real-world engineering problem that software engineers, technical founders, or engineering teams actually encounter in production (for example: why systems pass locally yet fail in production, inventory/ledger drift under concurrency, backup vs verified recovery, multi-tenant data boundary leaks, third-party webhook failure handling, background jobs on constrained VPS infrastructure, WordPress migration/serialization pitfalls, or why AI agents break outside simple demos). Do NOT copy those exact titles — invent a fresh, specific angle not already covered above.
-2. NEVER write generic "What is X?" or "Introduction to X" beginner tutorials or repetitive SEO fluff.
-3. Demonstrate genuine engineering judgment:
-   - Diagnose root causes and failure modes.
-   - Explain the architecture, implementation approach, and trade-offs.
-   - Include realistic, accurate code, SQL, or configuration snippets in <pre><code> where they genuinely clarify the fix.
-   - Highlight common anti-patterns and operational considerations (security, concurrency, performance, observability, maintainability) naturally where relevant — do NOT force identical boilerplate headings into every post.
+1. Choose a specific, practical business software problem that SMEs and growing teams face (for example: outgrowing spreadsheets in vendor/visitor tracking, deciding between customizing an existing PMS like Worksuite vs building custom modules, preventing missed payment/QuickBooks sync events, designing multi-role registration portals, or improving slow WooCommerce/Laravel applications incrementally). Do NOT copy those exact titles — invent a fresh, specific angle not already covered above.
+2. NEVER write generic "What is X?" beginner tutorials or abstract hype.
+3. Demonstrate genuine business + engineering judgment:
+   - Explain the operational cost of the problem in plain business terms.
+   - Explain the practical architecture, scope trade-offs (MVP vs full platform), and reliable implementation approach.
+   - Include short, accurate Laravel/SQL/architecture examples in <pre><code> only where they clearly illustrate reliability.
+   - Highlight maintainability, security, and ROI/cost-control considerations naturally.
 
-STRICT AUTHENTICITY & CREDIBILITY RULES:
-- NO hype, buzzwords ("revolutionary", "game-changing"), or generic AI-sounding filler.
-- NEVER invent fake client stories, fabricated company names, or made-up benchmark numbers (e.g., do not claim "cut latency by 83% for a Fortune 500 client").
-- Do not claim unimplemented personal experience; frame insights from sound engineering principles, documented platform behavior, and anonymized real-world architectural patterns.
+STRICT AUTHENTICITY & CONFIDENTIALITY RULES:
+- NO hype, buzzwords ("revolutionary", "game-changing"), em dashes ("—"), or generic AI-sounding filler.
+- NEVER invent fake client stories, fabricated company names, or made-up benchmark numbers (e.g., do not claim "cut latency by 83% for a client").
+- NEVER mention any real client names, exhibition names, or private project domains. Keep all examples strictly anonymized and principle-based.
+- Do not claim unimplemented personal experience; frame insights from sound engineering principles and anonymized patterns.
 
 HTML & LINKEDIN FORMAT RULES:
 - Use ONLY semantic HTML tags in "contentHtml": <h2>, <h3>, <p>, <ul>, <ol>, <li>, <strong>, <code>, <pre><code>, <blockquote>, and <div class="table-wrap"><table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table></div>.

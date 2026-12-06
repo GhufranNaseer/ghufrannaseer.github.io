@@ -33,46 +33,50 @@ function renderHeader(basePath) {
         <div class="header-container">
             <div class="header-content">
                 <div class="logo" data-testid="header-logo">
-                    <a href="${basePath}index.html" style="text-decoration:none; color:inherit;">${AUTHOR_SHORT}</a>
+                    <a href="${basePath}index.html" class="logo-link">
+                        <span class="logo-mark" aria-hidden="true">MG</span>
+                        <span class="logo-text">${AUTHOR_SHORT}</span>
+                    </a>
                 </div>
-                <nav class="nav-desktop">
-                    <a href="${basePath}index.html#services">Professional Services</a>
-                    <a href="${basePath}index.html#about">About Muhammad</a>
-                    <a href="${basePath}index.html#projects">Featured Projects</a>
+                <nav class="nav-desktop" aria-label="Primary">
+                    <a href="${basePath}index.html#services">Services &amp; Pricing</a>
+                    <a href="${basePath}index.html#about">Capabilities</a>
+                    <a href="${basePath}index.html#projects">Case Studies</a>
                     <a href="${basePath}blog/">Articles</a>
-                    <a href="${basePath}index.html#testimonials">Client Reviews</a>
-                    <a href="${basePath}index.html#contact">Get In Touch</a>
+                    <a href="${basePath}index.html#testimonials">How I Work</a>
+                    <a href="${basePath}index.html#contact">Contact</a>
                 </nav>
                 <div class="header-actions">
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                         <i data-lucide="sun" class="sun-icon"></i>
                         <i data-lucide="moon" class="moon-icon"></i>
                     </button>
                     <a href="${basePath}index.html#contact" class="btn-primary header-cta" style="text-decoration:none;">
-                        Get Quote
+                        Discuss Project
                     </a>
-                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
                         <i data-lucide="menu" class="menu-icon"></i>
                         <i data-lucide="x" class="close-icon"></i>
                     </button>
                 </div>
             </div>
             <div class="mobile-menu" id="mobile-menu">
-                <nav class="mobile-nav">
-                    <a href="${basePath}index.html#services">Services</a>
-                    <a href="${basePath}index.html#about">About</a>
-                    <a href="${basePath}index.html#projects">Projects</a>
+                <nav class="mobile-nav" aria-label="Mobile">
+                    <a href="${basePath}index.html#services">Services &amp; Pricing</a>
+                    <a href="${basePath}index.html#about">Capabilities</a>
+                    <a href="${basePath}index.html#projects">Case Studies</a>
                     <a href="${basePath}blog/">Articles</a>
-                    <a href="${basePath}index.html#testimonials">Testimonials</a>
+                    <a href="${basePath}index.html#testimonials">How I Work</a>
                     <a href="${basePath}index.html#contact">Contact</a>
                     <div class="mobile-theme-toggle">
-                        <button class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+                        <span class="mobile-theme-label">Theme</span>
+                        <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
                             <i data-lucide="sun" class="sun-icon"></i>
                             <i data-lucide="moon" class="moon-icon"></i>
                         </button>
                     </div>
                     <a href="${basePath}index.html#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
-                        Get Quote
+                        Discuss Your Project
                     </a>
                 </nav>
             </div>
@@ -86,16 +90,16 @@ function renderFooter(basePath) {
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="footer-name">${AUTHOR_SHORT}</div>
-                    <p class="footer-tagline">Full Stack Developer &amp; AI Integration Specialist</p>
-                    <p class="footer-description">Building modern web applications, scalable backends, and production engineering workflows.</p>
+                    <div class="footer-name">${AUTHOR_NAME}</div>
+                    <p class="footer-tagline">Laravel Developer | Custom Business Systems, CRM &amp; API Integrations</p>
+                    <p class="footer-description">Building and customizing reliable Laravel business platforms, registration portals, and API integrations.</p>
                 </div>
                 <div class="footer-links">
                     <h4 class="footer-links-title">Quick Links</h4>
                     <div class="footer-links-list">
-                        <a href="${basePath}index.html#services">Services</a>
-                        <a href="${basePath}index.html#about">About</a>
-                        <a href="${basePath}index.html#projects">Projects</a>
+                        <a href="${basePath}index.html#services">Services &amp; Pricing</a>
+                        <a href="${basePath}index.html#about">Capabilities</a>
+                        <a href="${basePath}index.html#projects">Case Studies</a>
                         <a href="${basePath}blog/">Articles</a>
                         <a href="${basePath}index.html#contact">Contact</a>
                     </div>
@@ -107,6 +111,10 @@ function renderFooter(basePath) {
                             <i data-lucide="mail"></i>
                             Email
                         </a>
+                        <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="message-circle"></i>
+                            WhatsApp
+                        </a>
                         <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">
                             <i data-lucide="linkedin"></i>
                             LinkedIn
@@ -114,6 +122,10 @@ function renderFooter(basePath) {
                         <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">
                             <i data-lucide="github"></i>
                             GitHub
+                        </a>
+                        <a href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener noreferrer" class="footer-profile-btn">
+                            <i data-lucide="download"></i>
+                            Download Profile
                         </a>
                     </div>
                 </div>
@@ -128,6 +140,30 @@ function renderFooter(basePath) {
 function renderPageScript() {
   return `    <script>
         (function () {
+            const ANALYTICS_CONFIG = {
+                CLOUDFLARE_TOKEN: '',
+                GA4_MEASUREMENT_ID: ''
+            };
+
+            if (ANALYTICS_CONFIG.CLOUDFLARE_TOKEN) {
+                const cf = document.createElement('script');
+                cf.defer = true;
+                cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+                cf.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS_CONFIG.CLOUDFLARE_TOKEN }));
+                document.head.appendChild(cf);
+            }
+
+            if (ANALYTICS_CONFIG.GA4_MEASUREMENT_ID) {
+                const ga = document.createElement('script');
+                ga.async = true;
+                ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_CONFIG.GA4_MEASUREMENT_ID);
+                document.head.appendChild(ga);
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
+            }
+
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.body.className = savedTheme + '-theme';
 
@@ -172,6 +208,17 @@ function renderPageScript() {
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
+        })();
+    </script>
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/68d839db5028ac194d1f8a3c/1j66a4168';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
         })();
     </script>`;
 }
@@ -369,15 +416,29 @@ ${post.contentHtml}
                 ${tagsHtml}
             </div>
 
+            <aside class="blog-cta-box">
+                <h2 class="blog-cta-title">Need a Custom Laravel System, CRM, or API Integration?</h2>
+                <p class="blog-cta-desc">I help businesses replace spreadsheets, customize management platforms, and connect payment or workflow APIs reliably, with starting scopes from $500.</p>
+                <div class="blog-cta-actions">
+                    <a href="${basePath}index.html#contact" class="btn-primary" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                    <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20Laravel%20or%20business%20system%20project." target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </aside>
+
             <aside class="blog-author-box">
                 <div class="blog-author-avatar">MG</div>
                 <div class="blog-author-info">
                     <div class="blog-author-name">${AUTHOR_NAME}</div>
-                    <p class="blog-author-bio">Full Stack Developer &amp; AI Integration Specialist building scalable web systems, backend APIs, DevOps pipelines, and production-grade software.</p>
+                    <p class="blog-author-bio">Laravel Developer specializing in custom business management systems, CRM/PMS/EMS platforms, registration portals, and API integrations.</p>
                     <div class="blog-author-links">
+                        <a href="${basePath}index.html#projects">Case Studies</a>
                         <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="${basePath}index.html#contact">Work With Me</a>
+                        <a href="${basePath}index.html#contact">Discuss Project</a>
                     </div>
                 </div>
             </aside>
@@ -452,8 +513,8 @@ function renderArchivePage(posts) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Technical Articles | ${AUTHOR_NAME}`,
-    description: 'Engineering deep dives on Backend Architecture, DevOps, Kubernetes, Cybersecurity, Full Stack Development, and AI Integration.',
+    name: `Business Software & Laravel Articles | ${AUTHOR_NAME}`,
+    description: 'Practical engineering insights on Custom Laravel Systems, CRM & Workflow Automation, API Integrations, and WordPress/WooCommerce Performance.',
     url: canonicalUrl,
     author: {
       '@type': 'Person',
@@ -467,8 +528,8 @@ function renderArchivePage(posts) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Technical Articles &amp; Engineering Blog | ${AUTHOR_NAME}</title>
-    <meta name="description" content="Industrial engineering articles on Backend Architecture, DevOps, Kubernetes, Cybersecurity, React, Node.js, and AI Integration by Muhammad Ghufran Naseer.">
+    <title>Business Software &amp; Laravel Articles | ${AUTHOR_NAME}</title>
+    <meta name="description" content="Practical insights on Custom Laravel Business Applications, CRM/PMS Systems, API &amp; Payment Integrations, and WordPress/WooCommerce by Muhammad Ghufran Naseer.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="${canonicalUrl}">
     <link rel="icon" type="image/png" sizes="32x32" href="${basePath}favicon-32x32.png">
@@ -478,13 +539,13 @@ function renderArchivePage(posts) {
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${AUTHOR_NAME}">
-    <meta property="og:title" content="Technical Articles &amp; Engineering Blog | ${AUTHOR_NAME}">
-    <meta property="og:description" content="Engineering deep dives on Backend Architecture, DevOps, Kubernetes, Cybersecurity, Full Stack, and AI Integration.">
+    <meta property="og:title" content="Business Software &amp; Laravel Articles | ${AUTHOR_NAME}">
+    <meta property="og:description" content="Practical insights on Custom Laravel Business Applications, CRM/PMS Systems, API Integrations, and WordPress/WooCommerce.">
     <meta property="og:url" content="${canonicalUrl}">
     <meta property="og:image" content="${latestImage}">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Technical Articles &amp; Engineering Blog | ${AUTHOR_NAME}">
+    <meta name="twitter:title" content="Business Software &amp; Laravel Articles | ${AUTHOR_NAME}">
     <meta name="twitter:image" content="${latestImage}">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -501,9 +562,9 @@ ${renderHeader(basePath)}
     <main class="blog-archive-main">
         <div class="container">
             <div class="section-header" style="margin-bottom:2rem;">
-                <h1 class="section-title" style="font-size:2.5rem;">Engineering Articles</h1>
+                <h1 class="section-title" style="font-size:2.5rem;">Business Software &amp; Laravel Articles</h1>
                 <p class="section-description">
-                    Deep dives on Backend Architecture, DevOps &amp; Kubernetes, Cybersecurity, Full Stack Development, and AI Integration.
+                    Practical guides on Custom Laravel Business Applications, CRM &amp; Workflow Systems, Payment &amp; API Integrations, and WordPress/WooCommerce Reliability.
                 </p>
             </div>
 
