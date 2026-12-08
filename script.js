@@ -907,17 +907,8 @@ function renderProjects() {
   filtered.forEach(project => {
     const projectCard = createElement('article', 'card project-card');
     projectCard.setAttribute('data-testid', `project-card-${project.id}`);
-    projectCard.setAttribute('tabindex', '0');
-    projectCard.setAttribute('role', 'button');
-    projectCard.setAttribute('aria-label', `View case study details for ${project.title}`);
 
     projectCard.addEventListener('click', () => openProjectModal(project));
-    projectCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openProjectModal(project);
-      }
-    });
 
     const imageContainer = createElement('div', 'project-image-container');
     if (project.image) {
@@ -959,8 +950,14 @@ function renderProjects() {
       projectTech.appendChild(createElement('span', 'tech-tag', `+${project.tech.length - 5} more`));
     }
 
-    const viewButton = createElement('span', 'project-view-button');
+    const viewButton = createElement('button', 'project-view-button');
+    viewButton.type = 'button';
     viewButton.setAttribute('data-testid', `project-view-button-${project.id}`);
+    viewButton.setAttribute('aria-label', `View case study details for ${project.title}`);
+    viewButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openProjectModal(project);
+    });
     viewButton.appendChild(document.createTextNode('View Case Study'));
     viewButton.appendChild(createIcon('arrow-right', 16));
 
