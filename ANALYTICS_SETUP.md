@@ -1,7 +1,8 @@
 # Analytics, Tracking & Lead Verification Setup Guide
 
 ## What Was Fixed Automatically
-1. **Removed Broken Placeholder Beacon:** `index.html` previously loaded `https://static.cloudflareinsights.com/beacon.min.js` with `data-cf-beacon='{"token": "YOUR_TOKEN"}'`. That broken placeholder request has been removed.
+1. **Google Tag / GA4 Installed (`GTM-PH772NX9`):** The official Google tag snippet is installed immediately after `<head>` in `index.html` and in `scripts/build-blog.mjs` (covering `/blog/` and all static article pages).
+2. **Removed Broken Placeholder Beacon:** `index.html` previously loaded `https://static.cloudflareinsights.com/beacon.min.js` with `data-cf-beacon='{"token": "YOUR_TOKEN"}'`. That broken placeholder request has been removed.
 2. **Centralized Conditional Analytics Hook:** `script.js` and `scripts/build-blog.mjs` now include an `ANALYTICS_CONFIG` object that **only** loads Cloudflare Web Analytics or Google Analytics 4 when real IDs are provided.
 3. **Custom Event Instrumentation Ready:** `trackPortfolioEvent(eventName, params)` in `script.js` fires clean, non-PII events for:
    - `service_cta_click` (service title & starting price)
