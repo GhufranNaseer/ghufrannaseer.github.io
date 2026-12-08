@@ -674,10 +674,14 @@ img {
 .stats-panel-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--success);
+  color: #065f46;
   background-color: var(--success-soft);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-pill);
+}
+
+[data-theme="dark"] .stats-panel-badge {
+  color: var(--success);
 }
 
 .stats-grid {
