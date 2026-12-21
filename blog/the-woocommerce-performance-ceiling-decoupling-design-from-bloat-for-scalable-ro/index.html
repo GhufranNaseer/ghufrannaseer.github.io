@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2R6EY9P1B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-X2R6EY9P1B');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI | Muhammad Ghufran Naseer</title>
+    <meta name="description" content="Why page builders eventually throttle WooCommerce growth and how to architect a lightweight custom theme strategy coupled with advanced LiteSpeed...">
+    <meta name="keywords" content="WooCommerce speed optimization, page builder performance issues, LiteSpeed Cache configuration, custom WordPress themes for business, Core Web Vitals for eCommerce">
+    <meta name="author" content="Muhammad Ghufran Naseer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://ghufrannaseer.github.io/blog/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro/">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../../favicon.png">
+    <link rel="shortcut icon" type="image/png" href="../../favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+
+    <!-- Open Graph / LinkedIn / Meta -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Muhammad Ghufran Naseer">
+    <meta property="og:title" content="The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI">
+    <meta property="og:description" content="Why page builders eventually throttle WooCommerce growth and how to architect a lightweight custom theme strategy coupled with advanced LiteSpeed...">
+    <meta property="og:url" content="https://ghufrannaseer.github.io/blog/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro/">
+    <meta property="og:image" content="https://ghufrannaseer.github.io/blog/images/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI">
+    <meta property="article:published_time" content="2026-12-21T21:28:48.774Z">
+    <meta property="article:author" content="Muhammad Ghufran Naseer">
+    <meta property="article:section" content="WordPress &amp; WooCommerce Business Sites">
+    <meta property="article:tag" content="WooCommerce">
+    <meta property="article:tag" content="WordPress Performance">
+    <meta property="article:tag" content="LiteSpeed Cache">
+    <meta property="article:tag" content="Technical SEO">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI">
+    <meta name="twitter:description" content="Why page builders eventually throttle WooCommerce growth and how to architect a lightweight custom theme strategy coupled with advanced LiteSpeed...">
+    <meta name="twitter:image" content="https://ghufrannaseer.github.io/blog/images/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro.webp">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="../../styles.css">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://ghufrannaseer.github.io/blog/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro/"
+            },
+            "headline": "The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI",
+            "description": "Why page builders eventually throttle WooCommerce growth and how to architect a lightweight custom theme strategy coupled with advanced LiteSpeed...",
+            "image": [
+                "https://ghufrannaseer.github.io/blog/images/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro.webp"
+            ],
+            "datePublished": "2026-12-21T21:28:48.774Z",
+            "dateModified": "2026-12-21T21:28:48.774Z",
+            "articleSection": "WordPress & WooCommerce Business Sites",
+            "keywords": "WooCommerce speed optimization, page builder performance issues, LiteSpeed Cache configuration, custom WordPress themes for business, Core Web Vitals for eCommerce",
+            "author": {
+                "@type": "Person",
+                "name": "Muhammad Ghufran Naseer",
+                "url": "https://ghufrannaseer.github.io",
+                "sameAs": [
+                    "https://github.com/GhufranNaseer",
+                    "https://www.linkedin.com/in/ghufran-naseer/"
+                ]
+            },
+            "publisher": {
+                "@type": "Person",
+                "name": "Muhammad Ghufran Naseer",
+                "url": "https://ghufrannaseer.github.io"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://ghufrannaseer.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Articles",
+                    "item": "https://ghufrannaseer.github.io/blog/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI",
+                    "item": "https://ghufrannaseer.github.io/blog/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro/"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+</head>
+<body class="light-theme">
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo" data-testid="header-logo">
+                    <a href="../../index.html" class="logo-link">
+                        <span class="logo-mark" aria-hidden="true">MG</span>
+                        <span class="logo-text">Muhammad Ghufran</span>
+                    </a>
+                </div>
+                <nav class="nav-desktop" aria-label="Primary">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
+                    <a href="../../blog/">Articles</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
+                    <a href="../../index.html#contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    <a href="../../index.html#contact" class="btn-primary header-cta" style="text-decoration:none;">
+                        Discuss Project
+                    </a>
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        <i data-lucide="menu" class="menu-icon"></i>
+                        <i data-lucide="x" class="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobile-menu">
+                <nav class="mobile-nav" aria-label="Mobile">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
+                    <a href="../../blog/">Articles</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
+                    <a href="../../index.html#contact">Contact</a>
+                    <div class="mobile-theme-toggle">
+                        <span class="mobile-theme-label">Theme</span>
+                        <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+                            <i data-lucide="sun" class="sun-icon"></i>
+                            <i data-lucide="moon" class="moon-icon"></i>
+                        </button>
+                    </div>
+                    <a href="../../index.html#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="blog-article-main">
+        <article class="blog-article-container" itemscope itemtype="https://schema.org/BlogPosting">
+            <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <a href="../../blog/">Articles</a>
+                <span>/</span>
+                <span>WordPress &amp; WooCommerce Business Sites</span>
+            </nav>
+
+            <header class="blog-article-header">
+                <div class="blog-article-meta">
+                    <span class="blog-category-badge">WordPress &amp; WooCommerce Business Sites</span>
+                    <span class="blog-meta-item">
+                        <i data-lucide="calendar"></i>
+                        <time datetime="2026-12-21T21:28:48.774Z" itemprop="datePublished">December 22, 2026</time>
+                    </span>
+                    <span class="blog-meta-item">
+                        <i data-lucide="clock"></i>
+                        <span>5 min read</span>
+                    </span>
+                    <span class="blog-meta-item" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                        <i data-lucide="user"></i>
+                        <span itemprop="name">Muhammad Ghufran Naseer</span>
+                    </span>
+                </div>
+
+                <h1 class="blog-article-title" itemprop="headline">The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI</h1>
+                <p class="blog-article-subtitle" itemprop="description">Why page builders eventually throttle WooCommerce growth and how to architect a lightweight custom theme strategy coupled with advanced LiteSpeed optimization.</p>
+
+                <div class="blog-share-bar">
+                    <span class="blog-share-label">Share:</span>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fghufrannaseer.github.io%2Fblog%2Fthe-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro%2F" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on LinkedIn">
+                        <i data-lucide="linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fghufrannaseer.github.io%2Fblog%2Fthe-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro%2F&text=The%20WooCommerce%20Performance%20Ceiling%3A%20Decoupling%20Design%20from%20Bloat%20for%20Scalable%20ROI" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on X">
+                        <i data-lucide="share-2"></i> X / Twitter
+                    </a>
+                    <button type="button" id="copy-link-btn" class="blog-share-btn">
+                        <i data-lucide="link"></i> <span class="copy-label">Copy Link</span>
+                    </button>
+                </div>
+
+                <figure class="blog-cover-figure">
+                    <img src="../../blog/images/the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro.webp" alt="The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI" class="blog-cover-img" itemprop="image">
+                </figure>
+            </header>
+
+            <div class="blog-prose" itemprop="articleBody">
+<p>For many business owners, the journey into eCommerce begins with convenience. Platforms like Elementor, Divi, or Beaver Builder allow teams to launch a WooCommerce store without a heavy upfront engineering investment. However, as the product catalog grows and traffic scales, many businesses hit an invisible wall. This is the WooCommerce Performance Ceiling: a point where the very tools that enabled a fast launch become the primary bottleneck for conversion and search engine rankings.</p><h2>The Bloat Tax: Why Page Builders Degrade Over Time</h2><p>Page builders operate by wrapping content in deep layers of nested HTML. A simple product description that should require three lines of code often ends up wrapped in fifteen levels of <code>&lt;div&gt;</code> tags. In the engineering world, this is known as excessive DOM depth. When a browser attempts to render these pages, it must calculate the style and layout for every single node. For a mobile user on a 4G connection, this results in a high Interaction to Next Paint (INP) score and a sluggish user experience.</p><p>Furthermore, these builders are designed to be all-encompassing. To ensure every possible design widget works, they often load massive CSS and JavaScript libraries on every page, regardless of whether those features are actually in use. This "all-in-one" approach is the antithesis of a high-performance environment. As you scale to thousands of SKUs, the database queries required to parse these complex layout configurations begin to lag, leading to slower Time to First Byte (TTFB) metrics.</p><h2>The Custom Theme Alternative: Engineering for Speed</h2><p>Pragmatic engineering suggests that for a business-critical application, the design should be a thin layer over the data, not a heavy framework that dictates it. Transitioning to a custom, lightweight theme (often built on frameworks like Underscores or using the Timber library for Twig-based templating) allows the developer to ship only the code that is necessary.</p><p>In a custom architecture, we prioritize the Critical CSS path. This means the browser receives the exact styles needed to render the above-the-fold content immediately, while secondary styles load asynchronously. The difference in performance is measurable: a typical builder-based product page might load 1.5MB of assets, whereas a custom-coded equivalent can often achieve the same visual result with less than 200KB.</p><h2>Surgical Optimization with LiteSpeed Cache</h2><p>Once the theme is lean, the next step is optimizing the delivery layer. For businesses running on LiteSpeed servers, the LiteSpeed Cache (LSCache) plugin is more than just a simple file cacher. It is a sophisticated optimization engine that, when configured correctly, can handle the unique challenges of dynamic eCommerce data.</p><h3>The Challenge of Dynamic Content</h3><p>The primary difficulty with caching WooCommerce is the cart and user session data. If you cache the entire page, one user might see another user's cart items. Many developers solve this by excluding WooCommerce pages from the cache entirely, which destroys performance. The professional approach is to use ESI (Edge Side Includes).</p><p>ESI allows us to "hole-punch" the cache. We can cache 99% of the product page as a static HTML file on the server, while leaving a small dynamic hole for the cart fragment or user-specific greeting. When the server delivers the page, LiteSpeed stitches these pieces together at the edge. This provides the speed of a static site with the functionality of a dynamic store.</p><pre><code>// Example: Defining an ESI block for a custom header fragment
+if (defined('LSCWP_V')) {
+    echo "&lt;!-- [esi custom_header_fragment ttl='3600'] --&gt;";
+} else {
+    get_template_part('parts/header-fragment');
+}</code></pre><h2>Technical SEO and Core Web Vitals</h2><p>By 2026, Google’s ranking algorithms have shifted even more heavily toward user experience metrics. Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS) are no longer just technical suggestions; they are direct contributors to your Cost Per Acquisition (CPA). A store that shifts its layout as images load or takes three seconds to show the primary product image will see a higher bounce rate and lower organic visibility.</p><p>A custom theme allows for explicit image dimension definitions and modern formats like WebP or AVIF by default. It also enables the use of "Guest Mode" and "Guest Optimization" in LiteSpeed, which serves a highly optimized, stripped-down version of the site to first-time visitors and search engine crawlers, ensuring the best possible first impression for both humans and bots.</p><h2>The ROI of Architectural Migration</h2><p>Deciding to move away from a familiar page builder is a business decision, not just a technical one. The transition involves a higher initial development cost, but the long-term ROI is found in three areas:</p><ul><li><strong>Lower Infrastructure Costs:</strong> Leaner sites require less CPU and RAM, allowing you to handle more concurrent users on the same server hardware.</li><li><strong>Higher Conversion Rates:</strong> Every 100ms reduction in load time has a documented correlation with increased checkout completions.</li><li><strong>Maintainability:</strong> Custom themes built on standard WordPress practices are easier to debug and less likely to break during core updates compared to complex, proprietary builders.</li></ul><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Page Builder Approach</th><th>Custom Engineering Approach</th></tr></thead><tbody><tr><td>DOM Complexity</td><td>High (15+ levels)</td><td>Low (3-5 levels)</td></tr><tr><td>Asset Loading</td><td>Monolithic (Load everything)</td><td>Granular (Load on demand)</td></tr><tr><td>Caching Strategy</td><td>Whole-page (Often disabled)</td><td>Edge Side Includes (ESI)</td></tr><tr><td>SEO Readiness</td><td>Plugin-dependent</td><td>Native / Schema-integrated</td></tr><tr><td>Scaling Potential</td><td>Limited by server overhead</td><td>High (Horizontal & Vertical)</td></tr></tbody></table></div><h2>Conclusion: A Roadmap for Growth</h2><p>If your WooCommerce store is struggling with load times despite having a high-performance VPS, the issue is likely architectural. The transition from a page builder to a custom-engineered theme is the single most effective way to break through the performance ceiling. By combining a lightweight frontend with surgical LiteSpeed caching and a focus on Core Web Vitals, you create a foundation that doesn't just look good, but performs as a high-revenue business asset. The goal is to stop fighting your tools and start using an architecture that works in your favor.</p>
+            </div>
+
+            <div class="blog-tags-footer">
+                <span class="blog-tag-chip">#WooCommerce</span><span class="blog-tag-chip">#WordPress Performance</span><span class="blog-tag-chip">#LiteSpeed Cache</span><span class="blog-tag-chip">#Technical SEO</span>
+            </div>
+
+            <aside class="blog-cta-box">
+                <h2 class="blog-cta-title">Need a Custom Laravel System, CRM, or API Integration?</h2>
+                <p class="blog-cta-desc">I help businesses replace spreadsheets, customize management platforms, and connect payment or workflow APIs reliably, with starting scopes from $500.</p>
+                <div class="blog-cta-actions">
+                    <a href="../../index.html#contact" class="btn-primary" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                    <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20Laravel%20or%20business%20system%20project." target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </aside>
+
+            <aside class="blog-author-box">
+                <div class="blog-author-avatar">MG</div>
+                <div class="blog-author-info">
+                    <div class="blog-author-name">Muhammad Ghufran Naseer</div>
+                    <p class="blog-author-bio">Laravel Developer specializing in custom business management systems, CRM/PMS/EMS platforms, registration portals, and API integrations.</p>
+                    <div class="blog-author-links">
+                        <a href="../../index.html#projects">Case Studies</a>
+                        <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="../../index.html#contact">Discuss Project</a>
+                    </div>
+                </div>
+            </aside>
+
+            <nav class="blog-prev-next" aria-label="Article navigation">
+                <div></div>
+<a href="../architecting-multi-role-onboarding-beyond-simple-registration-forms/" class="blog-nav-card blog-nav-card-right">
+            <span class="blog-nav-dir">Older Article <i data-lucide="arrow-right"></i></span>
+            <span class="blog-nav-title">Architecting Multi-Role Onboarding: Beyond Simple Registration Forms</span>
+         </a>
+            </nav>
+
+            <div class="blog-back-row">
+                <a href="../../blog/" class="btn-outline" style="text-decoration:none;">
+                    <i data-lucide="arrow-left"></i> All Articles
+                </a>
+                <a href="../../index.html#blogs" class="btn-primary" style="text-decoration:none;">
+                    Back to Portfolio
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-name">Muhammad Ghufran Naseer</div>
+                    <p class="footer-tagline">Laravel Developer | Custom Business Systems, CRM &amp; API Integrations</p>
+                    <p class="footer-description">Building and customizing reliable Laravel business platforms, registration portals, and API integrations.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-links-title">Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="../../index.html#services">Services &amp; Pricing</a>
+                        <a href="../../index.html#about">Capabilities</a>
+                        <a href="../../index.html#projects">Case Studies</a>
+                        <a href="../../blog/">Articles</a>
+                        <a href="../../index.html#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-connect">
+                    <h4 class="footer-connect-title">Connect</h4>
+                    <div class="footer-connect-list">
+                        <a href="mailto:me.ghufrannaseer@gmail.com">
+                            <i data-lucide="mail"></i>
+                            Email
+                        </a>
+                        <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="message-circle"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener noreferrer" class="footer-profile-btn">
+                            <i data-lucide="download"></i>
+                            Download Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Muhammad Ghufran Naseer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            const ANALYTICS_CONFIG = {
+                CLOUDFLARE_TOKEN: '',
+                GA4_MEASUREMENT_ID: ''
+            };
+
+            if (ANALYTICS_CONFIG.CLOUDFLARE_TOKEN) {
+                const cf = document.createElement('script');
+                cf.defer = true;
+                cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+                cf.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS_CONFIG.CLOUDFLARE_TOKEN }));
+                document.head.appendChild(cf);
+            }
+
+            if (ANALYTICS_CONFIG.GA4_MEASUREMENT_ID) {
+                const ga = document.createElement('script');
+                ga.async = true;
+                ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_CONFIG.GA4_MEASUREMENT_ID);
+                document.head.appendChild(ga);
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
+            }
+
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.className = savedTheme + '-theme';
+
+            document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const isDark = document.body.classList.contains('dark-theme');
+                    const next = isDark ? 'light' : 'dark';
+                    document.body.className = next + '-theme';
+                    localStorage.setItem('theme', next);
+                });
+            });
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('active');
+                    mobileBtn.classList.toggle('active');
+                });
+                mobileMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.remove('active');
+                        mobileBtn.classList.remove('active');
+                    });
+                });
+            }
+
+            const copyBtn = document.getElementById('copy-link-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(window.location.href).then(function () {
+                        const label = copyBtn.querySelector('.copy-label');
+                        if (label) {
+                            const prev = label.textContent;
+                            label.textContent = 'Copied!';
+                            setTimeout(function () { label.textContent = prev; }, 2000);
+                        }
+                    });
+                });
+            }
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        })();
+    </script>
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/68d839db5028ac194d1f8a3c/1j66a4168';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+</body>
+</html>
