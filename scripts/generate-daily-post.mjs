@@ -355,7 +355,57 @@ Return strictly valid JSON:
 }`;
 }
 
-async function designTopicVisual(apiKey, article) {
+function pickCoverLayout(article, recentPosts = []) {
+  const text = `${article.title || ''} ${article.category || ''} ${article.excerpt || ''}`.toLowerCase();
+  const lastLayout = recentPosts[0]?.coverLayout || '';
+
+  let preferred = 'bento-grid';
+  if (/(env|config|laravel|php|code|query|eloquent|cache|api|webhook)/.test(text)) {
+    preferred = 'editorial-code';
+  } else if (/(migration|security|tenant|lock|drift|vs|race|zero-downtime)/.test(text)) {
+    preferred = 'blueprint-comparison';
+  } else if (/(onboarding|workflow|pipeline|architecture|state|queue|docker|vps)/.test(text)) {
+    preferred = 'custom-svg';
+  }
+
+  const allLayouts = ['editorial-code', 'blueprint-comparison', 'bento-grid', 'custom-svg'];
+  if (preferred === lastLayout) {
+    const idx = allLayouts.indexOf(preferred);
+    return allLayouts[(idx + 1) % allLayouts.length];
+  }
+  return preferred;
+}
+
+async function designTopicVisual(apiKey, article, recentPosts = []) {
+  const layout = pickCoverLayout(article, recentPosts);
+  article.coverLayout = layout;
+
+  if (layout === 'editorial-code') {
+    return {
+      layout: 'editorial-code',
+      category: article.category,
+      title: article.title,
+      subtitle: article.excerpt,
+      readTime: article.readTime || '5 min read',
+    };
+  }
+  if (layout === 'blueprint-comparison') {
+    return {
+      layout: 'blueprint-comparison',
+      category: article.category,
+      title: article.title,
+      readTime: article.readTime || '5 min read',
+    };
+  }
+  if (layout === 'bento-grid') {
+    return {
+      layout: 'bento-grid',
+      category: article.category,
+      title: article.title,
+      readTime: article.readTime || '5 min read',
+    };
+  }
+
   try {
     const visualSpec = await callGeminiJson(apiKey, buildVisualArchitectPrompt(article), 0.55);
     const cleanedSvg = sanitizeSvgMarkup(visualSpec?.svgMarkup || '');

@@ -385,7 +385,123 @@ export async function launchCoverBrowser() {
   return chromium.launch(launchOpts);
 }
 
+function buildEditorialCodeHtml(spec) {
+  const title = escapeHtml(spec.title || 'Engineering Deep Dive');
+  const subtitle = escapeHtml(spec.subtitle || '');
+  const category = escapeHtml(spec.category || 'LARAVEL & SYSTEMS');
+  const badCode = escapeHtml(spec.badCode || "// Naive approach\n$val = env('APP_KEY');");
+  const goodCode = escapeHtml(spec.goodCode || "// Production pattern\n$val = config('app.key');");
+  const readTime = escapeHtml(spec.readTime || '5 min read');
+
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    body { width: 1200px; height: 630px; background: #FAF9F6; color: #0F172A; display: flex; flex-direction: column; justify-content: space-between; padding: 54px 64px; border: 1px solid #E2E8F0; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand { font-size: 15px; font-weight: 600; color: #64748B; }
+    .main { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    h1 { font-size: 42px; line-height: 1.14; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 16px; }
+    .sub { font-size: 19px; line-height: 1.5; color: #475569; }
+    .code-card { background: #0F172A; color: #E2E8F0; border-radius: 16px; padding: 26px 28px; box-shadow: 0 20px 40px rgba(15,23,42,0.12); font-family: "Fira Code", Consolas, monospace; font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+    .dots { display: flex; gap: 8px; margin-bottom: 16px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .r { background: #EF4444; } .y { background: #F59E0B; } .g { background: #10B981; }
+    .bad { color: #FCA5A5; opacity: 0.85; margin-bottom: 14px; }
+    .good { color: #6EE7B7; }
+    .footer { display: flex; justify-content: space-between; font-size: 15px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 18px; }
+  </style></head><body>
+    <div class="top"><span class="tag">${category}</span><span class="brand">ghufrannaseer.github.io</span></div>
+    <div class="main">
+      <div><h1>${title}</h1><p class="sub">${subtitle}</p></div>
+      <div class="code-card">
+        <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+        <div class="bad">${badCode}</div>
+        <div class="good">${goodCode}</div>
+      </div>
+    </div>
+    <div class="footer"><span>Muhammad Ghufran Naseer • Engineering Notes</span><span>${readTime}</span></div>
+  </body></html>`;
+}
+
+function buildBlueprintComparisonHtml(spec) {
+  const title = escapeHtml(spec.title || 'Production Architecture Pattern');
+  const category = escapeHtml(spec.category || 'SYSTEM ARCHITECTURE');
+  const badTitle = escapeHtml(spec.badTitle || 'Naive Approach');
+  const goodTitle = escapeHtml(spec.goodTitle || 'Resilient Pattern');
+  const badPoints = (spec.badPoints || ['Tightly coupled logic', 'Silent failure risk', 'Hard to scale']).slice(0, 3);
+  const goodPoints = (spec.goodPoints || ['Decoupled boundaries', 'Idempotent retries', 'Observable & safe']).slice(0, 3);
+  const readTime = escapeHtml(spec.readTime || '5 min read');
+
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    body { width: 1200px; height: 630px; background-color: #FFFFFF; background-image: linear-gradient(#F1F5F9 1px, transparent 1px), linear-gradient(90deg, #F1F5F9 1px, transparent 1px); background-size: 28px 28px; color: #0F172A; display: flex; flex-direction: column; justify-content: space-between; padding: 50px 64px; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .brand { font-size: 15px; font-weight: 600; color: #64748B; }
+    h1 { font-size: 38px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 12px 0 24px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .box { background: #FFFFFF; border-radius: 16px; padding: 26px 28px; border: 1.5px solid #E2E8F0; box-shadow: 0 8px 24px rgba(15,23,42,0.04); }
+    .bad { border-top: 5px solid #EF4444; }
+    .good { border-top: 5px solid #10B981; }
+    .btitle { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #334155; line-height: 1.4; }
+    .footer { display: flex; justify-content: space-between; font-size: 15px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 16px; }
+  </style></head><body>
+    <div class="top"><span class="tag">${category}</span><span class="brand">ghufrannaseer.github.io</span></div>
+    <div>
+      <h1>${title}</h1>
+      <div class="cols">
+        <div class="box bad"><div class="btitle" style="color:#B91C1C;">✕ ${badTitle}</div><ul>${badPoints.map(p => `<li>• ${escapeHtml(p)}</li>`).join('')}</ul></div>
+        <div class="box good"><div class="btitle" style="color:#047857;">✓ ${goodTitle}</div><ul>${goodPoints.map(p => `<li>• ${escapeHtml(p)}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+    <div class="footer"><span>Muhammad Ghufran Naseer • Engineering Notes</span><span>${readTime}</span></div>
+  </body></html>`;
+}
+
+function buildBentoGridHtml(spec) {
+  const title = escapeHtml(spec.title || 'Engineering Architecture Summary');
+  const category = escapeHtml(spec.category || 'BUSINESS SYSTEMS');
+  const tiles = (spec.tiles || [
+    { label: '1. The Problem', text: 'Manual workflows and fragmented state.' },
+    { label: '2. Core Pattern', text: 'Atomic transactions and idempotent retries.' },
+    { label: '3. Key Stack', text: 'Laravel • MySQL • Queues • REST APIs.' },
+    { label: '4. Outcome', text: 'Reliable, auditable production operations.' },
+  ]).slice(0, 4);
+  const readTime = escapeHtml(spec.readTime || '5 min read');
+
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    body { width: 1200px; height: 630px; background: #F8FAFC; color: #0F172A; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 60px; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .tag { background: #FFF7ED; color: #B45309; border: 1px solid #FED7AA; padding: 7px 15px; border-radius: 999px; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+    .brand { font-size: 15px; color: #64748B; font-weight: 600; }
+    h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 22px; line-height: 1.15; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .tile { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px 24px; }
+    .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #2563EB; margin-bottom: 6px; }
+    .v { font-size: 17px; font-weight: 600; color: #1E293B; line-height: 1.4; }
+    .footer { display: flex; justify-content: space-between; font-size: 14px; color: #64748B; }
+  </style></head><body>
+    <div class="top"><span class="tag">${category}</span><span class="brand">ghufrannaseer.github.io</span></div>
+    <div>
+      <h1>${title}</h1>
+      <div class="grid">${tiles.map(t => `<div class="tile"><div class="k">${escapeHtml(t.label)}</div><div class="v">${escapeHtml(t.text)}</div></div>`).join('')}</div>
+    </div>
+    <div class="footer"><span>Muhammad Ghufran Naseer • Engineering Notes</span><span>${readTime}</span></div>
+  </body></html>`;
+}
+
 function buildHtmlForSpec(coverSpec) {
+  if (coverSpec?.layout === 'editorial-code') {
+    return { html: buildEditorialCodeHtml(coverSpec), isCustomSvg: false };
+  }
+  if (coverSpec?.layout === 'blueprint-comparison') {
+    return { html: buildBlueprintComparisonHtml(coverSpec), isCustomSvg: false };
+  }
+  if (coverSpec?.layout === 'bento-grid') {
+    return { html: buildBentoGridHtml(coverSpec), isCustomSvg: false };
+  }
   if (coverSpec?.svgMarkup) {
     const customHtml = buildCustomSvgHtml(coverSpec);
     if (customHtml) return { html: customHtml, isCustomSvg: true };
