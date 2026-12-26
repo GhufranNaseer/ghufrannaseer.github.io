@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pecan &amp; Pour Coffee | East Austin, TX (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for an Austin coffee shop: build your drink and watch the cup fill, order ahead for pickup, see how busy it is, collect stamps, and buy beans.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/coffee">
+<meta name="theme-color" content="#FBF4E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232A1A12'/%3E%3Cpath d='M16 26h28v10a14 14 0 0 1-28 0z' fill='%23FBF4E6'/%3E%3Cpath d='M44 29h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23FBF4E6' stroke-width='4'/%3E%3Cpath d='M24 12c-3 4 3 6 0 10M32 12c-3 4 3 6 0 10' fill='none' stroke='%23E0673A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/coffee">
+<meta property="og:title" content="Pecan & Pour Coffee | East Austin (demo)">
+<meta property="og:description" content="Build your drink and watch the cup fill, order ahead, see how busy it is right now. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/coffee.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/coffee.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Pecan & Pour Coffee (demo)","url":"https://ghufrannaseer.github.io/coffee","image":"https://ghufrannaseer.github.io/assets/og/coffee.jpg","description":"Demo website for a coffee shop in Austin, Texas, with a live drink builder, order-ahead pickup, a how-busy-is-it chart, a loyalty stamp card and a coffee bean shop.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"}}
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#FBF4E6}
+:root{
+  --paper:#FBF4E6;--paper2:#F4E9D4;--card:#FFFBF2;--ink:#2A1A12;--ink2:#4A3426;--muted:#7C6655;
+  --blue:#3D5BA9;--blue-l:#DCE4F5;--terra:#E0673A;--terra-l:#FBDCCB;--butter:#F7D27C;--sage:#8FAE8B;--line:rgba(42,26,18,.14);
+  --serif:"Young Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--hand:"Caveat",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;background-image:var(--grain)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.04;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.hand{font-family:var(--hand);font-weight:700}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .25s,background .25s,box-shadow .25s;white-space:nowrap;border:2px solid var(--ink)}
+.btn svg{width:19px;height:19px}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--terra)}
+.btn-ink:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--terra)}
+.btn-ink:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terra)}
+.btn-line{background:var(--card)}
+.btn-line:hover{background:var(--butter)}
+.btn-terra{background:var(--terra);color:#fff;border-color:var(--terra)}
+.btn-terra:hover{background:#C9552B;border-color:#C9552B}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(251,244,230,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:box-shadow .3s}
+.header.on{box-shadow:0 1px 0 var(--line)}
+.header .wrap{display:flex;align-items:center;gap:26px;height:76px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:42px;height:42px}
+.logo b{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15.5px}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23E0673A' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:0;transition:opacity .2s}
+.nav a:hover::after{opacity:1}
+.status{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--paper2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.on{background:#E3EEDD;color:#3F6B3A}.status.on::before{background:#4E9A45}
+.header .btn{height:46px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:40px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .note{font-family:var(--hand);font-size:28px;color:var(--terra);transform:rotate(-3deg);display:inline-block}
+.hero h1{font-size:clamp(42px,5.5vw,76px);margin:10px 0 24px}
+.hero h1 em{font-style:normal;color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.hero h1 em path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lead{font-size:19px;color:var(--ink2);max-width:470px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.facts span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;background:var(--card)}
+.collage{position:relative;height:560px}
+.pol{position:absolute;background:#fff;padding:12px 12px 44px;border-radius:4px;box-shadow:0 22px 40px -22px rgba(42,26,18,.55),0 2px 6px rgba(42,26,18,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pol img{width:100%;height:100%;object-fit:cover;background:var(--paper2)}
+.pol span{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-family:var(--hand);font-size:24px;color:var(--ink2)}
+.pol.p1{width:330px;height:380px;left:28%;top:20px;transform:rotate(-4deg);z-index:4}
+.pol.p2{width:230px;height:250px;right:0;top:0;transform:rotate(6deg);z-index:1}
+.pol.p3{width:240px;height:260px;left:0;bottom:0;transform:rotate(5deg);z-index:3}
+.pol.p4{width:220px;height:230px;right:4%;bottom:10px;transform:rotate(-7deg);z-index:3}
+.collage:hover .pol.p1{transform:rotate(-2deg) translateY(-6px)}
+.steam{position:absolute;left:48%;top:-6px;width:80px;height:90px;z-index:4;pointer-events:none}
+.steam path{fill:none;stroke:rgba(42,26,18,.28);stroke-width:4;stroke-linecap:round;animation:steam 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:-1.1s}.steam path:nth-child(3){animation-delay:-2.1s}
+@keyframes steam{0%{transform:translateY(16px);opacity:0}40%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.badge{position:absolute;right:4%;top:52%;width:128px;height:128px;z-index:5;animation:spin 16s linear infinite}
+.badge text{font-family:var(--sans);font-weight:700;font-size:13.4px;letter-spacing:.2em;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-c{position:absolute;right:calc(4% + 34px);top:calc(52% + 34px);width:60px;height:60px;border-radius:50%;background:var(--terra);display:grid;place-items:center;z-index:6;color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.badge-c svg{width:28px;height:28px}
+
+/* wave divider */
+.wave{display:block;width:100%;height:38px}
+
+/* sections */
+.sec{padding:110px 0;position:relative}
+.head{max-width:640px;margin-bottom:50px}
+.head.c{margin-left:auto;margin-right:auto;text-align:center}
+.head .hand{font-size:30px;color:var(--terra);display:inline-block;transform:rotate(-2deg)}
+.head h2{font-size:clamp(40px,5vw,66px);margin-top:4px}
+.head p{color:var(--ink2);font-size:18px;margin-top:16px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* builder */
+.build{background:var(--ink);color:var(--paper)}
+.build .head p{color:#D9C9B6}
+.bgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.85fr);gap:24px;align-items:start}
+.cupbox{position:sticky;top:100px;background:radial-gradient(circle at 50% 70%,#3A271B,#2A1A12 70%);border:1.5px solid rgba(251,244,230,.14);border-radius:28px;padding:20px 20px 24px;text-align:center}
+.cupbox svg{width:100%;max-width:320px;margin:0 auto;display:block}
+.cup-g{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.ice{transition:opacity .4s}
+.steam2 path{fill:none;stroke:rgba(251,244,230,.45);stroke-width:5;stroke-linecap:round;animation:steam 3s ease-in-out infinite}
+.steam2 path:nth-child(2){animation-delay:-1s}.steam2 path:nth-child(3){animation-delay:-2s}
+.cupname{font-family:var(--serif);font-size:30px;margin-top:4px}
+.cupsub{color:#C8B7A2;font-size:14.5px}
+.opts{display:grid;gap:22px}
+.og h4{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C8B7A2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid rgba(251,244,230,.25);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14.5px;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.chip:hover{border-color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.chip em{font-style:normal;opacity:.6;font-weight:500;margin-left:4px}
+.chip:active{transform:scale(.95)}
+.bag{background:var(--paper);color:var(--ink);border-radius:24px;padding:24px;position:sticky;top:100px}
+.bag h3{font-size:30px;display:flex;justify-content:space-between;align-items:baseline}
+.bag h3 small{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.now{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.now b{font-family:var(--serif);font-weight:400;font-size:28px}
+.now small{display:block;font-size:13px;color:var(--muted)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:220px;overflow:auto}
+.items li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:start;font-size:14.5px;padding-bottom:10px;border-bottom:1px solid var(--line);animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(14px)}}
+.items li small{display:block;color:var(--muted);font-size:12.5px}
+.items li button{width:24px;height:24px;border-radius:50%;background:var(--paper2);font-size:15px;line-height:24px}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:10px 0}
+.pick{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.pick button{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:8px 6px;font-weight:700;font-size:13.5px;transition:background .2s,color .2s}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0}
+.tot b{font-family:var(--serif);font-weight:400;font-size:38px}
+.bag input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;margin-bottom:10px}
+.bag input:focus{outline:0;border-color:var(--blue)}
+.bag .btn{width:100%}
+.bag .fine{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.done{display:none;text-align:center;padding:10px 0}
+.done.on{display:block;animation:slidein .4s ease}
+.done .tk{display:inline-block;font-family:var(--serif);font-size:54px;background:var(--butter);border-radius:16px;padding:6px 22px;transform:rotate(-3deg);margin:6px 0 12px}
+.done p{font-size:15px;color:var(--ink2)}
+.done .demo{margin-top:12px;font-size:12.5px;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:10px}
+.price-pop{display:inline-block;transition:transform .25s}
+.price-pop.bump{transform:scale(1.15)}
+
+/* menu */
+.mtabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{padding:10px 18px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.diet{display:flex;gap:8px;flex-wrap:wrap}
+.diet label{position:relative;cursor:pointer}
+.diet input{position:absolute;opacity:0}
+.diet span{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--paper2);font-size:13.5px;font-weight:700;transition:background .2s,color .2s}
+.diet input:checked+span{background:var(--sage);color:#fff}
+.diet input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;animation:slidein .4s ease both}
+.mc:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 40px -26px rgba(42,26,18,.5)}
+.mc figure{margin:0;aspect-ratio:4/3;background:var(--paper2);overflow:hidden}
+.mc figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.mc:hover figure img{transform:scale(1.06)}
+.mc div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mc h3{font-size:23px;display:flex;justify-content:space-between;gap:10px}
+.mc h3 span{font-family:var(--sans);font-weight:700;font-size:17px;color:var(--terra)}
+.mc p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags i{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:#E3EEDD;color:#3F6B3A}
+.nomatch{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+
+/* busy */
+.busy{background:var(--blue);color:#fff;overflow:hidden}
+.busy .head p{color:#DCE4F5}
+.busy .head .hand{color:var(--butter)}
+.bwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.daysel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.daysel button{padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);font-weight:700;font-size:13.5px}
+.daysel button[aria-pressed="true"]{background:#fff;color:var(--blue);border-color:#fff}
+.chart{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;align-items:end;height:240px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:2px}
+.bar{position:relative;background:rgba(255,255,255,.28);border-radius:10px 10px 4px 4px;height:var(--h);transition:height .7s cubic-bezier(.2,.8,.2,1),background .3s}
+.bar:hover{background:rgba(255,255,255,.5)}
+.bar.now{background:var(--butter)}
+.bar.now::after{content:"now";position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-family:var(--hand);font-size:22px;color:var(--butter)}
+.bar.quiet{background:rgba(143,174,139,.85)}
+.hours-x{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;margin-top:8px;font-size:12px;text-align:center;color:#DCE4F5}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:13.5px;color:#DCE4F5;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.work{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);border-radius:24px;padding:26px}
+.work .bnow{font-family:var(--serif);font-size:34px;line-height:1.1}
+.work .bnow small{display:block;font-family:var(--sans);font-size:14px;color:#DCE4F5;margin-bottom:6px}
+.work ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;font-size:15.5px}
+.work li{display:flex;gap:12px;align-items:flex-start}
+.work li svg{width:22px;height:22px;flex:none;color:var(--butter)}
+
+/* stamp */
+.loyal{overflow:hidden}
+.loyal .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.card-l{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:30px;box-shadow:10px 10px 0 var(--terra);transform:rotate(-1.5deg)}
+.card-l h3{font-size:30px;display:flex;justify-content:space-between;align-items:center}
+.card-l h3 small{font-family:var(--hand);font-size:24px;color:var(--terra)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+.st{aspect-ratio:1;border:2px dashed rgba(42,26,18,.3);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);color:var(--muted);font-size:18px;position:relative}
+.st.on{border:0}
+.st.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--terra);transform:rotate(-12deg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19'/%3E%3C/svg%3E");opacity:.92}
+.st.on svg{position:relative;width:60%;height:60%;color:#fff}
+.st.thump{animation:thump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thump{0%{transform:scale(1.8) rotate(20deg);opacity:0}100%{transform:none;opacity:1}}
+.st.free{border-color:var(--blue);color:var(--blue);font-family:var(--hand);font-size:22px}
+.card-l .row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.card-l .row p{font-size:14.5px;color:var(--muted)}
+.unlock{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--butter);font-weight:700;text-align:center}
+.unlock.on{display:block;animation:thump .5s ease}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.perks li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px}
+.perks li b{display:block}
+.perks li span{color:var(--muted);font-size:15px}
+.perks li i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue-l);font-size:20px}
+
+/* beans */
+.beans{background:var(--paper2)}
+.bgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bean{background:var(--card);border-radius:24px;padding:26px;border:1.5px solid var(--line);display:flex;flex-direction:column;transition:transform .35s}
+.bean:hover{transform:translateY(-6px)}
+.bean svg.pk{width:150px;height:190px;margin:0 auto 14px;display:block;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bean:hover svg.pk{transform:rotate(-5deg) scale(1.04)}
+.bean h3{font-size:27px}
+.bean .org{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bean p{color:var(--ink2);font-size:15px;margin:8px 0 14px;flex:1}
+.roast{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.roast i{width:14px;height:14px;border-radius:50%;background:var(--paper2);border:1.5px solid var(--line)}
+.roast i.on{background:#6B3F22;border-color:#6B3F22}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brow b{font-family:var(--serif);font-weight:400;font-size:30px}
+.brow .btn{height:46px;padding:0 18px;font-size:14.5px}
+.sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;font-weight:600;flex-wrap:wrap}
+.switch{position:relative;width:54px;height:30px;border-radius:999px;background:rgba(42,26,18,.2);transition:background .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.switch[aria-checked="true"]{background:var(--sage)}
+.switch[aria-checked="true"]::after{transform:translateX(24px)}
+
+/* events + space */
+.evt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ev{position:relative;border-radius:22px;padding:26px;border:2px solid var(--ink);background:var(--card);transition:transform .3s}
+.ev:nth-child(1){background:var(--terra-l)}.ev:nth-child(2){background:var(--blue-l)}.ev:nth-child(3){background:#E3EEDD}
+.ev:hover{transform:rotate(-1deg) translateY(-4px)}
+.ev .d{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:74px;border-radius:14px;background:var(--ink);color:var(--paper);margin-bottom:16px}
+.ev .d small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--butter)}
+.ev .d b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.ev h3{font-size:26px}
+.ev p{color:var(--ink2);font-size:15.5px;margin-top:8px}
+.ev .t{margin-top:14px;font-weight:700;font-size:14px}
+.space{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr);grid-template-rows:240px 240px;gap:16px;margin-top:60px}
+.space figure{margin:0;border-radius:22px;overflow:hidden;background:var(--paper2);position:relative}
+.space figure:first-child{grid-row:span 2}
+.space img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.space figure:hover img{transform:scale(1.05)}
+.space figcaption{position:absolute;left:14px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 12px;font-family:var(--hand);font-size:21px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rc{background:var(--card);border-radius:22px;padding:26px;border:1.5px solid var(--line);position:relative}
+.rc:nth-child(2){transform:rotate(1deg) translateY(16px)}
+.rc .stars{color:var(--terra);letter-spacing:2px}
+.rc p{margin:12px 0 16px;font-size:16.5px}
+.rc b{display:block}
+.rc small{color:var(--muted);font-size:13.5px}
+.rnote{text-align:center;color:var(--muted);font-size:13.5px;margin-top:40px}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:stretch}
+.vcard{background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:30px}
+.vcard h3{font-size:40px}
+.vcard table{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:16px}
+.vcard td{padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.vcard td:last-child{text-align:right;font-weight:600}
+.vcard tr.today td{color:var(--terra);font-weight:700}
+.vcard .acts{display:flex;flex-wrap:wrap;gap:12px}
+.vmap{position:relative;border-radius:26px;overflow:hidden;border:2px solid var(--ink);min-height:380px;background:#EADFC8}
+.vmap svg{position:absolute;inset:0;width:100%;height:100%}
+.vmap .pin{animation:bob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.vmap text{font-family:var(--sans);font-weight:700;font-size:12px;fill:var(--muted);letter-spacing:.08em}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq .head{position:sticky;top:110px;margin:0}
+.qa{border-bottom:1.5px dashed var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;text-align:left;font-family:var(--serif);font-size:23px}
+.qa button i{font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--sans);font-weight:700;transition:transform .35s,background .3s,color .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--terra);border-color:var(--terra);color:#fff}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 50px 22px 0;color:var(--ink2);font-size:16.5px}
+
+/* footer */
+footer{background:var(--ink);color:#D9C9B6;padding:60px 0 120px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo b{color:var(--paper)}
+footer .logo small{color:#B6A491}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+footer a:hover{color:var(--butter)}
+footer .credit{flex-basis:100%;border-top:1px solid rgba(251,244,230,.15);padding-top:22px;font-size:14px}
+footer .credit a{color:var(--butter)}
+
+
+/* 3D */
+#cup3d{display:none;width:100%;max-width:340px;aspect-ratio:300/380;margin:0 auto;cursor:grab;touch-action:pan-y}
+#cup3d:active{cursor:grabbing}
+.cupbox.is3d #cup3d{display:block}
+.cupbox.is3d>svg{display:none}
+.drag-hint{display:none;position:absolute;top:16px;right:18px;font-family:var(--hand);font-size:20px;color:#C8B7A2}
+.cupbox{position:relative}
+.cupbox.is3d .drag-hint{display:block}
+#beans3d{position:absolute;top:-50px;bottom:-50px;left:-20px;right:-30px;width:calc(100% + 50px);height:calc(100% + 100px);z-index:0;pointer-events:none}
+@media (max-width:700px){#cup3d{max-width:250px}}
+/* mobile bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:8px;border-radius:22px;background:var(--ink);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.on{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:16px;background:rgba(251,244,230,.08);color:var(--paper);font-weight:700;font-size:12.5px}
+.mbar a svg{width:20px;height:20px}
+.mbar a.o{background:var(--butter);color:var(--ink);flex-direction:row;gap:8px;font-size:15px}
+.mbar a.o b{background:var(--terra);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .status{margin-left:auto}
+  .bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bag{grid-column:1/-1;position:static}
+}
+@media (max-width:900px){
+  .hero .wrap,.bwrap,.loyal .wrap,.visit .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .collage{height:470px;max-width:560px;width:100%;margin:10px auto 0}
+  .pol.p1{width:260px;height:320px}.pol.p2{width:190px;height:210px}.pol.p3{width:190px;height:210px}.pol.p4{width:170px;height:180px}
+  .mgrid,.bgr,.evt,.revs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .faq .head{position:static}
+  .space{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .space figure:first-child{grid-column:1/-1;grid-row:auto}
+  .rc:nth-child(2){transform:none}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .header .wrap{height:66px;gap:12px}
+  .header .btn{display:none}
+  .logo b{font-size:21px}.logo svg{width:36px;height:36px}
+  .hero{padding:24px 0 60px}
+  .hero .lead{font-size:17px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .collage{height:400px}
+  .pol{padding:8px 8px 34px}.pol span{font-size:19px;bottom:6px}
+  .pol.p1{width:210px;height:260px;left:24%}.pol.p2{width:150px;height:170px}.pol.p3{width:150px;height:170px}.pol.p4{width:140px;height:150px;right:0}
+  .badge{width:100px;height:100px;right:24%;top:40%}.badge-c{right:calc(24% + 26px);top:calc(40% + 26px);width:48px;height:48px}
+  .sec{padding:80px 0}
+  .head{margin-bottom:34px}
+  .bgrid{grid-template-columns:minmax(0,1fr)}
+  .cupbox{position:static}
+  .cupbox svg{max-width:220px}
+  .mgrid,.bgr,.evt,.revs{grid-template-columns:minmax(0,1fr)}
+  .chart{gap:4px;height:190px}.hours-x{gap:4px;font-size:10.5px}
+  .bar.now::after{font-size:18px;top:-24px}
+  .stamps{gap:8px}
+  .card-l{padding:22px;box-shadow:6px 6px 0 var(--terra)}
+  .space{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:200px}
+  .qa button{font-size:19px}.qa .ans p{padding-right:0}
+  .mbar{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></g></symbol>
+  <symbol id="i-quiet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></g></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.5" rx="2" ry="2.6"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c3 0 6 4 6 6.5 0 2-2 2.5-3 2-1.2-.6-2-.8-3-.8s-1.8.2-3 .8c-1 .5-3 0-3-2C6 15 9 11 12 11z"/></g></symbol>
+  <symbol id="i-bean" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 5.5c3 3 -1 8 3 13"/></g></symbol>
+  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#2A1A12"/><path d="M11 20h22v8a11 11 0 0 1-22 0z" fill="#FBF4E6"/><path d="M33 22h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#FBF4E6" stroke-width="3"/><path d="M17 9c-2.5 3 2.5 5 0 8M23 9c-2.5 3 2.5 5 0 8" fill="none" stroke="#E0673A" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="22" cy="27" rx="4.2" ry="5.4" fill="#8A5530" transform="rotate(25 22 27)"/><path d="M20.4 23.2c2 2 0 5 1.6 7.6" stroke="#FBF4E6" stroke-width="1.2" fill="none"/></symbol>
+</svg>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Pecan and Pour Coffee home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Pecan &amp; Pour</b><small>Coffee · East Austin</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="#order">Order ahead</a><a href="#menu">Menu</a><a href="#busy">How busy</a><a href="#beans">Beans</a><a href="#events">Events</a><a href="#visit">Visit</a></nav>
+    <span class="status" id="status">Checking…</span>
+    <a class="btn btn-ink" href="#order"><svg aria-hidden="true"><use href="#i-bag"/></svg>Order ahead</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="note">howdy, neighbor ☕</span>
+        <h1>Slow coffee for <em>fast mornings<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 2, 120 20, 180 8 S 270 6, 297 12" fill="none" stroke="#E0673A" stroke-width="6" stroke-linecap="round"/></svg></em>.</h1>
+        <p class="lead">Small-batch espresso, pecan pastries and a patio made for long chats. Build your drink online, skip the line, and pick it up hot.</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#order"><svg aria-hidden="true"><use href="#i-cup"/></svg>Build my drink</a>
+          <a class="btn btn-line" href="#menu">See the menu</a>
+        </div>
+        <div class="facts">
+          <span>🌿 Oat &amp; almond, no fuss</span><span>🐕 Dog-friendly patio</span><span>💻 Fast wifi</span>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <canvas id="beans3d"></canvas>
+        <svg class="steam" viewBox="0 0 80 90"><path d="M20 80c-10-14 10-22 0-36s10-22 0-36"/><path d="M40 80c-10-14 10-22 0-36s10-22 0-36"/><path d="M60 80c-10-14 10-22 0-36s10-22 0-36"/></svg>
+        <figure class="pol p1" style="margin:0"><img src="https://images.unsplash.com/photo-1563311977-d285756282dc?w=700&q=75&auto=format&fit=crop" alt="" width="700" height="850" fetchpriority="high"><span>the house latte</span></figure>
+        <figure class="pol p2" style="margin:0"><img src="https://images.unsplash.com/photo-1599940778173-e276d4acb2bb?w=500&q=70&auto=format&fit=crop" alt="" width="500" height="540"><span>fresh at 7am</span></figure>
+        <figure class="pol p3" style="margin:0"><img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?w=500&q=70&auto=format&fit=crop" alt="" width="500" height="540"><span>Texas = iced</span></figure>
+        <figure class="pol p4" style="margin:0"><img src="https://images.unsplash.com/photo-1599549192669-6baac5d32432?w=500&q=70&auto=format&fit=crop" alt="" width="500" height="520"><span>hi, it's Mia</span></figure>
+        <svg class="badge" viewBox="0 0 128 128"><defs><path id="circ" d="M64 64 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><circle cx="64" cy="64" r="62" fill="#F7D27C"/><text><textPath href="#circ">order ahead · skip the line ·</textPath></text></svg>
+        <span class="badge-c"><svg><use href="#i-bag"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1440 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 V20 C120 0 240 0 360 18 S600 36 720 18 960 0 1080 18 1320 36 1440 18 V38Z" fill="#2A1A12"/></svg>
+
+  <!-- BUILDER / ORDER -->
+  <section class="sec build" id="order" style="padding-top:80px">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">order ahead</span>
+        <h2>Build your drink. Watch it pour.</h2>
+        <p>Pick a drink, size, milk and extras. Add it to your bag, choose a pickup time, and walk straight to the counter.</p>
+      </div>
+      <div class="bgrid">
+        <div class="cupbox" id="cupbox" aria-live="polite">
+          <canvas id="cup3d" aria-hidden="true"></canvas>
+          <p class="drag-hint" aria-hidden="true">↻ drag to spin</p>
+          <svg viewBox="0 0 300 380" role="img" aria-labelledby="cupTitle"><title id="cupTitle">Your drink</title>
+            <defs>
+              <clipPath id="cupIn"><path id="cupPath" d="M68 92 L232 92 L210 338 Q208 350 196 350 L104 350 Q92 350 90 338 Z"/></clipPath>
+              <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+            </defs>
+            <g class="steam2" id="steam2"><path d="M120 70c-10-14 10-22 0-36"/><path d="M150 70c-10-14 10-22 0-36"/><path d="M180 70c-10-14 10-22 0-36"/></g>
+            <ellipse cx="150" cy="356" rx="96" ry="10" fill="#000" opacity=".35"/>
+            <g class="cup-g" id="cupG" style="transform-origin:150px 352px">
+              <rect x="60" y="88" width="180" height="270" fill="rgba(251,244,230,.06)" clip-path="url(#cupIn)"/>
+              <g clip-path="url(#cupIn)" id="layers"></g>
+              <g clip-path="url(#cupIn)" class="ice" id="ice">
+                <rect x="98" y="120" width="44" height="40" rx="8" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.6)" stroke-width="2" transform="rotate(-12 120 140)"/>
+                <rect x="150" y="108" width="44" height="40" rx="8" fill="rgba(255,255,255,.3)" stroke="rgba(255,255,255,.55)" stroke-width="2" transform="rotate(14 172 128)"/>
+                <rect x="118" y="168" width="40" height="38" rx="8" fill="rgba(255,255,255,.28)" stroke="rgba(255,255,255,.5)" stroke-width="2" transform="rotate(8 138 187)"/>
+                <rect x="166" y="178" width="38" height="36" rx="8" fill="rgba(255,255,255,.25)" stroke="rgba(255,255,255,.5)" stroke-width="2" transform="rotate(-10 185 196)"/>
+              </g>
+              <use href="#cupPath" fill="url(#glass)"/>
+              <use href="#cupPath" fill="none" stroke="#FBF4E6" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="60" y="84" width="180" height="12" rx="6" fill="#FBF4E6"/>
+              <line id="straw" x1="186" y1="28" x2="166" y2="330" stroke="#E0673A" stroke-width="10" stroke-linecap="round"/>
+              <g id="sleeve"><path d="M80 196 L220 196 L214 262 L86 262 Z" fill="#C9A27A"/><path d="M80 196 L220 196 L214 262 L86 262 Z" fill="none" stroke="#8A5530" stroke-width="2"/><text x="150" y="236" text-anchor="middle" style="font-family:Young Serif,serif;font-size:20px;fill:#2A1A12">Pecan &amp; Pour</text></g>
+            </g>
+          </svg>
+          <p class="cupname" id="cupName">Latte</p>
+          <p class="cupsub" id="cupSub">16 oz · whole milk · hot</p>
+        </div>
+
+        <div class="opts">
+          <div class="og"><h4>Drink</h4><div class="chips" id="drinks"></div></div>
+          <div class="og"><h4>Size</h4><div class="chips" data-g="size"><button type="button" class="chip" data-v="S" aria-pressed="false">12 oz</button><button type="button" class="chip" data-v="M" aria-pressed="true">16 oz</button><button type="button" class="chip" data-v="L" aria-pressed="false">20 oz <em>+$1</em></button></div></div>
+          <div class="og"><h4>Hot or iced</h4><div class="chips" data-g="temp"><button type="button" class="chip" data-v="hot" aria-pressed="true">☕ Hot</button><button type="button" class="chip" data-v="iced" aria-pressed="false">🧊 Iced</button></div></div>
+          <div class="og" id="milkGroup"><h4>Milk</h4><div class="chips" data-g="milk"><button type="button" class="chip" data-v="whole" aria-pressed="true">Whole</button><button type="button" class="chip" data-v="oat" aria-pressed="false">Oat <em>+75¢</em></button><button type="button" class="chip" data-v="almond" aria-pressed="false">Almond <em>+75¢</em></button><button type="button" class="chip" data-v="none" aria-pressed="false">No milk</button></div></div>
+          <div class="og"><h4>Syrup</h4><div class="chips" data-g="syrup"><button type="button" class="chip" data-v="none" aria-pressed="true">None</button><button type="button" class="chip" data-v="vanilla" aria-pressed="false">Vanilla <em>+75¢</em></button><button type="button" class="chip" data-v="lavender" aria-pressed="false">Honey lavender <em>+75¢</em></button><button type="button" class="chip" data-v="praline" aria-pressed="false">Pecan praline <em>+75¢</em></button></div></div>
+          <div class="og"><h4>Extra shot</h4><div class="chips" data-g="shot"><button type="button" class="chip" data-v="0" aria-pressed="true">No thanks</button><button type="button" class="chip" data-v="1" aria-pressed="false">+1 shot <em>+$1.25</em></button></div></div>
+          <button class="btn btn-terra" type="button" id="addBtn" style="justify-self:start"><svg aria-hidden="true"><use href="#i-bag"/></svg>Add to bag · <span class="price-pop" id="drinkPrice">$5.25</span></button>
+        </div>
+
+        <aside class="bag" id="bag" aria-label="Your order">
+          <div id="bagBody">
+            <h3>Your bag <small id="bagCount">0 items</small></h3>
+            <div class="now"><div><small>Ready in about</small><b id="readyIn">8 min</b></div><span class="hand" style="font-size:22px;color:var(--terra)" id="busyWord">not too busy</span></div>
+            <ul class="items" id="items"></ul>
+            <p class="empty" id="empty">Nothing here yet. Build a drink and add it.</p>
+            <div class="pick" role="group" aria-label="Pickup time"><button type="button" data-p="asap" aria-pressed="true">ASAP</button><button type="button" data-p="15" aria-pressed="false">In 15 min</button><button type="button" data-p="30" aria-pressed="false">In 30 min</button></div>
+            <div class="tot"><span>Total</span><b id="total">$0.00</b></div>
+            <form id="orderForm"><label for="oName" style="position:absolute;left:-9999px">Name for the cup</label><input id="oName" placeholder="Name for the cup" autocomplete="given-name" required><button class="btn btn-ink" type="submit" id="placeBtn" disabled>Place order</button></form>
+            <p class="fine">Pay at pickup or with the app. Demo only.</p>
+          </div>
+          <div class="done" id="done" role="status">
+            <p class="hand" style="font-size:26px;color:var(--terra)">order's in!</p>
+            <div class="tk" id="tk">#A27</div>
+            <p id="doneText"></p>
+            <p class="demo">Demo website: no order was placed. On a live site the barista gets it on the screen and you get a "ready" text.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1440 38" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 38 V20 C120 0 240 0 360 18 S600 36 720 18 960 0 1080 18 1320 36 1440 18 V38Z" fill="#2A1A12"/></svg>
+
+  <!-- MENU -->
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">the menu</span>
+        <h2>Made here, every morning</h2>
+        <p>Pastries come out of the oven at 7am and again at noon. Filter for what you can eat.</p>
+      </div>
+      <div class="mtabs">
+        <div class="tabs" role="tablist" aria-label="Menu"><button type="button" role="tab" aria-selected="true" data-m="coffee">Coffee</button><button type="button" role="tab" aria-selected="false" data-m="cold">Cold &amp; not coffee</button><button type="button" role="tab" aria-selected="false" data-m="bake">Bakery</button><button type="button" role="tab" aria-selected="false" data-m="brunch">Brunch</button></div>
+        <div class="diet" role="group" aria-label="Dietary filters"><label><input type="checkbox" data-d="V"><span>🌱 Vegan</span></label><label><input type="checkbox" data-d="GF"><span>🌾 Gluten-free</span></label><label><input type="checkbox" data-d="DF"><span>🥛 Dairy-free</span></label></div>
+      </div>
+      <div class="mgrid" id="mgrid" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- BUSY -->
+  <section class="sec busy" id="busy">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">for the laptop crowd</span>
+        <h2>How busy is it right now?</h2>
+        <p>Plan your visit. Mid-afternoon is the sweet spot for a quiet table and an outlet.</p>
+      </div>
+      <div class="bwrap">
+        <div class="rv">
+          <div class="daysel" id="daysel" role="group" aria-label="Day"></div>
+          <div class="chart" id="chart" aria-label="How busy by hour"></div>
+          <div class="hours-x" id="hx"></div>
+          <div class="legend"><span><i style="background:var(--butter)"></i>Right now</span><span><i style="background:rgba(143,174,139,.85)"></i>Quiet, good for working</span><span><i style="background:rgba(255,255,255,.28)"></i>Typical</span></div>
+        </div>
+        <div class="work rv">
+          <p class="bnow"><small id="bnowSmall">Right now</small><span id="bnow">Not too busy</span></p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-wifi"/></svg><span><b>Fast wifi</b>, no time limit. Password on your receipt.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-plug"/></svg><span><b>Outlets</b> at the long table and the window bar.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-quiet"/></svg><span><b>Quiet hours</b> weekdays 2–4pm. Calls on the patio, please.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-paw"/></svg><span><b>Dogs welcome</b> on the patio, with a water bowl and treats.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOYALTY -->
+  <section class="sec loyal">
+    <div class="wrap">
+      <div class="rv">
+        <div class="card-l">
+          <h3>Stamp card <small>9th one's free</small></h3>
+          <div class="stamps" id="stamps"></div>
+          <div class="row"><p>Every drink earns a stamp. No app, just your phone number.</p><button class="btn btn-ink" type="button" id="stampBtn" style="height:46px;padding:0 18px;font-size:14.5px">Add a stamp</button></div>
+          <p class="unlock" id="unlock">🎉 Free drink unlocked! Show this at the counter.</p>
+        </div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <span class="hand">regulars club</span>
+          <h2>Come back, get treated</h2>
+        </div>
+        <ul class="perks">
+          <li><i aria-hidden="true">☕</i><div><b>Every 9th drink is free</b><span>Any size, any extras.</span></div></li>
+          <li><i aria-hidden="true">🎂</i><div><b>Birthday pastry on us</b><span>Pick anything from the case.</span></div></li>
+          <li><i aria-hidden="true">🫘</i><div><b>Members save 10% on beans</b><span>Fresh roasted, every two weeks.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEANS -->
+  <section class="sec beans" id="beans">
+    <div class="wrap">
+      <div class="head c">
+        <span class="hand">take it home</span>
+        <h2>Beans, roasted this week</h2>
+        <p>12 oz bags, roasted in small batches every Tuesday. Add a bag to your order or get it delivered.</p>
+      </div>
+      <div class="bgr" id="bgr"></div>
+      <div class="sub">Subscribe &amp; save 10% <button type="button" class="switch" role="switch" aria-checked="false" id="subSw" aria-label="Subscribe and save 10%"></button><span id="subTxt" style="color:var(--muted);font-weight:500">One-time purchase</span></div>
+    </div>
+  </section>
+
+  <!-- EVENTS + SPACE -->
+  <section class="sec" id="events">
+    <div class="wrap">
+      <div class="head">
+        <span class="hand">this week</span>
+        <h2>More than coffee</h2>
+      </div>
+      <div class="evt">
+        <article class="ev rv"><div class="d"><small>Thu</small><b>7pm</b></div><h3>Open mic on the patio</h3><p>Songs, poems, bad jokes. Sign up at the counter, first come first served.</p><p class="t">Free · Thursdays</p></article>
+        <article class="ev rv"><div class="d"><small>Sat</small><b>10am</b></div><h3>Latte art class</h3><p>Steam milk and pour your first heart with our head barista. Six spots.</p><p class="t">$35 · includes 2 drinks</p></article>
+        <article class="ev rv"><div class="d"><small>Sun</small><b>1pm</b></div><h3>Record swap &amp; cold brew</h3><p>Bring vinyl to trade, take home something new. Local DJs on the patio.</p><p class="t">Free · first Sunday</p></article>
+      </div>
+      <div class="space">
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1522126039546-182129aa0b93?w=900&q=70&auto=format&fit=crop" alt="Bright coffee shop with plants and wooden tables" loading="lazy" width="900" height="700"><figcaption>the long table</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1609050471053-8636409f9f5b?w=600&q=70&auto=format&fit=crop" alt="Espresso pouring from the machine" loading="lazy" width="600" height="400"><figcaption>espresso, 18g in</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1630595478342-5b257b95f783?w=600&q=70&auto=format&fit=crop" alt="Barista bagging fresh roasted beans" loading="lazy" width="600" height="400"><figcaption>roast day</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1517701928392-16651ac1e944?w=600&q=70&auto=format&fit=crop" alt="Barista pouring latte art" loading="lazy" width="600" height="400"><figcaption>say hi to Andrés</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1613929231151-d7571591259e?w=600&q=70&auto=format&fit=crop" alt="Fresh croissant" loading="lazy" width="600" height="400"><figcaption>butter. so much butter.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head c"><span class="hand">kind words</span><h2>Neighbors say</h2></div>
+      <div class="revs">
+        <article class="rc rv"><span class="stars" aria-label="5 stars">★★★★★</span><p>I order on my walk over and it's waiting with my name on it. The honey lavender oat latte is my whole personality now.</p><b>Priya K.</b><small>Holly · regular</small></article>
+        <article class="rc rv"><span class="stars" aria-label="5 stars">★★★★★</span><p>The "how busy" chart is genius. I come at 2pm, grab the window outlet and work till close. Wifi never drops.</p><b>Jordan L.</b><small>Remote designer</small></article>
+        <article class="rc rv"><span class="stars" aria-label="5 stars">★★★★★</span><p>Pecan sticky bun on the patio with my dog. Best Saturday ritual in East Austin.</p><b>Marisol & Pepper 🐕</b><small>East Cesar Chavez</small></article>
+      </div>
+      <p class="rnote">Sample reviews for this demo website.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec visit" id="visit" style="padding-top:20px">
+    <div class="wrap">
+      <div class="vcard rv">
+        <span class="hand" style="font-size:26px;color:var(--terra)">come say hi</span>
+        <h3>Hours &amp; spot</h3>
+        <p style="color:var(--ink2);margin-top:8px">East Cesar Chavez St · East Austin, TX. Bike racks out front, free street parking after 6pm.</p>
+        <table id="hoursT"></table>
+        <div class="acts"><a class="btn btn-ink" href="#order"><svg aria-hidden="true"><use href="#i-bag"/></svg>Order ahead</a><a class="btn btn-line" href="tel:+15125550129"><svg aria-hidden="true"><use href="#i-phone"/></svg>(512) 555-0129</a></div>
+      </div>
+      <div class="vmap rv" aria-label="Map showing the café on East Cesar Chavez Street">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="420" fill="#EADFC8"/>
+          <path d="M-20 330 C120 300 200 380 340 340 S520 260 640 300" stroke="#9DBBE0" stroke-width="44" fill="none"/>
+          <g stroke="#FBF4E6" stroke-width="16" stroke-linecap="round"><path d="M-10 120H610M-10 220H610M130 -10V430M300 -10V430M470 -10V430"/></g>
+          <g stroke="#F4E9D4" stroke-width="7"><path d="M-10 70H610M-10 170H610M60 -10V430M215 -10V430M385 -10V430M545 -10V430"/></g>
+          <rect x="400" y="20" width="120" height="80" rx="14" fill="#B9D0A8"/><rect x="20" y="240" width="90" height="60" rx="14" fill="#B9D0A8"/>
+          <text x="330" y="212">E CESAR CHAVEZ ST</text><text x="420" y="64">PARK</text><text x="270" y="390" style="fill:#5C7FAF">LADY BIRD LAKE</text>
+          <g class="pin"><circle cx="300" cy="160" r="30" fill="#E0673A" stroke="#2A1A12" stroke-width="3"/><path d="M286 154h24v6a10 10 0 0 1-20 0z" fill="#FBF4E6"/><path d="M310 156h3a3 3 0 0 1 0 6h-3" stroke="#FBF4E6" stroke-width="2" fill="none"/><path d="M300 190l-10 22h20z" fill="#2A1A12"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" style="background:var(--paper2)">
+    <div class="wrap">
+      <div class="head"><span class="hand">good to know</span><h2>Questions, answered</h2></div>
+      <div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you have dairy-free and vegan options?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes. Oat and almond milk for every drink, plus vegan muffins and a gluten-free pecan bar. Use the filters on the menu.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I work from here all day?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Please do. No time limit on wifi. On weekends we ask laptop folks to share the long table so everyone gets a seat.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I bring my dog?<i aria-hidden="true">+</i></button><div class="ans"><div><p>On the patio, always. There's a water bowl by the door and pup cups (whipped cream) are free.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you cater for offices or events?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes. Coffee boxes for 10 people, pastry trays and a mobile espresso bar. Call us two days ahead.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Where do I park?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Free street parking on the side streets, and bike racks out front. After 6pm the lot next door is free too.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Pecan &amp; Pour</b><small>Coffee · East Austin</small></span></a>
+    <nav aria-label="Footer"><a href="#order">Order ahead</a><a href="#menu">Menu</a><a href="#busy">How busy</a><a href="#beans">Beans</a><a href="#events">Events</a><a href="#visit">Hours</a><a href="tel:+15125550129">(512) 555-0129</a></nav>
+    <p class="credit">© <span id="yr">2026</span> Pecan &amp; Pour Coffee. Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. Pecan &amp; Pour is a fictional café; prices, reviews, busy times and the phone number are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a href="tel:+15125550129"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg>Hours</a>
+  <a class="o" href="#order"><svg aria-hidden="true"><use href="#i-bag"/></svg>Order <b id="mCount">0</b></a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const U = (id, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = (n) => '$' + n.toFixed(2);
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- Austin time, hours, busy data ---------- */
+  const HOURS = { 0: [8, 18], 1: [7, 19], 2: [7, 19], 3: [7, 19], 4: [7, 19], 5: [7, 19], 6: [8, 18] };
+  const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DAYL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const fmtH = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const atx = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; return { d: DAYN.indexOf(g('weekday')), h: (+g('hour') % 24) + (+g('minute')) / 60 }; };
+  const now = atx(); const H = HOURS[now.d]; const open = now.h >= H[0] && now.h < H[1];
+  const stEl = $('#status'); stEl.classList.toggle('on', open); stEl.textContent = open ? `Open · till ${fmtH(H[1])}` : `Closed · opens ${fmtH(HOURS[open ? now.d : (now.h < H[0] ? now.d : (now.d + 1) % 7)][0])}`;
+  $('#hoursT').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<tr class="${d === now.d ? 'today' : ''}"><td>${DAYL[d]}${d === now.d ? ' · today' : ''}</td><td>${fmtH(HOURS[d][0])} – ${fmtH(HOURS[d][1])}</td></tr>`).join('');
+  // typical busyness 7am..7pm (13 hours), weekday vs weekend
+  const WEEKDAY = [55, 88, 95, 70, 52, 60, 78, 46, 28, 30, 44, 40, 22];
+  const WEEKEND = [0, 40, 72, 96, 98, 90, 76, 60, 50, 42, 30, 0, 0];
+  const busyArr = (d) => (d === 0 || d === 6 ? WEEKEND : WEEKDAY).map((v, i) => { const hr = 7 + i; return hr < HOURS[d][0] || hr >= HOURS[d][1] ? 0 : v; });
+  const word = (v) => v >= 85 ? 'very busy' : v >= 65 ? 'busy' : v >= 40 ? 'not too busy' : 'nice and quiet';
+  const curBusy = open ? busyArr(now.d)[Math.floor(now.h) - 7] || 30 : 0;
+
+  /* ---------- header + mobile bar ---------- */
+  const header = $('#header'), mbar = $('#mbar');
+  addEventListener('scroll', () => { header.classList.toggle('on', scrollY > 10); mbar.classList.toggle('on', scrollY > 420); }, { passive: true });
+
+  /* ---------- drink builder ---------- */
+  const DRINKS = {
+    latte: { name: 'Latte', p: 4.75, base: [['esp', .22], ['milk', .56], ['foam', .12]] },
+    capp: { name: 'Cappuccino', p: 4.5, base: [['esp', .24], ['milk', .32], ['foam', .32]] },
+    cortado: { name: 'Cortado', p: 4.25, base: [['esp', .42], ['milk', .42], ['foam', .04]] },
+    americano: { name: 'Americano', p: 3.5, base: [['ame', .86], ['crema', .03]], milkDefault: 'none' },
+    cold: { name: 'Cold Brew', p: 4.5, base: [['cold', .84]], milkDefault: 'none', iced: true },
+    matcha: { name: 'Matcha Latte', p: 5.25, base: [['matcha', .62], ['milk', .2], ['foam', .08]] },
+    chai: { name: 'Dirty Chai', p: 5.0, base: [['chai', .5], ['esp', .12], ['milk', .2], ['foam', .08]] }
+  };
+  const COL = { esp: '#3B2114', ame: '#5A3420', crema: '#B77B45', cold: '#3E2416', matcha: '#86AE5C', chai: '#C48A55', foam: '#F7EDDC', milk: { whole: '#EAD7BD', oat: '#E3CDA6', almond: '#EEDCC4', none: '#EAD7BD' }, syrup: { vanilla: '#F2D48F', lavender: '#C7B0E8', praline: '#B97B3E' } };
+  const st = { drink: 'latte', size: 'M', temp: 'hot', milk: 'whole', syrup: 'none', shot: '0' };
+  $('#drinks').innerHTML = Object.entries(DRINKS).map(([k, d]) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === st.drink}">${d.name}</button>`).join('');
+  const price = () => { const d = DRINKS[st.drink]; let p = d.p + (st.size === 'L' ? 1 : st.size === 'S' ? -0.5 : 0); if (st.milk === 'oat' || st.milk === 'almond') p += .75; if (st.syrup !== 'none') p += .75; if (st.shot === '1') p += 1.25; return p; };
+  function targetLayers() {
+    const d = DRINKS[st.drink]; let L = d.base.map(([k, h]) => [k, h]);
+    if (st.milk === 'none') { const milkH = L.filter(([k]) => k === 'milk' || k === 'foam').reduce((s, [, h]) => s + h, 0); L = L.filter(([k]) => k !== 'milk' && k !== 'foam'); if (L.length) L[0][1] += milkH * .6; }
+    else if (!L.some(([k]) => k === 'milk')) L.push(['milk', .12]);
+    if (st.temp === 'iced') L = L.map(([k, h]) => k === 'foam' ? ['foam', h * .5] : [k, h]);
+    if (st.shot === '1') { const i = L.findIndex(([k]) => k === 'esp' || k === 'ame' || k === 'cold'); if (i > -1) L[i][1] += .08; else L.unshift(['esp', .08]); }
+    if (st.syrup !== 'none') L.unshift(['syrup', .06]);
+    const tot = L.reduce((s, [, h]) => s + h, 0), cap = .94; if (tot > cap) L = L.map(([k, h]) => [k, h * cap / tot]);
+    return L.map(([k, h]) => ({ k, h, c: k === 'milk' ? COL.milk[st.milk] : k === 'syrup' ? COL.syrup[st.syrup] : COL[k] }));
+  }
+  const layersG = $('#layers'); let cur = []; // [{k,h,c}]
+  const BOT = 350, TOP = 92, SPAN = BOT - TOP;
+  function drawLayers(L) {
+    let y = BOT, out = '';
+    L.forEach((l) => { const hh = l.h * SPAN; y -= hh; out += `<rect x="60" y="${y.toFixed(1)}" width="180" height="${(hh + .6).toFixed(1)}" fill="${l.c}"/>`; });
+    const top = L[L.length - 1];
+    if (top && top.k === 'foam' && top.h > .03) { const yy = y; out += `<path d="M60 ${yy + 4} q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v6 h-180z" fill="#FFF8EC" opacity=".9"/>`; for (let i = 0; i < 7; i++) out += `<circle cx="${80 + i * 22}" cy="${yy + 12 + (i % 2) * 6}" r="${2 + (i % 3)}" fill="#fff" opacity=".7"/>`; }
+    layersG.innerHTML = out;
+  }
+  function animateTo(L) {
+    // match by key so layers grow/shrink smoothly
+    const keys = [...new Set([...cur.map((l) => l.k), ...L.map((l) => l.k)])];
+    const from = keys.map((k) => cur.find((l) => l.k === k) || { k, h: 0, c: (L.find((l) => l.k === k) || {}).c });
+    const to = keys.map((k) => L.find((l) => l.k === k) || { k, h: 0, c: from.find((l) => l.k === k).c });
+    const order = (arr) => { const o = L.map((l) => l.k); return arr.slice().sort((a, b) => (o.indexOf(a.k) + 99 * (o.indexOf(a.k) < 0)) - (o.indexOf(b.k) + 99 * (o.indexOf(b.k) < 0))); };
+    if (reduce) { cur = L; drawLayers(L); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.max(0, Math.min(1, (t - t0) / 650)), e = 1 - Math.pow(1 - k, 3);
+      const mid = keys.map((key, i) => ({ k: key, h: from[i].h + (to[i].h - from[i].h) * e, c: to[i].c }));
+      drawLayers(order(mid).filter((l) => l.h > .001));
+      if (k < 1) requestAnimationFrame(step); else cur = L;
+    };
+    requestAnimationFrame(step);
+  }
+  function render(animate = true) {
+    const d = DRINKS[st.drink];
+    $$('.chips').forEach((g) => { const key = g.dataset.g || 'drink'; $$('.chip', g).forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.v === st[key]))); });
+    $('#cupG').style.transform = `scale(${st.size === 'S' ? .86 : st.size === 'L' ? 1.1 : 1})`;
+    $('#ice').style.opacity = st.temp === 'iced' ? 1 : 0;
+    $('#steam2').style.display = st.temp === 'hot' ? '' : 'none';
+    $('#straw').style.display = st.temp === 'iced' ? '' : 'none';
+    $('#sleeve').style.display = st.temp === 'hot' ? '' : 'none';
+    const L = targetLayers(); animate ? animateTo(L) : (cur = L, drawLayers(L));
+    window.__cup = { layers: L, temp: st.temp, size: st.size, drink: st.drink }; dispatchEvent(new CustomEvent('cupchange'));
+    const oz = { S: 12, M: 16, L: 20 }[st.size];
+    const milkTxt = st.milk === 'none' ? 'no milk' : st.milk + ' milk';
+    $('#cupName').textContent = (st.temp === 'iced' && !d.iced ? 'Iced ' : '') + d.name;
+    $('#cupSub').textContent = [oz + ' oz', milkTxt, st.syrup !== 'none' ? { vanilla: 'vanilla', lavender: 'honey lavender', praline: 'pecan praline' }[st.syrup] : '', st.shot === '1' ? 'extra shot' : '', st.temp].filter(Boolean).join(' · ');
+    const pp = $('#drinkPrice'); pp.textContent = money(price()); pp.classList.add('bump'); setTimeout(() => pp.classList.remove('bump'), 220);
+  }
+  $('#drinks').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; st.drink = b.dataset.v; const d = DRINKS[st.drink]; st.milk = d.milkDefault || (st.milk === 'none' ? 'whole' : st.milk); if (d.iced) st.temp = 'iced'; render(); });
+  $$('.chips[data-g]').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; st[g.dataset.g] = b.dataset.v; if (st.drink === 'cold' && st.temp === 'hot') st.drink = 'americano'; render(); }));
+  render(false);
+
+  /* ---------- bag ---------- */
+  const bag = [];
+  const pickup = { v: 'asap' };
+  const readyMins = () => Math.max(4, Math.round(4 + curBusy / 10 + bag.length * 1.5));
+  function drawBag() {
+    $('#items').innerHTML = bag.map((it, i) => `<li><div>${it.name}<small>${it.sub}</small></div><b>${money(it.p)}</b><button type="button" data-rm="${i}" aria-label="Remove ${it.name}">×</button></li>`).join('');
+    $('#empty').hidden = bag.length > 0;
+    const n = bag.length; $('#bagCount').textContent = `${n} item${n === 1 ? '' : 's'}`; $('#mCount').textContent = n;
+    $('#total').textContent = money(bag.reduce((s, it) => s + it.p, 0));
+    $('#placeBtn').disabled = !n; $('#placeBtn').textContent = n ? 'Place order' : 'Add something first';
+    $('#readyIn').textContent = open ? `${readyMins()} min` : 'Opens ' + fmtH(HOURS[(now.h < H[0] ? now.d : (now.d + 1) % 7)][0]);
+    $('#busyWord').textContent = open ? word(curBusy) : 'closed now';
+    $$('#items [data-rm]').forEach((b) => b.onclick = () => { bag.splice(+b.dataset.rm, 1); drawBag(); });
+  }
+  $('#addBtn').addEventListener('click', () => {
+    bag.push({ name: $('#cupName').textContent, sub: $('#cupSub').textContent, p: price() });
+    drawBag();
+    if (innerWidth < 1100) $('#bag').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+  $$('.pick button').forEach((b) => b.addEventListener('click', () => { pickup.v = b.dataset.p; $$('.pick button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+  $('#orderForm').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!e.target.reportValidity() || !bag.length) return;
+    const mins = pickup.v === 'asap' ? readyMins() : +pickup.v;
+    const at = new Date(Date.now() + mins * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
+    $('#tk').textContent = '#' + 'ABCDEFGH'[Math.floor(Math.random() * 8)] + (10 + Math.floor(Math.random() * 89));
+    $('#doneText').textContent = `Thanks, ${$('#oName').value.trim()}! ${bag.length} item${bag.length > 1 ? 's' : ''}, ${$('#total').textContent}. Look for your name on the pickup shelf around ${at}.`;
+    $('#bagBody').hidden = true; $('#done').classList.add('on');
+  });
+  drawBag();
+
+  /* ---------- menu ---------- */
+  const MENU = [
+    ['coffee', 'House Latte', 4.75, 'Double shot, steamed milk, a little heart on top.', ['GF'], '1563311977-d285756282dc'],
+    ['coffee', 'Honey Lavender Oat Latte', 5.75, 'Local honey, real lavender, creamy oat milk.', ['V', 'GF', 'DF'], '1593443320739-77f74939d0da'],
+    ['coffee', 'Pecan Praline Cortado', 5.0, 'Toasted pecan syrup, equal parts espresso and milk.', ['GF'], '1650097364104-eef0e54af0da'],
+    ['coffee', 'Cappuccino', 4.5, 'Thick foam, classic ratio, cocoa if you like.', ['GF'], '1541167760496-1628856ab772'],
+    ['cold', 'Cold Brew', 4.5, '18-hour steep, chocolatey and smooth. Bottomless on weekdays.', ['V', 'GF', 'DF'], '1461023058943-07fcbe16d735'],
+    ['cold', 'Iced Oat Latte', 5.5, 'Our best seller from April to October. So, always.', ['V', 'GF', 'DF'], '1592663527359-cf6642f54cff'],
+    ['cold', 'Iced Horchata Latte', 5.75, 'Cinnamon rice milk with espresso. A Texas summer favorite.', ['GF'], '1517701550927-30cf4ba1dba5'],
+    ['cold', 'Espresso Tonic', 5.0, 'Double shot over tonic and ice with an orange peel. Trust us.', ['V', 'GF', 'DF'], '1562447457-579fc34967fb'],
+    ['bake', 'Butter Croissant', 3.75, 'Laminated over three days. Out at 7am.', [], '1599940778173-e276d4acb2bb'],
+    ['bake', 'Pecan Sticky Bun', 4.5, 'Texas pecans, brown butter caramel, still warm.', [], '1613929231151-d7571591259e'],
+    ['bake', 'Gluten-free Pecan Bar', 4.25, 'Shortbread base, toasted pecans. Nobody can tell.', ['GF'], '1747459707229-7b1b7c8367e0'],
+    ['brunch', 'Breakfast Tacos (2)', 7.5, 'Egg, potato, cheese, salsa verde on flour or corn.', [], null],
+    ['brunch', 'Avocado Toast', 9.0, 'Sourdough, chili crunch, lime, pickled onion.', ['V', 'DF'], null],
+    ['brunch', 'Migas Bowl', 10.5, 'Eggs, crispy tortilla, peppers, black beans.', ['GF'], null]
+  ];
+  const BRUNCH_EMOJI = { 'Breakfast Tacos (2)': '🌮', 'Avocado Toast': '🥑', 'Migas Bowl': '🍳' };
+  let mTab = 'coffee';
+  function drawMenu() {
+    const need = $$('.diet input:checked').map((i) => i.dataset.d);
+    const list = MENU.filter((m) => m[0] === mTab && need.every((d) => m[4].includes(d)));
+    $('#mgrid').innerHTML = list.length ? list.map((m, i) => `<article class="mc" style="animation-delay:${i * 60}ms"><figure>${m[5] ? `<img src="${U(m[5], 600)}" alt="${m[1]}" loading="lazy" width="600" height="450">` : `<div style="height:100%;display:grid;place-items:center;font-size:92px;background:var(--terra-l)" aria-hidden="true">${BRUNCH_EMOJI[m[1]]}</div>`}</figure><div><h3>${m[1]}<span>${money(m[2])}</span></h3><p>${m[3]}</p><div class="tags">${m[4].map((t) => `<i>${t === 'V' ? 'VEGAN' : t === 'GF' ? 'GLUTEN-FREE' : 'DAIRY-FREE'}</i>`).join('')}</div></div></article>`).join('')
+      : `<p class="nomatch">Nothing in this section matches all your filters. Try removing one.</p>`;
+  }
+  $$('[data-m]').forEach((b) => b.addEventListener('click', () => { mTab = b.dataset.m; $$('[data-m]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); drawMenu(); }));
+  $$('.diet input').forEach((i) => i.addEventListener('change', drawMenu));
+  drawMenu();
+
+  /* ---------- busy chart ---------- */
+  let bDay = now.d;
+  $('#daysel').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<button type="button" data-day="${d}" aria-pressed="${d === bDay}">${d === now.d ? 'Today' : DAYN[d]}</button>`).join('');
+  $('#hx').innerHTML = Array.from({ length: 13 }, (_, i) => `<span>${(i % 2 === 0) ? fmtH(7 + i) : ''}</span>`).join('');
+  function drawChart() {
+    const arr = busyArr(bDay);
+    $('#chart').innerHTML = arr.map((v, i) => { const isNow = bDay === now.d && open && Math.floor(now.h) === 7 + i; const quiet = v > 0 && v < 45; return `<div class="bar ${isNow ? 'now' : quiet ? 'quiet' : ''}" style="--h:${Math.max(v, 2)}%" title="${fmtH(7 + i)}: ${v ? word(v) : 'closed'}" aria-label="${fmtH(7 + i)} ${v ? word(v) : 'closed'}"></div>`; }).join('');
+    const best = arr.map((v, i) => [v, i]).filter(([v]) => v > 0).sort((a, b) => a[0] - b[0])[0];
+    $('#bnowSmall').textContent = bDay === now.d ? 'Right now' : `Best time on ${DAYL[bDay]}`;
+    $('#bnow').textContent = bDay === now.d ? (open ? word(curBusy).replace(/^./, (c) => c.toUpperCase()) : 'Closed, see you soon') : `Around ${fmtH(7 + best[1])}, ${word(best[0])}`;
+  }
+  $$('#daysel button').forEach((b) => b.addEventListener('click', () => { bDay = +b.dataset.day; $$('#daysel button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawChart(); }));
+  drawChart();
+
+  /* ---------- stamp card ---------- */
+  let stamps = 5;
+  const cupIco = '<svg aria-hidden="true"><use href="#i-cup"/></svg>';
+  function drawStamps(fresh) {
+    $('#stamps').innerHTML = Array.from({ length: 10 }, (_, i) => i < 9 ? `<span class="st ${i < stamps ? 'on' : ''} ${i === fresh ? 'thump' : ''}">${i < stamps ? cupIco : i + 1}</span>` : `<span class="st free">free!</span>`).join('');
+    $('#unlock').classList.toggle('on', stamps >= 9);
+    $('#stampBtn').textContent = stamps >= 9 ? 'Start a new card' : 'Add a stamp';
+  }
+  $('#stampBtn').addEventListener('click', () => { if (stamps >= 9) { stamps = 0; drawStamps(); return; } stamps++; drawStamps(stamps - 1); });
+  drawStamps();
+
+  /* ---------- beans ---------- */
+  const BEANS = [
+    { n: 'Guji Sunrise', o: 'Ethiopia · washed', notes: 'Blueberry, jasmine, honey. Bright and juicy, best as pour-over.', roast: 1, p: 19, c1: '#E0673A', c2: '#F7D27C' },
+    { n: 'Pecan Street', o: 'House blend · Brazil & Colombia', notes: 'Toasted pecan, milk chocolate, caramel. Our espresso, every day.', roast: 3, p: 17, c1: '#3D5BA9', c2: '#DCE4F5' },
+    { n: 'Night Owl', o: 'Colombia · Huila · decaf', notes: 'Cocoa, cherry, brown sugar. All the flavor, sleeps fine.', roast: 4, p: 18, c1: '#2A1A12', c2: '#8FAE8B' }
+  ];
+  let sub = false;
+  const bagSvg = (b) => `<svg class="pk" viewBox="0 0 150 190" aria-hidden="true"><path d="M22 34 L128 34 L136 180 Q136 186 130 186 L20 186 Q14 186 14 180Z" fill="${b.c1}"/><path d="M22 34 L128 34 L124 20 L26 20Z" fill="${b.c1}" opacity=".8"/><path d="M26 20 q49 -10 98 0" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/><rect x="34" y="70" width="82" height="84" rx="10" fill="${b.c2}"/><text x="75" y="98" text-anchor="middle" style="font-family:Young Serif,serif;font-size:14px;fill:#2A1A12">${b.n.split(' ')[0]}</text><text x="75" y="116" text-anchor="middle" style="font-family:Young Serif,serif;font-size:14px;fill:#2A1A12">${b.n.split(' ')[1] || ''}</text><text x="75" y="140" text-anchor="middle" style="font-family:Instrument Sans,sans-serif;font-size:7px;font-weight:700;letter-spacing:.8px;fill:#2A1A12">PECAN &amp; POUR</text><circle cx="75" cy="52" r="7" fill="${b.c2}"/></svg>`;
+  function drawBeans() {
+    $('#bgr').innerHTML = BEANS.map((b, i) => `<article class="bean rv in">${bagSvg(b)}<span class="org">${b.o}</span><h3>${b.n}</h3><p>${b.notes}</p><div class="roast" aria-label="Roast level ${b.roast} of 5">Light ${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= b.roast ? 'on' : ''}"></i>`).join('')} Dark</div><div class="brow"><b>${money(b.p * (sub ? .9 : 1))}</b><button class="btn btn-ink" type="button" data-bean="${i}">Add to bag</button></div></article>`).join('');
+    $$('[data-bean]').forEach((x) => x.onclick = () => { const b = BEANS[+x.dataset.bean]; bag.push({ name: b.n + ' beans, 12 oz', sub: sub ? 'subscription · every 2 weeks' : 'one-time', p: b.p * (sub ? .9 : 1) }); drawBag(); x.textContent = 'Added ✓'; setTimeout(() => x.textContent = 'Add to bag', 1400); });
+  }
+  $('#subSw').addEventListener('click', (e) => { sub = !sub; e.currentTarget.setAttribute('aria-checked', String(sub)); $('#subTxt').textContent = sub ? 'Every 2 weeks, skip or cancel any time' : 'One-time purchase'; drawBeans(); });
+  drawBeans();
+
+  /* ---------- FAQ ---------- */
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, o = !it.classList.contains('open');
+    $$('.qa.open').forEach((x) => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (o) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const okGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+if (okGL) { initCup(); initBeans(); }
+
+/* ---------------- 3D drink builder cup ---------------- */
+function initCup() {
+  const box = document.getElementById('cupbox'), canvas = document.getElementById('cup3d');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 300 / 380, .1, 50);
+  cam.position.set(0, 2.2, 9.2); cam.lookAt(0, 1.55, 0);
+  scene.add(new THREE.HemisphereLight(0xfff3e0, 0x2a1a12, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new THREE.PointLight(0xe0673a, 14, 12); rim.position.set(-3, 2.5, -2); scene.add(rim);
+
+  // cup profile (radius at height y): bottom r=.80, top r=1.05, height 2.7
+  const H = 2.7, R0 = .8, R1 = 1.05, rAt = (y) => R0 + (R1 - R0) * (y / H);
+  const root = new THREE.Group(); scene.add(root);
+  const cup = new THREE.Group(); root.add(cup);
+  const pts = []; for (let i = 0; i <= 24; i++) { const y = H * i / 24; pts.push(new THREE.Vector2(rAt(y) + .04, y)); }
+  pts.unshift(new THREE.Vector2(0, -.05), new THREE.Vector2(R0 + .02, -.05));
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xfff8ee, transparent: true, opacity: .2, roughness: .05, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide, depthWrite: false });
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), glassMat); glass.renderOrder = 5; cup.add(glass);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(R1 + .04, .045, 12, 72), new THREE.MeshStandardMaterial({ color: 0xfbf4e6, roughness: .3 }));
+  lip.rotation.x = Math.PI / 2; lip.position.y = H; cup.add(lip);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(R0 + .03, R0 + .05, .1, 64), new THREE.MeshPhysicalMaterial({ color: 0xfff8ee, transparent: true, opacity: .35, roughness: .1 }));
+  base.position.y = -.05; cup.add(base);
+  // shadow
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(1.25, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .35 }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = -.11; root.add(sh);
+
+  // sleeve with the café name (hot drinks)
+  const tc = document.createElement('canvas'); tc.width = 1024; tc.height = 160; const g = tc.getContext('2d');
+  g.fillStyle = '#C9A27A'; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#2A1A12'; g.font = '64px "Young Serif", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < 2; i++) g.fillText('Pecan & Pour  ·', 256 + i * 512, 84);
+  const sleeveTex = new THREE.CanvasTexture(tc); sleeveTex.colorSpace = THREE.SRGBColorSpace;
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(rAt(1.75) + .07, rAt(1.0) + .07, .75, 72, 1, true), new THREE.MeshStandardMaterial({ map: sleeveTex, roughness: .85, side: THREE.DoubleSide }));
+  sleeve.position.y = 1.375; cup.add(sleeve);
+  // straw (iced drinks)
+  const straw = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, 3.6, 16), new THREE.MeshStandardMaterial({ color: 0xe0673a, roughness: .4 }));
+  straw.position.set(.32, 2.2, .1); straw.rotation.z = -.2; cup.add(straw);
+
+  // liquid layers
+  const liquid = new THREE.Group(); cup.add(liquid);
+  const matCache = {};
+  const mat = (c) => matCache[c] || (matCache[c] = new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: .35, metalness: 0 }));
+  let cur = [], target = [];
+  function buildLayers(L) {
+    liquid.children.forEach((m) => m.geometry.dispose()); liquid.clear();
+    let y = .0, inner = H - .08;
+    L.forEach((l, i) => {
+      const h = l.h * inner; if (h < .004) return;
+      const top = i === L.length - 1;
+      const geo = new THREE.CylinderGeometry(rAt(y + h) - .015, rAt(y) - .015, h, 64, 1, false);
+      const m = new THREE.Mesh(geo, mat(l.c)); m.position.y = y + h / 2; liquid.add(m);
+      if (top && l.k === 'foam') { // little foam dome
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(rAt(y + h) - .02, 48, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat('#FFF8EC'));
+        dome.scale.y = .12; dome.position.y = y + h; liquid.add(dome);
+      }
+      y += h;
+    });
+    liquid.userData.top = y;
+  }
+  // ice cubes
+  const iceMat = new THREE.MeshPhysicalMaterial({ color: 0xeaf6ff, transparent: true, opacity: .7, roughness: .12, clearcoat: 1 });
+  const ice = new THREE.Group(); cup.add(ice);
+  [[-.35, 0, .2, .3], [.3, .1, -.25, -.4], [-.05, .25, -.35, .8], [.35, .05, .35, 1.4], [-.4, .2, -.2, 2]].forEach(([x, dy, z, r]) => {
+    const c = new THREE.Mesh(new THREE.BoxGeometry(.42, .38, .42), iceMat); c.position.set(x, dy, z); c.rotation.set(r, r * 1.3, r * .6); c.userData.dy = dy; ice.add(c);
+  });
+  // steam (hot drinks)
+  const steam = new THREE.Group(); root.add(steam);
+  const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sg = sc.getContext('2d');
+  const grd = sg.createRadialGradient(32, 32, 0, 32, 32, 32); grd.addColorStop(0, 'rgba(255,248,236,.55)'); grd.addColorStop(1, 'rgba(255,248,236,0)'); sg.fillStyle = grd; sg.fillRect(0, 0, 64, 64);
+  const puffMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sc), depthWrite: false, transparent: true });
+  const puffs = Array.from({ length: 14 }, (_, i) => { const p = new THREE.Sprite(puffMat.clone()); p.userData.t = i / 14; p.userData.x = (Math.random() - .5) * .9; steam.add(p); return p; });
+
+  // state from the 2D builder
+  let temp = 'hot', size = 'M', sizeS = 1;
+  function sync(first) {
+    const c = window.__cup; if (!c) return;
+    temp = c.temp; size = c.size;
+    target = c.layers.map((l) => ({ ...l }));
+    if (first || reduce) { cur = target.map((l) => ({ ...l })); buildLayers(cur); }
+  }
+  addEventListener('cupchange', () => sync(false));
+  sync(true);
+
+  // drag to spin
+  let rotY = -.5, vel = .0, dragging = false, lastX = 0;
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; rotY += dx * .012; vel = dx * .012; });
+  const up = () => { dragging = false; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(canvas);
+  box.classList.add('is3d'); resize();
+
+  let visible = false; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(canvas);
+  const clock = new THREE.Clock();
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    // tween layers toward target
+    const keys = [...new Set([...cur.map((l) => l.k), ...target.map((l) => l.k)])];
+    let changed = false;
+    const next = keys.map((k) => { const a = cur.find((l) => l.k === k), b = target.find((l) => l.k === k); const h0 = a ? a.h : 0, h1 = b ? b.h : 0; const h = h0 + (h1 - h0) * Math.min(1, dt * 7); if (Math.abs(h - h1) > .0015) changed = true; return { k, h: Math.abs(h - h1) < .0015 ? h1 : h, c: (b || a).c }; });
+    const order = target.map((l) => l.k);
+    next.sort((a, b) => (order.indexOf(a.k) < 0 ? 99 : order.indexOf(a.k)) - (order.indexOf(b.k) < 0 ? 99 : order.indexOf(b.k)));
+    if (changed || next.length !== cur.length || next.some((l, i) => !cur[i] || cur[i].k !== l.k || cur[i].h !== l.h || cur[i].c !== l.c)) { cur = next.filter((l) => l.h > .001); buildLayers(cur); }
+    // size spring
+    const want = size === 'S' ? .86 : size === 'L' ? 1.1 : 1; sizeS += (want - sizeS) * Math.min(1, dt * 8); cup.scale.setScalar(sizeS);
+    // spin
+    if (!dragging) { vel *= .95; rotY += vel + (reduce ? 0 : dt * .25); }
+    root.rotation.y = rotY; root.position.y = reduce ? 0 : Math.sin(t * 1.3) * .05;
+    // hot vs iced
+    const iced = temp === 'iced';
+    sleeve.visible = !iced; straw.visible = iced; ice.visible = iced; steam.visible = !iced;
+    const top = (liquid.userData.top || 1.5);
+    ice.children.forEach((c, i) => { c.position.y = Math.min(H - .15, Math.max(.3, top - .02 + c.userData.dy * .6 + Math.sin(t * 1.5 + i) * .03)); c.rotation.y += dt * .1; });
+    puffs.forEach((p) => { p.userData.t = (p.userData.t + dt * .22) % 1; const k = p.userData.t; p.position.set(p.userData.x + Math.sin(k * 6 + p.userData.x * 9) * .2, H * sizeS + .1 + k * 1.6, .2); const s = .5 + k * .9; p.scale.set(s, s, 1); p.material.opacity = Math.sin(k * Math.PI) * .7; });
+    renderer.render(scene, cam);
+  }
+  tick();
+}
+
+/* ---------------- floating 3D coffee beans in the hero ---------------- */
+function initBeans() {
+  const canvas = document.getElementById('beans3d'); if (!canvas) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 100); cam.position.z = 14;
+  scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2414, 1.8));
+  const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(4, 6, 8); scene.add(d);
+  // bean: squashed sphere + a crease
+  const beanGeo = new THREE.SphereGeometry(.5, 32, 20); beanGeo.scale(1, .72, .58);
+  const pos = beanGeo.attributes.position; const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); if (v.z > 0) { const dz = Math.exp(-Math.pow((v.x - .08 * Math.sin(v.y * 6)) / .07, 2)) * .1; v.z -= dz; } pos.setXYZ(i, v.x, v.y, v.z); }
+  beanGeo.computeVertexNormals();
+  const mats = [0x6b3f22, 0x7a4a28, 0x5a331b].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: .42, metalness: .05 }));
+  const beans = Array.from({ length: 10 }, (_, i) => {
+    const m = new THREE.Mesh(beanGeo, mats[i % 3]);
+    const side = i % 2 ? 1 : -1;
+    m.userData = { fx: side * (.45 + Math.random() * .33), fy: ((i * .37) % 1 - .5) * 1.8, z: (Math.random() - .5) * 3, s: .55 + Math.random() * .6, rx: Math.random() * 6, ry: Math.random() * 6, sp: .3 + Math.random() * .5, ph: Math.random() * 6 };
+    m.scale.setScalar(m.userData.s); scene.add(m); return m;
+  });
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+  let halfW = 4, halfH = 4;
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z * .82; halfW = halfH * cam.aspect; }
+  new ResizeObserver(resize).observe(canvas); resize();
+  let visible = false; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
+  const clock = new THREE.Clock();
+  (function tick() {
+    requestAnimationFrame(tick); if (!visible) return;
+    const t = reduce ? 0 : clock.getElapsedTime();
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    beans.forEach((b) => { const u = b.userData; b.position.set(u.fx * halfW + mx * (.6 + u.z * .15), u.fy * halfH * .8 + Math.sin(t * u.sp + u.ph) * .45 - my * (.6 + u.z * .15), u.z); b.rotation.set(u.rx + t * u.sp * .6, u.ry + t * u.sp, 0); });
+    renderer.render(scene, cam);
+  })();
+}
+</script>
+</body>
+</html>
