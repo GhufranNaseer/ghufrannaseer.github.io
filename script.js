@@ -612,13 +612,20 @@ function trackPortfolioEvent(eventName, params = {}) {
 
 // Theme Management
 function initTheme() {
-  const savedTheme = localStorage.getItem('theme') || 'light';
+  const savedTheme = localStorage.getItem('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.body.className = `${savedTheme}-theme`;
 
   const themeToggles = document.querySelectorAll('.theme-toggle');
   themeToggles.forEach(toggle => {
     toggle.addEventListener('click', toggleTheme);
   });
+
+  // Follow the OS theme live until the visitor picks one with the toggle
+  if (window.matchMedia) {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const follow = (e) => { if (!localStorage.getItem('theme')) document.body.className = (e.matches ? 'dark' : 'light') + '-theme'; };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
 }
 
 function toggleTheme() {

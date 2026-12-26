@@ -112,6 +112,7 @@
     </script>
 </head>
 <body class="light-theme">
+    <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.body.className=t+'-theme';}catch(e){}})();</script>
     <header class="header">
         <div class="header-container">
             <div class="header-content">
@@ -346,7 +347,7 @@
                 window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
             }
 
-            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedTheme = localStorage.getItem('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.body.className = savedTheme + '-theme';
 
             document.querySelectorAll('.theme-toggle').forEach(function (btn) {
@@ -357,6 +358,17 @@
                     localStorage.setItem('theme', next);
                 });
             });
+
+            if (window.matchMedia) {
+                const mq = matchMedia('(prefers-color-scheme: dark)');
+                const followOsTheme = function (e) {
+                    if (!localStorage.getItem('theme')) {
+                        document.body.className = (e.matches ? 'dark' : 'light') + '-theme';
+                    }
+                };
+                if (mq.addEventListener) mq.addEventListener('change', followOsTheme);
+                else if (mq.addListener) mq.addListener(followOsTheme);
+            }
 
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
