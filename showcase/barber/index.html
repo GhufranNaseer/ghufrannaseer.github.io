@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Chair Barber &amp; Hair Studio | Houston, TX (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for a Houston barber shop and hair salon: live chair wait times, walk-in list, online booking by barber and time, price menu, lookbook and memberships.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/barber">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Crect x='24' y='8' width='16' height='48' rx='8' fill='%23F3EDE2'/%3E%3Cpath d='M24 18l16-8v8L24 26zM24 34l16-8v8L24 42zM24 50l16-8v6l-12 6h-4z' fill='%23C8102E'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/barber">
+<meta property="og:title" content="Gold Chair Barber & Hair Studio | Houston (demo)">
+<meta property="og:description" content="Live chair wait times, walk-in list, booking by barber and time, lookbook and memberships. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/barber.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/barber.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Gold Chair Barber & Hair Studio (demo)","url":"https://ghufrannaseer.github.io/barber","image":"https://ghufrannaseer.github.io/assets/og/barber.jpg","description":"Demo website for a barber shop and hair salon in Houston, Texas, with live chair wait times, a walk-in list, booking by barber and time slot, a price menu, a lookbook and memberships.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"}}
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#141210}
+:root{
+  --bg:#141210;--bg2:#1C1916;--card:#221E1A;--cream:#F3EDE2;--cream2:#E7DECF;--muted:#A79E91;--muted2:#6F675D;
+  --red:#C8102E;--red-d:#9E0C24;--brass:#C9A14A;--brass-l:#E4C77F;--blue:#22407A;--line:rgba(243,237,226,.12);
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pole:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--cream) 14px 28px,var(--blue) 28px 42px,var(--cream) 42px 56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--cream);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.9;margin:0}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:4px;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;overflow:hidden;transition:transform .25s,background .25s,color .25s,border-color .25s;white-space:nowrap;isolation:isolate}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red::before{content:"";position:absolute;inset:0;background:var(--pole);background-size:80px 80px;opacity:0;transition:opacity .3s;z-index:-1;animation:poleMove 1.2s linear infinite}
+.btn-red:hover::before{opacity:.28}
+.btn-line{border:1.5px solid var(--cream);color:var(--cream)}
+.btn-line:hover{background:var(--cream);color:var(--bg)}
+.btn-brass{background:var(--brass);color:var(--bg)}
+.btn-brass:hover{background:var(--brass-l)}
+.btn:active{transform:scale(.97)}
+@keyframes poleMove{to{background-position:80px 0}}
+
+/* top ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+.ticker div{display:inline-flex;gap:34px;animation:tick 30s linear infinite;padding-left:34px}
+.ticker span{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.12em;text-transform:uppercase}
+.ticker i{font-style:normal;color:var(--brass-l)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(20,18,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.pole{width:16px;height:40px;border-radius:8px;background:var(--pole);background-size:56px 56px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 0 0 3px var(--brass);animation:poleSpin 1.6s linear infinite}
+@keyframes poleSpin{to{background-position:0 56px}}
+.logo b{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.02em;text-transform:uppercase;line-height:.9;display:block}
+.logo small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--brass);text-transform:uppercase;margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{color:var(--cream2);transition:color .2s}
+.nav a:hover{color:var(--brass-l)}
+.header .btn{height:44px;padding:0 18px;font-size:13.5px}
+.open-dot{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.open-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted2)}
+.open-dot.on{color:#7FD38E}.open-dot.on::before{background:#3DBB57;box-shadow:0 0 0 4px rgba(61,187,87,.2);animation:blink 1.6s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 7px rgba(61,187,87,0)}}
+
+/* hero */
+.hero{position:relative;padding:56px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .mono{color:var(--brass)}
+.hero h1{font-size:clamp(70px,10.5vw,158px);margin:18px 0 24px}
+.hero h1 .fade{display:block;background:linear-gradient(180deg,var(--cream) 0 48%,rgba(243,237,226,.08) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:skinfade 2.2s .3s ease both}
+@keyframes skinfade{from{background-position:0 -160px;background-size:100% 200%}to{background-position:0 0;background-size:100% 100%}}
+.hero h1 .red{color:var(--red)}
+.hero .lead{font-size:18.5px;color:var(--cream2);max-width:470px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}
+.proof{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;color:var(--muted)}
+.proof b{color:var(--cream);font-weight:800;font-family:var(--display);font-size:26px;letter-spacing:.02em;display:block;line-height:1}
+.hero-media{position:relative}
+.hero-photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#2a2520}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,18,16,.75))}
+.hero-pole{position:absolute;left:-22px;top:40px;bottom:40px;width:26px;border-radius:13px;background:var(--pole);background-size:56px 56px;box-shadow:0 0 0 4px var(--brass),0 20px 40px -10px rgba(0,0,0,.6);animation:poleSpin 1.2s linear infinite;z-index:2}
+.hero-pole::before,.hero-pole::after{content:"";position:absolute;left:-6px;right:-6px;height:16px;border-radius:8px;background:linear-gradient(90deg,#8C6E2E,var(--brass-l),#8C6E2E)}
+.hero-pole::before{top:-14px}.hero-pole::after{bottom:-14px}
+
+/* live wait board */
+.board{position:absolute;right:-18px;bottom:-34px;width:min(360px,92%);background:rgba(28,25,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);z-index:3}
+.board h4{margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.board h4 span{display:inline-flex;align-items:center;gap:6px;color:#7FD38E}
+.board h4 span::before{content:"";width:7px;height:7px;border-radius:50%;background:#3DBB57;animation:blink 1.6s infinite}
+.chair{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.chair img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chair b{font-size:14.5px;display:block;line-height:1.2}
+.chair small{font-size:12.5px;color:var(--muted)}
+.chair .st{font-family:var(--mono);font-size:12px;font-weight:700;padding:5px 8px;border-radius:4px;background:rgba(243,237,226,.08);color:var(--cream2);min-width:66px;text-align:center}
+.chair .st.free{background:#1F4B2B;color:#8BE39C}
+.walk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.walk p{font-size:13.5px;color:var(--muted)}
+.walk p b{display:block;font-family:var(--display);font-size:28px;color:var(--cream);letter-spacing:.02em;line-height:1}
+.walk .btn{height:40px;padding:0 14px;font-size:12.5px}
+.walk-form{display:none;gap:8px;margin-top:12px}
+.walk-form.on{display:flex}
+.walk-form input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 12px;height:40px}
+.walk-msg{font-size:13.5px;margin-top:10px;color:#8BE39C;display:none}
+.walk-msg.on{display:block}
+
+/* stripe divider */
+.stripe{height:14px;background:var(--pole);background-size:56px 56px;animation:poleMove 3s linear infinite;opacity:.9}
+
+/* sections */
+.sec{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head .mono{color:var(--brass);display:block;margin-bottom:14px}
+.sec-head h2{font-size:clamp(52px,7vw,104px)}
+.sec-head p{max-width:420px;color:var(--muted);font-size:17px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+/* clipper pass reveal for photos */
+.clip{position:relative;overflow:hidden}
+.clip img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.4s ease;transform:scale(1.08)}
+.clip.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+.clip::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brass);box-shadow:0 0 18px var(--brass);opacity:0;pointer-events:none}
+.clip.in::after{animation:pass 1.1s cubic-bezier(.7,0,.2,1)}
+@keyframes pass{0%{top:0;opacity:1}95%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+
+/* booking */
+.book{background:var(--cream);color:var(--bg)}
+.book .sec-head .mono{color:var(--red)}
+.book .sec-head p{color:var(--muted2)}
+.bk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.6fr);gap:26px;align-items:start}
+.bk>*{min-width:0}
+.panel{background:#fff;border-radius:8px;padding:30px;box-shadow:0 30px 60px -40px rgba(20,18,16,.45)}
+.step-h{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.step-h i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--cream);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700}
+.step-h b{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.02em}
+.block{padding-bottom:26px;margin-bottom:26px;border-bottom:1.5px dashed #DDD3C3}
+.block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.cat{display:inline-flex;background:#EFE7D9;border-radius:6px;padding:4px;margin-bottom:14px}
+.cat button{padding:9px 16px;border-radius:4px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);transition:background .25s,color .25s}
+.cat button[aria-pressed="true"]{background:var(--bg);color:var(--cream)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.svc-btn{text-align:left;border:1.5px solid #E3D9C8;border-radius:6px;padding:13px 14px;transition:border-color .2s,background .2s,transform .2s}
+.svc-btn:hover{border-color:var(--bg);transform:translateY(-2px)}
+.svc-btn[aria-pressed="true"]{border-color:var(--red);background:#FFF2F2;box-shadow:inset 0 0 0 1px var(--red)}
+.svc-btn b{display:block;font-size:15px;line-height:1.25}
+.svc-btn small{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--muted2)}
+.svc-btn small span:last-child{color:var(--bg);font-weight:700}
+.pros{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pro{position:relative;text-align:center;border:1.5px solid #E3D9C8;border-radius:6px;padding:12px 6px 10px;transition:border-color .2s,opacity .2s}
+.pro img,.pro .any{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto 8px;display:block}
+.pro .any{display:grid;place-items:center;background:var(--bg);color:var(--brass);font-family:var(--display);font-size:22px}
+.pro b{display:block;font-size:14px}
+.pro small{display:block;font-size:11.5px;color:var(--muted2);line-height:1.3}
+.pro[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.pro:disabled{opacity:.35;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:none;width:68px;border:1.5px solid #E3D9C8;border-radius:6px;padding:9px 0;text-align:center;transition:border-color .2s,background .2s}
+.day small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.day b{display:block;font-family:var(--display);font-size:26px;line-height:1.05}
+.day[aria-pressed="true"]{background:var(--bg);color:var(--cream);border-color:var(--bg)}
+.day[aria-pressed="true"] small{color:var(--brass)}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:14px}
+.slot{height:42px;border:1.5px solid #E3D9C8;border-radius:4px;font-family:var(--mono);font-size:13px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.slot:hover:not(:disabled){border-color:var(--bg)}
+.slot[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.slot:disabled{color:#C8BDAB;text-decoration:line-through;cursor:not-allowed;background:#FAF7F1}
+.none{font-size:14.5px;color:var(--muted2);margin-top:12px}
+.ticket{position:sticky;top:100px;background:var(--bg);color:var(--cream);border-radius:8px;padding:28px 26px;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--pole);background-size:40px 40px;animation:poleMove 2s linear infinite}
+.ticket .mono{color:var(--brass);margin-top:6px}
+.ticket h3{font-size:44px;margin:8px 0 18px;overflow-wrap:anywhere}
+.ticket dl{margin:0;display:grid;gap:12px}
+.ticket dl div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:14.5px}
+.ticket dt{color:var(--muted)}
+.ticket dd{margin:0;font-weight:700;text-align:right}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0}
+.ticket .total b{font-family:var(--display);font-size:52px;line-height:1}
+.ticket input{width:100%;height:46px;border-radius:4px;border:1px solid var(--line);background:var(--bg2);padding:0 14px;margin-bottom:10px}
+.ticket input:focus{outline:0;border-color:var(--brass)}
+.ticket .btn{width:100%}
+.ticket .fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok.on{display:block;animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.ok .seal{width:76px;height:76px;margin:6px auto 14px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 5px var(--brass)}
+.ok .seal svg{width:38px;height:38px}
+.ok h3{font-size:40px;margin-bottom:8px}
+.ok p{color:var(--cream2);font-size:14.5px}
+.ok .demo{margin-top:14px;font-size:12.5px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:10px}
+
+/* menu */
+.menu-tabs{display:flex;gap:8px;margin-bottom:34px}
+.menu-tabs button{font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted2);padding:4px 2px;border-bottom:3px solid transparent;margin-right:22px;transition:color .25s,border-color .25s}
+.menu-tabs button[aria-selected="true"]{color:var(--cream);border-color:var(--red)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.mi{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);animation:pop .4s ease both}
+.mi b{font-size:19px;font-weight:800}
+.mi i{border-bottom:2px dotted rgba(243,237,226,.25);transform:translateY(-5px)}
+.mi span{font-family:var(--display);font-size:30px;font-weight:800;color:var(--brass-l)}
+.mi small{grid-column:1/-1;color:var(--muted);font-size:14.5px;margin-top:-8px;display:flex;justify-content:space-between;gap:12px}
+.mi small em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted2)}
+.mi .bk-link{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:700;white-space:nowrap}
+.mi .bk-link:hover{color:#ff3b57}
+
+/* lookbook */
+.look{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.filters button[aria-pressed="true"]{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+.lcard{position:relative;border-radius:6px;overflow:hidden;background:#2a2520;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23E4C77F' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.1 8.1 20 20M8.1 15.9 20 4'/%3E%3C/g%3E%3C/svg%3E") 17 17,pointer;transition:opacity .4s,transform .4s}
+.lcard.tall{grid-row:span 2}
+.lcard.wide{grid-column:span 2}
+.lcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .5s}
+.lcard:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.lcard .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(0deg,rgba(20,18,16,.92),transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lcard .cap b{font-family:var(--display);font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.lcard .cap small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brass);text-transform:uppercase;margin-bottom:4px}
+.lcard .cap span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:6px 9px;border-radius:3px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.lcard:hover .cap span,.lcard:focus-visible .cap span{opacity:1;transform:none}
+.lcard.hide{display:none}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tm{background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line);transition:transform .35s,border-color .35s}
+.tm:hover{transform:translateY(-6px);border-color:rgba(201,161,74,.5)}
+.tm figure{margin:0;aspect-ratio:4/4.4;background:#2a2520}
+.tm figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .4s}
+.tm:hover figure img{filter:none}
+.tm div{padding:18px 18px 20px}
+.tm b{font-family:var(--display);font-size:32px;text-transform:uppercase;display:block;line-height:1}
+.tm small{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--brass);text-transform:uppercase}
+.tm p{color:var(--muted);font-size:14.5px;margin:10px 0 14px}
+.tm a{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);display:inline-flex;align-items:center;gap:8px}
+.tm a::after{content:"→";color:var(--red);transition:transform .25s}
+.tm a:hover::after{transform:translateX(4px)}
+
+/* club */
+.club .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.club .sec-head{margin-bottom:0}
+.club .sec-head p{margin-top:20px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tier{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 26px;display:flex;flex-direction:column}
+.tier.hot{background:linear-gradient(160deg,#2B2118,#1C1916);border-color:var(--brass)}
+.tier .tag{position:absolute;top:-12px;right:20px;background:var(--brass);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
+.tier h3{font-size:38px}
+.tier .pr{font-family:var(--display);font-weight:900;font-size:64px;line-height:1;margin:16px 0 4px}
+.tier .pr small{font-family:var(--body);font-size:15px;font-weight:600;color:var(--muted)}
+.tier ul{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:10px;font-size:15px;color:var(--cream2);flex:1}
+.tier li{display:flex;gap:10px}
+.tier li::before{content:"✂";color:var(--red);font-size:14px}
+.gift{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1.5px dashed var(--brass);border-radius:8px;padding:18px 22px;flex-wrap:wrap}
+.gift b{font-family:var(--display);font-size:28px;text-transform:uppercase}
+.gift p{color:var(--muted);font-size:14.5px}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--cream);color:var(--bg);border-radius:8px;padding:26px;position:relative}
+.rc:nth-child(2){transform:translateY(24px)}
+.rc .q{font-family:var(--display);font-size:70px;line-height:.6;color:var(--red);height:30px}
+.rc p{font-size:16px;margin:10px 0 18px}
+.rc b{display:block}
+.rc small{color:var(--muted2);font-size:13.5px}
+.stars{color:var(--brass);letter-spacing:2px}
+.rnote{margin-top:44px;text-align:center;font-size:13px;color:var(--muted2)}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px}
+.hours h3{font-size:44px;margin-bottom:6px}
+.hours table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13.5px}
+.hours tr.today td{color:var(--brass-l);font-weight:800}
+.hours tr.today td:first-child::after{content:" · today";font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.addr{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.map{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);min-height:360px;background:#1E1B18}
+.map svg{width:100%;height:100%;position:absolute;inset:0}
+.map .pin{transform-origin:center bottom;transform-box:fill-box;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.map text{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:.08em}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq .sec-head{position:sticky;top:110px;margin-bottom:0}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;text-align:left;font-weight:800;font-size:19px}
+.qa button i{font-style:normal;flex:none;width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);color:var(--brass);transition:transform .35s,background .3s,color .3s,border-color .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 50px 24px 0;color:var(--muted);font-size:16px}
+
+/* final + footer */
+.final{position:relative;padding:130px 0;text-align:center;overflow:hidden;border-top:1px solid var(--line)}
+.final::before{content:"";position:absolute;inset:-50%;background:var(--pole);background-size:120px 120px;opacity:.06;animation:poleMove 6s linear infinite;transform:rotate(8deg)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(64px,11vw,170px)}
+.final p{color:var(--cream2);font-size:18px;margin:18px auto 34px;max-width:520px}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+footer{border-top:1px solid var(--line);padding:46px 0 120px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a:hover{color:var(--brass-l)}
+footer .credit{flex-basis:100%;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px}
+footer .credit a{color:var(--brass-l)}
+
+/* mobile bar */
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:6px;border-radius:10px;background:rgba(20,18,16,.95);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -10px rgba(0,0,0,.8);transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.on{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:6px;background:var(--card);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.mbar a svg{width:19px;height:19px}
+.mbar a.bk{background:var(--red);color:#fff;flex-direction:row;gap:8px;font-size:14px}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .header .wrap{gap:14px}.open-dot{margin-left:auto}
+  .hero .wrap,.bk,.club .wrap,.visit .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap>*{min-width:0}
+  .hero-media{max-width:560px;margin:0 auto 40px;width:100%}
+  .ticket{position:static}
+  .faq .sec-head{position:static}
+  .team{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:repeat(3,1fr)}
+  .rev{grid-template-columns:1fr}.rc:nth-child(2){transform:none}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .header .wrap{height:62px}
+  .header .btn{display:none}
+  .logo b{font-size:22px}
+  .hero{padding:36px 0 60px}
+  .hero .lead{font-size:17px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .hero-pole{left:-8px;width:18px}
+  .board{position:relative;right:auto;bottom:auto;width:100%;margin-top:-60px}
+  .hero-media{margin-bottom:10px}
+  .sec{padding:84px 0}
+  .sec-head{margin-bottom:38px}
+  .panel{padding:22px 16px}
+  .pros{grid-template-columns:repeat(3,1fr)}
+  .menu{grid-template-columns:1fr}
+  .menu-tabs button{font-size:24px;margin-right:14px}
+  .lgrid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .lcard.wide{grid-column:span 2}
+  .lcard .cap span{opacity:1;transform:none}
+  .team{grid-template-columns:1fr 1fr;gap:12px}
+  .tm b{font-size:26px}.tm p{display:none}
+  .tiers{grid-template-columns:1fr;gap:26px}
+  .qa button{font-size:17px}
+  .qa .ans p{padding-right:0}
+  .mbar{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.clip img{clip-path:none;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></g></symbol>
+</svg>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Skin fades</span><span><i>✂</i></span><span>Beard &amp; hot towel</span><span><i>✂</i></span><span>Silk press</span><span><i>✂</i></span><span>Color &amp; balayage</span><span><i>✂</i></span><span>Walk-ins welcome</span><span><i>✂</i></span><span>Kids cuts</span><span><i>✂</i></span>
+  <span>Skin fades</span><span><i>✂</i></span><span>Beard &amp; hot towel</span><span><i>✂</i></span><span>Silk press</span><span><i>✂</i></span><span>Color &amp; balayage</span><span><i>✂</i></span><span>Walk-ins welcome</span><span><i>✂</i></span><span>Kids cuts</span><span><i>✂</i></span>
+</div></div>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Gold Chair Barber and Hair Studio home"><span class="pole" aria-hidden="true"></span><span><b>Gold Chair</b><small>Barber &amp; Hair · HTX</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#book">Book</a><a href="#menu">Menu</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#club">Cut Club</a><a href="#visit">Visit</a>
+    </nav>
+    <span class="open-dot" id="openDot">Checking hours</span>
+    <a class="btn btn-red" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book now</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="mono">Montrose · Houston, Texas</p>
+        <h1>Fresh cut.<span class="fade">Zero <span class="red">wait.</span></span></h1>
+        <p class="lead">Barbers and stylists under one roof. See who's free right now, walk in or book your chair in 30 seconds. Fades, beards, silk press and color.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book a chair</a>
+          <a class="btn btn-line" href="tel:+17135550186"><svg aria-hidden="true"><use href="#i-phone"/></svg>(713) 555-0186</a>
+        </div>
+        <div class="proof">
+          <span><b>4.9★</b>sample rating</span>
+          <span><b>6</b>chairs</span>
+          <span><b>7 days</b>open late</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <span class="hero-pole" aria-hidden="true"></span>
+        <div class="hero-photo clip"><img src="https://images.unsplash.com/photo-1640301133543-41fe25ad6450?w=900&q=75&auto=format&fit=crop" alt="Barber finishing a clean skin fade with clippers" width="900" height="1125" fetchpriority="high"></div>
+        <aside class="board" aria-label="Live chair wait times">
+          <h4>Chairs right now <span>Live</span></h4>
+          <div id="chairs"></div>
+          <div class="walk">
+            <p>Walk-in wait<b id="walkWait">~10 min</b></p>
+            <button class="btn btn-brass" type="button" id="joinBtn">Join the list</button>
+          </div>
+          <form class="walk-form" id="walkForm"><label class="mono" for="walkName" style="position:absolute;left:-9999px">Your first name</label><input id="walkName" placeholder="First name" autocomplete="given-name" required><button class="btn btn-red" type="submit" style="height:40px;padding:0 14px;font-size:12.5px">Add me</button></form>
+          <p class="walk-msg" id="walkMsg" role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <!-- BOOKING -->
+  <section class="sec book" id="book">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">Book online</span><h2>Pick a cut.<br>Pick a chair.</h2></div>
+        <p>Choose your service, your barber or stylist, and a time that's really open. No calls, no back-and-forth.</p>
+      </div>
+      <div class="bk">
+        <div class="panel rv">
+          <div class="block">
+            <div class="step-h"><i>1</i><b>Service</b></div>
+            <div class="cat" role="group" aria-label="Category"><button type="button" data-cat="barber" aria-pressed="true">Barber</button><button type="button" data-cat="salon" aria-pressed="false">Salon</button></div>
+            <div class="svc-grid" id="svcGrid"></div>
+          </div>
+          <div class="block">
+            <div class="step-h"><i>2</i><b>Your pro</b></div>
+            <div class="pros" id="pros"></div>
+          </div>
+          <div class="block">
+            <div class="step-h"><i>3</i><b>Day &amp; time</b></div>
+            <div class="days" id="days" role="group" aria-label="Day"></div>
+            <div class="slots" id="slots" role="group" aria-label="Time"></div>
+            <p class="none" id="noSlots" hidden>Fully booked that day. Try another day or "Any pro".</p>
+          </div>
+        </div>
+        <aside class="ticket rv" aria-live="polite">
+          <div id="tkBody">
+            <p class="mono">Your booking</p>
+            <h3 id="tkSvc">Skin Fade</h3>
+            <dl>
+              <div><dt>Pro</dt><dd id="tkPro">Any pro</dd></div>
+              <div><dt>When</dt><dd id="tkWhen">Pick a time</dd></div>
+              <div><dt>Time in chair</dt><dd id="tkDur">45 min</dd></div>
+            </dl>
+            <div class="total"><span class="mono" style="color:var(--muted)">Total</span><b id="tkPrice">$45</b></div>
+            <form id="bkForm">
+              <label for="bkName" style="position:absolute;left:-9999px">Name</label><input id="bkName" placeholder="Your name" autocomplete="name" required>
+              <label for="bkPhone" style="position:absolute;left:-9999px">Phone</label><input id="bkPhone" type="tel" inputmode="tel" placeholder="Phone for text reminders" autocomplete="tel" required>
+              <button class="btn btn-red" type="submit" id="bkBtn" disabled>Pick a time first</button>
+            </form>
+            <p class="fine">Pay in the shop. Free changes up to 2 hours before.</p>
+          </div>
+          <div class="ok" id="ok" role="status">
+            <div class="seal"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3>You're booked</h3>
+            <p id="okText"></p>
+            <p class="demo">Demo website: no booking was made. On a live site the pro gets it instantly and you get a text reminder.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">Price menu</span><h2>The menu</h2></div>
+        <p>Every cut includes a hot towel finish and a free line-up within 7 days.</p>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Menu"><button type="button" role="tab" aria-selected="true" data-menu="barber">Barber</button><button type="button" role="tab" aria-selected="false" data-menu="salon">Salon</button></div>
+      <div class="menu" id="menuList" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="sec look" id="lookbook">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">Lookbook</span><h2>Show us<br>the look</h2></div>
+        <div class="filters" role="group" aria-label="Filter looks">
+          <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="fade" aria-pressed="false">Fades</button><button type="button" data-f="beard" aria-pressed="false">Beards</button><button type="button" data-f="salon" aria-pressed="false">Salon</button>
+        </div>
+      </div>
+      <div class="lgrid" id="lgrid"></div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">The team</span><h2>Your chair,<br>your pro</h2></div>
+        <p>Each pro has their own speciality. Pick one you like and they'll remember exactly how you like it.</p>
+      </div>
+      <div class="team" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <!-- CLUB -->
+  <section class="sec club" id="club" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">Membership</span><h2>Join the<br>Cut Club</h2><p>Stay fresh every week for less. Cancel any time, no contracts.</p></div>
+      </div>
+      <div>
+        <div class="tiers">
+          <article class="tier rv">
+            <h3>Line-up Club</h3>
+            <p class="pr">$35<small> / month</small></p>
+            <ul><li>Unlimited line-ups &amp; neck cleanups</li><li>10% off products</li><li>Book 2 weeks ahead</li></ul>
+            <a class="btn btn-line" href="#book">Join</a>
+          </article>
+          <article class="tier hot rv">
+            <span class="tag">Most popular</span>
+            <h3>Fresh Every Week</h3>
+            <p class="pr">$129<small> / month</small></p>
+            <ul><li>4 cuts a month (any barber service)</li><li>Priority booking &amp; skip the walk-in list</li><li>Free beard trim each visit</li></ul>
+            <a class="btn btn-red" href="#book">Join</a>
+          </article>
+        </div>
+        <div class="gift rv"><div><b>Gift cards</b><p>Any amount, sent by text in seconds. Perfect for Father's Day.</p></div><a class="btn btn-brass" href="tel:+17135550186">Get one</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="mono">Reviews</span><h2>Fresh out<br>the chair</h2></div>
+        <p><span class="stars" aria-label="5 stars">★★★★★</span><br>What clients say after their visit.</p>
+      </div>
+      <div class="rev">
+        <article class="rc rv"><div class="q" aria-hidden="true">“</div><p>Checked the live board, saw Marcus was free in 10, walked over from work. Cleanest fade I've had in Houston.</p><b>Andre W.</b><small>Skin fade · Midtown</small></article>
+        <article class="rc rv"><div class="q" aria-hidden="true">“</div><p>Lina did my silk press and it lasted two weeks through the humidity. Booking online took a minute.</p><b>Jasmine T.</b><small>Silk press · Third Ward</small></article>
+        <article class="rc rv"><div class="q" aria-hidden="true">“</div><p>Cut Club pays for itself by the third visit. My son and I both go now. Hot towel shave is a must.</p><b>Carlos M.</b><small>Cut Club member · Montrose</small></article>
+      </div>
+      <p class="rnote">Sample reviews for this demo website.</p>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec visit" id="visit" style="padding-top:20px">
+    <div class="wrap">
+      <div class="hours rv">
+        <span class="mono" style="color:var(--brass)">Visit</span>
+        <h3>Hours</h3>
+        <p style="color:var(--muted)">Westheimer Rd · Montrose · Houston, TX. Free parking behind the shop.</p>
+        <table id="hoursT"></table>
+        <div class="addr">
+          <a class="btn btn-red" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book</a>
+          <a class="btn btn-line" href="tel:+17135550186"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+        </div>
+      </div>
+      <div class="map rv" aria-label="Map showing the shop on Westheimer Road in Montrose">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="420" fill="#1E1B18"/>
+          <g stroke="#2C2824" stroke-width="18"><path d="M-10 90H610M-10 330H610M90 -10V430M250 -10V430M440 -10V430"/></g>
+          <g stroke="#262220" stroke-width="8"><path d="M-10 160H610M-10 260H610M170 -10V430M350 -10V430M520 -10V430"/></g>
+          <path d="M-10 212 H610" stroke="#3A332B" stroke-width="30"/>
+          <path d="M-10 212 H610" stroke="#C9A14A" stroke-width="2" stroke-dasharray="14 12" opacity=".6"/>
+          <path d="M120 -10 C160 120 120 300 200 430" stroke="#22407A" stroke-width="16" opacity=".55" fill="none"/>
+          <rect x="470" y="40" width="100" height="70" rx="6" fill="#23301F"/><rect x="30" y="290" width="120" height="90" rx="6" fill="#23301F"/>
+          <text x="330" y="246">WESTHEIMER RD</text><text x="460" y="128">PARK</text><text x="356" y="404">MONTROSE BLVD</text>
+          <g class="pin"><path d="M300 210c-16-20-28-34-28-50a28 28 0 0 1 56 0c0 16-12 30-28 50z" fill="#C8102E" stroke="#F3EDE2" stroke-width="3"/><circle cx="300" cy="160" r="10" fill="#F3EDE2"/></g>
+          <ellipse cx="300" cy="214" rx="18" ry="5" fill="#000" opacity=".5"/>
+          <rect x="324" y="132" width="132" height="30" rx="4" fill="#F3EDE2"/><text x="334" y="152" style="fill:#141210;font-weight:700">GOLD CHAIR</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" style="background:var(--bg2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head rv"><div><span class="mono">FAQ</span><h2>Before you<br>sit down</h2></div></div>
+      <div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you take walk-ins?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes, every day. Check the live board at the top of the page, then join the walk-in list from your phone and we'll text you when your chair is almost ready.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you cut kids' hair?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Kids 12 and under get their own price and a patient barber. Weekday afternoons are the quietest time for first haircuts.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I book barber and salon at the same time?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes. Book one service, then add the second for the same time with another pro. Great for couples and families.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">What if I'm running late or need to cancel?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Changes are free up to 2 hours before. If you're more than 15 minutes late we may need to shorten the service or move you to the next open slot.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">How do I pay?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Card, Apple Pay, Cash App or cash, in the shop after your service. Tips can go on the card.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2 class="rv">Get in<br>the chair.</h2>
+      <p class="rv">Book online in 30 seconds or walk in today. We'll keep the clippers warm.</p>
+      <div class="ctas rv"><a class="btn btn-red" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book now</a><a class="btn btn-line" href="tel:+17135550186"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call the shop</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="pole" aria-hidden="true"></span><span><b>Gold Chair</b><small>Barber &amp; Hair · HTX</small></span></a>
+    <nav aria-label="Footer"><a href="#book">Book</a><a href="#menu">Menu</a><a href="#lookbook">Lookbook</a><a href="#team">Team</a><a href="#club">Cut Club</a><a href="#visit">Hours</a><a href="tel:+17135550186">(713) 555-0186</a></nav>
+    <p class="credit">© <span id="yr">2026</span> Gold Chair Barber &amp; Hair Studio. Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. Gold Chair is a fictional shop; prices, reviews, wait times and the phone number are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a href="tel:+17135550186"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg>Hours</a>
+  <a class="bk" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book now</a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const U = (id, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- data ---------------- */
+  const PROS = [
+    { id: 'marcus', name: 'Marcus', role: 'Fades & designs', cat: 'barber', img: '1493256338651-d82f7acb2b38', bio: 'Twelve years behind the chair. Skin fades, tapers and freehand designs.' },
+    { id: 'deshawn', name: 'DeShawn', role: 'Beards & hot towel', cat: 'barber', img: '1640301133857-c4bc5789c1bb', bio: 'Beard sculpting, straight-razor shaves and classic scissor cuts.' },
+    { id: 'lina', name: 'Lina', role: 'Cuts & silk press', cat: 'salon', img: '1675034741473-afed58a142e8', bio: 'Precision cuts, blowouts and silk presses that survive Houston humidity.' },
+    { id: 'sofia', name: 'Sofía', role: 'Color & balayage', cat: 'salon', img: '1629397685944-7073f5589754', bio: 'Lived-in color, balayage and gloss. Bilingual, English & Spanish.' }
+  ];
+  const SVCS = [
+    { id: 'fade', cat: 'barber', name: 'Skin Fade', min: 45, price: 45, note: 'Bald or zero fade, blended to the top' },
+    { id: 'cut', cat: 'barber', name: 'Signature Cut', min: 45, price: 40, note: 'Clipper or scissor cut, wash and style' },
+    { id: 'cutbeard', cat: 'barber', name: 'Cut + Beard', min: 60, price: 60, note: 'Any cut plus beard shape and hot towel' },
+    { id: 'beard', cat: 'barber', name: 'Beard & Hot Towel', min: 30, price: 28, note: 'Shape, line and straight-razor edges' },
+    { id: 'lineup', cat: 'barber', name: 'Line-up', min: 15, price: 18, note: 'Edge up between cuts' },
+    { id: 'kids', cat: 'barber', name: 'Kids Cut (12 & under)', min: 30, price: 28, note: 'Patient barber, any style' },
+    { id: 'design', cat: 'barber', name: 'Hair Design', min: 20, price: 15, note: 'Freehand parts and patterns, add-on' },
+    { id: 'wcut', cat: 'salon', name: "Women's Cut & Style", min: 60, price: 65, note: 'Consultation, wash, cut and blow-dry' },
+    { id: 'blow', cat: 'salon', name: 'Wash & Blowout', min: 45, price: 45, note: 'Smooth, bouncy finish' },
+    { id: 'silk', cat: 'salon', name: 'Silk Press', min: 90, price: 95, note: 'Heat-protected press with trim' },
+    { id: 'color', cat: 'salon', name: 'Single-Process Color', min: 120, price: 110, note: 'Root touch-up or all-over color' },
+    { id: 'balayage', cat: 'salon', name: 'Balayage', min: 180, price: 190, note: 'Hand-painted, lived-in highlights' },
+    { id: 'twists', cat: 'salon', name: 'Natural Hair & Twists', min: 120, price: 120, note: 'Wash, treatment and twist styling' }
+  ];
+  const LOOKS = [
+    { t: 'Skin fade', f: 'fade', s: 'fade', img: '1640301133543-41fe25ad6450', cls: 'tall' },
+    { t: 'Taper + texture', f: 'fade', s: 'cut', img: '1648221122323-572c13a31663' },
+    { t: 'Part design', f: 'fade', s: 'design', img: '1568339434343-2a640a1a9946' },
+    { t: 'Silk press', f: 'salon', s: 'silk', img: '1658322558683-2524c9b62d04', cls: 'tall' },
+    { t: 'Full beard', f: 'beard', s: 'beard', img: '1630827020718-3433092696e7' },
+    { t: 'Balayage', f: 'salon', s: 'balayage', img: '1793328556262-79fab6efd759' },
+    { t: 'Beard sculpt', f: 'beard', s: 'cutbeard', img: '1599011176306-4a96f1516d4d', cls: 'wide' },
+    { t: 'Fade + beard', f: 'beard', s: 'cutbeard', img: '1701891123509-e983d6c45259' },
+    { t: 'Natural twists', f: 'salon', s: 'twists', img: '1761819921345-a5c1cedd19c5' },
+    { t: 'Soft layers', f: 'salon', s: 'wcut', img: '1560869713-7d0a29430803' }
+  ];
+  // Houston hours (0 = Sunday)
+  const HOURS = { 0: [10, 16], 1: null, 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [8, 18] };
+  const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const fmtH = (h) => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return `${((hh + 11) % 12) + 1}${m ? ':' + String(m).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`; };
+
+  /* ---------------- header / open now / mobile bar ---------------- */
+  $('#yr').textContent = new Date().getFullYear();
+  const htx = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h: (+g('hour') % 24) + (+g('minute')) / 60 }; };
+  const now = htx(), todayH = HOURS[now.d], isOpen = !!todayH && now.h >= todayH[0] && now.h < todayH[1];
+  const dot = $('#openDot'); dot.classList.toggle('on', isOpen);
+  dot.textContent = isOpen ? `Open now · till ${fmtH(todayH[1])}` : 'Closed now';
+  $('#hoursT').innerHTML = [2, 3, 4, 5, 6, 0, 1].map((d) => `<tr class="${d === now.d ? 'today' : ''}"><td>${DAYN[d]}</td><td>${HOURS[d] ? fmtH(HOURS[d][0]) + ' – ' + fmtH(HOURS[d][1]) : 'Closed'}</td></tr>`).join('');
+  const mbar = $('#mbar'); addEventListener('scroll', () => mbar.classList.toggle('on', scrollY > 500), { passive: true });
+
+  /* ---------------- live chair board ---------------- */
+  const chairs = [
+    { p: PROS[0], w: 12 }, { p: PROS[1], w: 0 }, { p: PROS[2], w: 34 }, { p: PROS[3], w: 58 }
+  ];
+  function drawChairs() {
+    $('#chairs').innerHTML = chairs.map((c) => `<div class="chair"><img src="${U(c.p.img, 80)}" alt="" width="34" height="34" loading="lazy"><div><b>${c.p.name}</b><small>${c.p.role}</small></div><span class="st ${c.w ? '' : 'free'}">${c.w ? c.w + ' min' : 'Free now'}</span></div>`).join('');
+    const barb = chairs.filter((c) => c.p.cat === 'barber').map((c) => c.w);
+    const m = Math.min(...barb);
+    $('#walkWait').textContent = m ? `~${m} min` : 'No wait';
+  }
+  drawChairs();
+  // a "minute" passes every 8 seconds so the demo feels alive
+  setInterval(() => { chairs.forEach((c) => { c.w = c.w > 0 ? c.w - 1 : (Math.random() < .3 ? 25 + Math.floor(Math.random() * 30) : 0); }); drawChairs(); }, 8000);
+  $('#joinBtn').addEventListener('click', () => { $('#walkForm').classList.add('on'); $('#joinBtn').hidden = true; $('#walkName').focus(); });
+  $('#walkForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const n = $('#walkName').value.trim(); if (!n) return;
+    $('#walkForm').classList.remove('on');
+    const m = $('#walkWait').textContent;
+    $('#walkMsg').textContent = m === 'No wait' ? `A chair is free right now, ${n}. Head over and say your name at the desk. (Demo: no text is sent.)` : `You're #2 on the list, ${n}. Wait is ${m.replace('~', 'about ')}; we'll text you 10 minutes before. (Demo: no text is sent.)`;
+    $('#walkMsg').classList.add('on');
+  });
+
+  /* ---------------- booking ---------------- */
+  const st = { cat: 'barber', svc: 'fade', pro: 'any', day: null, time: null };
+  const svc = () => SVCS.find((s) => s.id === st.svc);
+  const days = [];
+  { const base = new Date(); for (let i = 0; days.length < 10 && i < 14; i++) { const d = new Date(base); d.setDate(base.getDate() + i); days.push(d); } }
+  // deterministic "booked" slots so the calendar looks real but stays the same between visits
+  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967295; };
+  function slotsFor(d, proId) {
+    const H = HOURS[d.getDay()]; if (!H) return [];
+    const dur = svc().min / 60, out = [];
+    const pros = proId === 'any' ? PROS.filter((p) => p.cat === st.cat) : PROS.filter((p) => p.id === proId);
+    const isToday = d.toDateString() === new Date().toDateString();
+    for (let t = H[0]; t + dur <= H[1] + 1e-9; t += .5) {
+      if (isToday && t <= now.h + .5) continue;
+      const free = pros.some((p) => hash(p.id + d.toDateString() + t) > .45);
+      out.push({ t, free });
+    }
+    return out;
+  }
+  function drawSvcs() {
+    $('#svcGrid').innerHTML = SVCS.filter((s) => s.cat === st.cat).map((s) => `<button type="button" class="svc-btn" data-svc="${s.id}" aria-pressed="${s.id === st.svc}"><b>${s.name}</b><small><span>${s.min} min</span><span>$${s.price}</span></small></button>`).join('');
+    $$('#svcGrid button').forEach((b) => b.onclick = () => { st.svc = b.dataset.svc; st.time = null; drawSvcs(); drawSlots(); drawTicket(); });
+  }
+  function drawPros() {
+    $('#pros').innerHTML = `<button type="button" class="pro" data-pro="any" aria-pressed="${st.pro === 'any'}"><span class="any">✂</span><b>Any pro</b><small>First available</small></button>` +
+      PROS.map((p) => `<button type="button" class="pro" data-pro="${p.id}" aria-pressed="${st.pro === p.id}" ${p.cat !== st.cat ? 'disabled' : ''}><img src="${U(p.img, 140)}" alt="" width="58" height="58" loading="lazy"><b>${p.name}</b><small>${p.role}</small></button>`).join('');
+    $$('#pros button').forEach((b) => b.onclick = () => { if (b.disabled) return; st.pro = b.dataset.pro; st.time = null; drawPros(); drawSlots(); drawTicket(); });
+  }
+  function drawDays() {
+    $('#days').innerHTML = days.map((d, i) => `<button type="button" class="day" data-i="${i}" aria-pressed="${st.day === i}" ${HOURS[d.getDay()] ? '' : 'disabled'} aria-label="${d.toDateString()}"><small>${i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${d.getDate()}</b></button>`).join('');
+    $$('#days button').forEach((b) => b.onclick = () => { if (b.disabled) return; st.day = +b.dataset.i; st.time = null; drawDays(); drawSlots(); drawTicket(); });
+  }
+  function drawSlots() {
+    if (st.day == null) { st.day = days.findIndex((d) => slotsFor(d, st.pro).some((s) => s.free)); drawDays(); }
+    const list = slotsFor(days[st.day], st.pro);
+    $('#slots').innerHTML = list.map((s) => `<button type="button" class="slot" data-t="${s.t}" ${s.free ? '' : 'disabled'} aria-pressed="${st.time === s.t}">${fmtH(s.t)}</button>`).join('');
+    $('#noSlots').hidden = list.some((s) => s.free);
+    $$('#slots button').forEach((b) => b.onclick = () => { if (b.disabled) return; st.time = +b.dataset.t; $$('#slots button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawTicket(); });
+  }
+  function drawTicket() {
+    const s = svc(), p = PROS.find((x) => x.id === st.pro);
+    $('#tkSvc').textContent = s.name;
+    $('#tkPro').textContent = p ? p.name : 'Any pro';
+    $('#tkDur').textContent = s.min >= 60 ? `${Math.floor(s.min / 60)} h${s.min % 60 ? ' ' + (s.min % 60) + ' min' : ''}` : `${s.min} min`;
+    $('#tkPrice').textContent = '$' + s.price;
+    const d = days[st.day];
+    $('#tkWhen').textContent = st.time != null ? `${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${fmtH(st.time)}` : 'Pick a time';
+    const btn = $('#bkBtn'); btn.disabled = st.time == null; btn.textContent = st.time == null ? 'Pick a time first' : 'Confirm booking';
+  }
+  $$('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+    st.cat = b.dataset.cat; $$('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    st.svc = SVCS.find((s) => s.cat === st.cat).id; st.pro = 'any'; st.time = null; st.day = null;
+    drawSvcs(); drawPros(); drawSlots(); drawTicket();
+  }));
+  $('#bkPhone').addEventListener('input', (e) => e.target.setCustomValidity(e.target.value.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a 10-digit phone number'));
+  $('#bkForm').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!e.target.reportValidity() || st.time == null) return;
+    const p = PROS.find((x) => x.id === st.pro), d = days[st.day];
+    let who = p ? p.name : null;
+    if (!who) { const c = PROS.filter((x) => x.cat === st.cat); who = c.find((x) => hash(x.id + d.toDateString() + st.time) > .45)?.name || c[0].name; }
+    $('#okText').textContent = `${$('#bkName').value.trim().split(' ')[0]}, see you ${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at ${fmtH(st.time)} with ${who} for your ${svc().name.toLowerCase()}.`;
+    $('#tkBody').hidden = true; $('#ok').classList.add('on');
+  });
+  function bookService(id) {
+    const s = SVCS.find((x) => x.id === id); if (!s) return;
+    if (s.cat !== st.cat) $(`[data-cat="${s.cat}"]`).click();
+    st.svc = id; st.time = null; drawSvcs(); drawSlots(); drawTicket();
+    $('#book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }
+  drawSvcs(); drawPros(); drawSlots(); drawTicket();
+
+  /* ---------------- menu ---------------- */
+  function drawMenu(cat) {
+    $('#menuList').innerHTML = SVCS.filter((s) => s.cat === cat).map((s, i) => `<div class="mi" style="animation-delay:${i * 50}ms"><b>${s.name}</b><i></i><span>$${s.price}</span><small>${s.note} <em>${s.min} min</em> <a class="bk-link" href="#book" data-book="${s.id}">Book ✂</a></small></div>`).join('');
+    $$('#menuList [data-book]').forEach((a) => a.onclick = (e) => { e.preventDefault(); bookService(a.dataset.book); });
+  }
+  $$('[data-menu]').forEach((b) => b.addEventListener('click', () => { $$('[data-menu]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); drawMenu(b.dataset.menu); }));
+  drawMenu('barber');
+
+  /* ---------------- lookbook ---------------- */
+  $('#lgrid').innerHTML = LOOKS.map((l) => `<a href="#book" class="lcard clip ${l.cls || ''}" data-f="${l.f}" data-s="${l.s}"><img src="${U(l.img, l.cls ? 900 : 600)}" alt="${l.t}" loading="lazy" width="600" height="600"><div class="cap"><div><small>${l.f === 'salon' ? 'Salon' : l.f === 'beard' ? 'Beard' : 'Barber'}</small><b>${l.t}</b></div><span>Book this look</span></div></a>`).join('');
+  $$('#lgrid .lcard').forEach((c) => c.addEventListener('click', (e) => { e.preventDefault(); bookService(c.dataset.s); }));
+  $$('[data-f]').forEach((b) => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => {
+    $$('.filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('#lgrid .lcard').forEach((c) => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.f !== b.dataset.f));
+  }); });
+
+  /* ---------------- team ---------------- */
+  $('#teamGrid').innerHTML = PROS.map((p) => `<article class="tm rv"><figure class="clip"><img src="${U(p.img, 600)}" alt="${p.name}, ${p.role}" loading="lazy" width="600" height="660"></figure><div><small>${p.role}</small><b>${p.name}</b><p>${p.bio}</p><a href="#book" data-pro-book="${p.id}">Book ${p.name}</a></div></article>`).join('');
+  $$('[data-pro-book]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); const p = PROS.find((x) => x.id === a.dataset.proBook);
+    if (p.cat !== st.cat) $(`[data-cat="${p.cat}"]`).click();
+    st.pro = p.id; st.time = null; st.day = null; drawPros(); drawSlots(); drawTicket();
+    $('#book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------------- FAQ ---------------- */
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, open = !it.classList.contains('open');
+    $$('.qa.open').forEach((o) => { o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (open) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* ---------------- reveal ---------------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv, .clip').forEach((el, i) => { if (el.classList.contains('rv')) el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+})();
+</script>
+</body>
+</html>
