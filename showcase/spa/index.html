@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUSH Bathhouse &amp; Spa | Day Spa in Asheville, NC (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for a bathhouse and day spa in Asheville: a hero that opens into rippling water you can touch, a guided breathing moment, a thermal circuit guide, a ritual builder with live pricing and a gift card designer.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/spa">
+<meta name="theme-color" content="#F2EDE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231E2A23'/%3E%3Cpath d='M14 36c6-6 12-6 18 0s12 6 18 0M14 28c6-6 12-6 18 0s12 6 18 0' fill='none' stroke='%23E6D3B0' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/spa">
+<meta property="og:title" content="HUSH Bathhouse & Spa | Asheville day spa (demo)">
+<meta property="og:description" content="A hero that opens into rippling water you can touch, a ritual builder and a gift card designer. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/spa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/spa.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"HUSH Bathhouse & Spa (demo)","url":"https://ghufrannaseer.github.io/spa","image":"https://ghufrannaseer.github.io/assets/og/spa.jpg","description":"Demo website for a bathhouse and day spa in Asheville, North Carolina, with a hero that opens into interactive rippling water, a guided breathing moment, a thermal circuit guide, a ritual builder with live pricing and a gift card designer.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"}}
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{background:#F2EDE4}
+:root{
+  --linen:#F2EDE4;--paper:#F7F3EC;--stone:#E4DACB;--ink:#1E2A23;--ink2:#3D4A41;--mute:#6F7A70;--line:rgba(30,42,35,.14);--line2:rgba(30,42,35,.24);
+  --moss:#5E6F52;--sage:#DCE3D3;--honey:#C49A5A;--accent:#C49A5A;--warm:#D98A5B;--cold:#7FA7B5;
+  --serif:"Fraunces",Georgia,serif;--sans:"Albert Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.2,1);
+  --fs:min(19.6vh,13.2vw);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 120;line-height:1;letter-spacing:-.015em;margin:0}
+h2 em,h3 em{font-style:italic;color:var(--moss)}
+p{margin:0}
+b{font-weight:500}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:8px}
+.k{font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--moss)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:400;letter-spacing:.02em;white-space:nowrap;transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s}
+.btn svg{width:17px;height:17px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--moss);box-shadow:0 16px 30px -16px rgba(30,42,35,.6)}
+.btn-line{border:1px solid var(--line2)}
+.btn-line:hover{background:var(--paper);border-color:var(--ink)}
+.btn-honey{background:var(--accent);color:var(--ink);transition:background .6s,transform .35s var(--ease)}
+.btn-honey:hover{filter:brightness(1.06)}
+
+/* ========== HERO (pill reveal) ========== */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#fff}
+.paper{position:absolute;inset:0;background:var(--linen);opacity:0}
+.paper svg{position:absolute;inset:0;width:100%;height:100%}
+.word{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:.026em;font-family:var(--serif);font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:var(--fs);line-height:.8;letter-spacing:-.045em;color:var(--ink);z-index:3}
+.word span{display:block}
+.pill{position:relative;height:1.81em;width:.012em;border-radius:999px;overflow:hidden;background:#d8d3cf;clip-path:inset(50% 0);flex:none}
+.pill canvas,.pill img{position:absolute;left:50%;top:0;height:100%;width:max(100%,4.2em);transform:translateX(-50%);object-fit:cover;display:block}
+.pill img{z-index:0}.pill canvas{z-index:1}
+.pill .line{position:absolute;inset:0;background:#b9b9b9;z-index:2}
+.pill .ico{position:absolute;top:50%;transform:translateY(-50%);width:.17em;height:.17em;color:#fff;opacity:0;z-index:3;filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+.pill .ico.l{left:.2em}.pill .ico.r{right:.2em}
+.pill .hint{position:absolute;left:50%;bottom:.12em;transform:translateX(-50%);font-family:var(--sans);font-weight:400;font-size:max(11px,.06em);letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:0;z-index:3;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.hfoot{position:absolute;left:calc(var(--fs)*.27);right:calc(var(--fs)*.27);bottom:calc(var(--fs)*.22);z-index:4;display:flex;align-items:flex-end;gap:calc(var(--fs)*.18);transform:translateY(160%)}
+.hfoot p{width:calc(var(--fs)*1.6);min-width:260px;font-size:max(14px,calc(var(--fs)*.07));line-height:1.5;color:var(--ink2)}
+.hfoot p::first-letter{float:left;font-family:var(--serif);font-size:2.6em;line-height:.85;padding:.06em .1em 0 0;color:var(--ink);font-weight:500}
+.hfoot .rule{flex:1;height:1px;background:var(--line2);transform:scaleX(0);margin-bottom:26px}
+.hfoot .btn{flex:none}
+
+/* ========== sections ========== */
+.sec{padding:130px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px}
+.head h2{font-size:clamp(46px,6vw,88px);margin-top:16px}
+.head p{max-width:400px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+
+/* floating nav */
+.tnav{display:block;position:fixed;top:14px;left:50%;z-index:60;width:min(1180px,calc(100% - 28px));transform:translateX(-50%);animation:tnIn 1s var(--ease) 1.2s both}
+@keyframes tnIn{from{opacity:0;transform:translate(-50%,-30px)}}
+.tnav .bar{flex:1 1 auto;width:100%;display:flex;align-items:center;gap:18px;height:62px;padding:0 8px 0 22px;border-radius:999px;background:rgba(242,237,228,.62);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(30,42,35,.08);box-shadow:0 1px 0 rgba(255,255,255,.6) inset;transition:background .45s,border-color .45s,box-shadow .45s,color .45s,height .45s var(--ease);color:var(--ink)}
+.tnav.sc .bar{height:58px;background:rgba(242,237,228,.86);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -22px rgba(30,42,35,.35)}
+.tnav.dk .bar{background:rgba(30,42,35,.72);border-color:rgba(242,237,228,.12);color:var(--paper);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -22px rgba(0,0,0,.5)}
+.tnav .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:500;letter-spacing:.2em;font-size:19px;white-space:nowrap}
+.tnav .logo svg{width:26px;height:26px;flex:none}
+.tnav .links{position:relative;display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:999px}
+.tnav .links a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;font-size:14px;opacity:.72;transition:opacity .3s,color .35s;white-space:nowrap}
+.tnav .links a:hover,.tnav .links a.now{opacity:1}
+.tnav .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:rgba(30,42,35,.08);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s,background .45s}
+.tnav.dk .ind{background:rgba(242,237,228,.14)}
+.tnav .stat{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.75;white-space:nowrap}
+.tnav .stat i{width:7px;height:7px;border-radius:50%;background:var(--dot,#8fbf7f);box-shadow:0 0 0 0 var(--dot,#8fbf7f);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tnav .book{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 8px 0 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14.5px;white-space:nowrap;transition:background .35s,color .35s}
+.tnav .book b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent,#C49A5A);color:var(--ink);transition:transform .4s var(--ease)}
+.tnav .book:hover b{transform:rotate(-45deg)}
+.tnav .book svg{width:14px;height:14px}
+.tnav.dk .book{background:var(--paper);color:var(--ink)}
+.tnav .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;border-color:rgba(127,127,127,.35);place-items:center;flex:none}
+.tnav .burger span{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:background .3s}
+.tnav .burger span::before,.tnav .burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+.tnav .burger span::before{top:-6px}.tnav .burger span::after{top:6px}
+.tnav.open .burger span{background:transparent}
+.tnav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.tnav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.msheet{position:fixed;inset:0;z-index:58;background:var(--ink);color:var(--paper);padding:100px 26px 30px;display:flex;flex-direction:column;clip-path:circle(0% at calc(100% - 50px) 45px);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s;overflow-y:auto}
+.msheet.on{clip-path:circle(150% at calc(100% - 50px) 45px);visibility:visible;transition:clip-path .7s var(--ease)}
+.msheet nav{display:flex;flex-direction:column}
+.msheet nav a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid rgba(242,237,228,.12);font-family:var(--serif);font-size:clamp(30px,8.5vw,44px);line-height:1.1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s var(--ease)}
+.msheet nav a small{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:#E6D3B0;width:22px}
+.msheet.on nav a{opacity:1;transform:none}
+.msheet.on nav a:nth-child(2){transition-delay:.05s}.msheet.on nav a:nth-child(3){transition-delay:.1s}.msheet.on nav a:nth-child(4){transition-delay:.15s}.msheet.on nav a:nth-child(5){transition-delay:.2s}.msheet.on nav a:nth-child(6){transition-delay:.25s}.msheet.on nav a:nth-child(1){transition-delay:0s}
+.msheet .ph{margin-top:auto;padding-top:26px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:rgba(242,237,228,.7)}
+.msheet .ph a.btn{background:var(--paper);color:var(--ink)}
+@media (max-width:1180px){.tnav .stat{display:none}}
+@media (max-width:960px){.tnav .links{display:none}.tnav .burger{display:grid}.tnav .bar{gap:10px;justify-content:space-between}.tnav .book{margin-left:auto}}
+@media (max-width:420px){.tnav{top:10px;width:calc(100% - 20px)}.tnav .bar{height:56px;padding:0 6px 0 16px}.tnav .logo{font-size:17px;gap:8px}.tnav .logo svg{width:22px;height:22px}.tnav .book{height:44px;padding:0 6px 0 14px;font-size:14px}.tnav .book b{width:30px;height:30px}.tnav .burger{width:44px;height:44px}}
+@media (max-width:340px){.tnav .book span{display:none}.tnav .book{padding:0 6px}}
+@media (prefers-reduced-motion:reduce){.tnav{animation:none}.msheet,.msheet nav a{transition:none}}
+
+/* language switcher */
+.lang{position:relative;flex:none}
+.lbtn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:999px;border:1px solid rgba(127,127,127,.3);font-size:13.5px;font-weight:500;letter-spacing:.04em;transition:background .3s,border-color .3s}
+.lbtn:hover{background:rgba(30,42,35,.06)}
+.tnav.dk .lbtn:hover{background:rgba(242,237,228,.1)}
+.lbtn svg{width:16px;height:16px;flex:none}
+.lbtn .cv{width:10px;height:10px;transition:transform .3s}
+.lang.open .lbtn .cv{transform:rotate(180deg)}
+.lmenu{position:absolute;top:calc(100% + 12px);inset-inline-end:0;min-width:230px;padding:8px;margin:0;list-style:none;border-radius:22px;background:rgba(250,247,241,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(30,42,35,.08);box-shadow:0 30px 60px -24px rgba(30,42,35,.45);color:var(--ink);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+.lang.open .lmenu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--ease)}
+.lmenu .lh{padding:8px 12px 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lmenu button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;text-align:start;font-size:15px;transition:background .25s}
+.lmenu button:hover,.lmenu button:focus-visible{background:rgba(30,42,35,.06)}
+.lmenu button b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(30,42,35,.06);font-size:11.5px;font-weight:600;letter-spacing:.04em;flex:none}
+.lmenu button small{display:block;font-size:12px;color:var(--mute)}
+.lmenu button[aria-checked="true"]{background:var(--ink);color:var(--paper)}
+.lmenu button[aria-checked="true"] b{background:var(--accent,#C49A5A);color:var(--ink)}
+.lmenu button[aria-checked="true"] small{color:rgba(242,237,228,.65)}
+.mlang{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mlang button{height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(242,237,228,.25);font-size:14px;color:var(--paper);transition:background .3s}
+.mlang button[aria-checked="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.ltoast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);transition:opacity .35s,transform .45s var(--ease);white-space:nowrap}
+.ltoast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.tnav .lang{display:none}.ltoast{bottom:96px}}
+/* right-to-left (Arabic) */
+html[lang="ar"]{--serif:"Noto Naskh Arabic","Fraunces",Georgia,serif;--sans:"IBM Plex Sans Arabic","Albert Sans",system-ui,sans-serif}
+html[lang="ar"] body *{letter-spacing:0!important}
+html[lang="ar"] em{font-style:normal}
+html[lang="ar"] .hfoot p::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;font-family:inherit;font-weight:inherit}
+html[dir="rtl"] .word,html[dir="rtl"] .xs,html[dir="rtl"] .moments,html[dir="rtl"] .mrow,html[dir="rtl"] .xs-prog{direction:ltr}
+html[dir="rtl"] .xc{direction:rtl}
+html[dir="rtl"] svg:has(use[href="#arrow"]){transform:scaleX(-1)}
+html[dir="rtl"] .xs-ctrl svg:has(use[href="#arrow"]){transform:none}
+html[dir="rtl"] .xs-ctrl .prev svg{transform:rotate(180deg)}
+html[dir="rtl"] .tnav .book:hover b{transform:rotate(45deg)}
+html[dir="rtl"] .lmenu{transform-origin:top left}
+html[dir="rtl"] .msheet{clip-path:circle(0% at 50px 45px)}
+html[dir="rtl"] .msheet.on{clip-path:circle(150% at 50px 45px)}
+
+/* experiences carousel */
+.xs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.xs-head h2{font-size:clamp(46px,6vw,88px);margin-top:16px}
+.xs-ctrl{display:flex;align-items:center;gap:14px}
+.xs-ctrl button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.xs-ctrl button:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.xs-ctrl button:disabled{opacity:.3;cursor:default}
+.xs-ctrl svg{width:18px;height:18px}
+.xs-ctrl .prev svg{transform:rotate(180deg)}
+.xs-prog{position:relative;height:2px;background:var(--line);border-radius:2px;margin-top:30px;overflow:hidden}
+.xs-prog i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--ink);border-radius:2px;transition:transform .2s linear}
+.xs{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(32px,calc((100vw - 1220px)/2 + 32px));scrollbar-width:none;padding:10px max(32px,calc((100vw - 1220px)/2 + 32px)) 20px;margin:0 calc(50% - 50vw);cursor:grab;-webkit-overflow-scrolling:touch}
+.xs::-webkit-scrollbar{display:none}
+.xs.drag{cursor:grabbing;scroll-snap-type:none}
+.xs.drag .xc{pointer-events:none}
+.xc{position:relative;flex:none;width:clamp(280px,29vw,410px);aspect-ratio:3/4;min-height:fit-content;display:flex;flex-direction:column;padding:20px 22px 22px;border-radius:28px;overflow:hidden;scroll-snap-align:start;color:#fff;background:var(--stone);transform:scale(.94);transition:transform .7s var(--ease),box-shadow .7s;isolation:isolate}
+.xc.act{transform:none;box-shadow:0 40px 60px -36px rgba(30,42,35,.55)}
+.xc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease);z-index:-2}
+.xc:hover img,.xc.act img{transform:scale(1)}
+.xc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,17,.1) 25%,rgba(15,20,17,.82))}
+.xc .tag{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:auto;padding-bottom:16px}
+.xc .tag span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-size:12px;letter-spacing:.06em}
+.xc .body{position:relative}
+.xc .n{font-family:var(--serif);font-size:13px;letter-spacing:.2em;opacity:.7}
+.xc h3{font-size:clamp(30px,2.6vw,38px);margin:6px 0 8px}
+.xc p{font-size:14.5px;color:rgba(255,255,255,.82);max-width:320px}
+.xc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.xc .foot b{font-family:var(--serif);font-weight:400;font-size:26px}
+.xc .foot button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;transition:background .3s,transform .3s var(--ease)}
+.xc .foot button:hover{background:#E6D3B0;transform:translateX(2px)}
+.xc .foot button svg{width:15px;height:15px}
+
+/* parallax band */
+.band{position:relative;height:88vh;min-height:520px;overflow:hidden;clip-path:inset(var(--ci,8%) var(--cs,6%) round 40px);display:grid;place-items:center;text-align:center;color:#fff}
+.band img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:scale(var(--bz,1.18)) translateY(var(--by,0));will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 55%,rgba(15,20,17,.25),rgba(15,20,17,.6))}
+.band .in{position:relative;z-index:1;padding:0 24px}
+.band .k{color:#E6D3B0}
+.band h2{font-size:clamp(50px,8vw,124px);margin:16px 0 18px}
+.band h2 em{color:#E6D3B0}
+.band p{max-width:460px;margin:0 auto 28px;color:rgba(255,255,255,.86);font-size:18px}
+.band .btn{background:#fff;color:var(--ink)}
+.band .btn:hover{background:#E6D3B0}
+
+/* moments marquee */
+.moments{padding:20px 0 0;overflow:hidden}
+.mrow{display:flex;gap:16px;width:max-content;margin-bottom:16px;animation:mm 60s linear infinite}
+.mrow.mrev{animation-direction:reverse;animation-duration:70s}
+.moments:hover .mrow{animation-play-state:paused}
+.mrow figure{margin:0;flex:none;height:clamp(180px,22vw,280px);border-radius:22px;overflow:hidden;position:relative;background:var(--stone)}
+.mrow figure.w{aspect-ratio:3/2}.mrow figure.t{aspect-ratio:3/4}.mrow figure.s{aspect-ratio:1}
+.mrow img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.9)}
+.mrow figure:hover img{transform:scale(1.07);filter:saturate(1.05)}
+@keyframes mm{to{transform:translateX(-50%)}}
+
+/* curtain reveal for photos */
+.cur{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+.cur.in{clip-path:inset(0 0 0 0)}
+.cur img{transform:scale(1.15);transition:transform 1.8s var(--ease)}
+.cur.in img{transform:scale(1)}
+
+/* breathe */
+.breathe{background:var(--ink);color:var(--paper);text-align:center;overflow:hidden}
+.breathe .k{color:#C9D3BE}
+.breathe h2{font-size:clamp(42px,5vw,72px);margin:14px 0 10px}
+.breathe h2 em{color:#E6D3B0}
+.breathe .sub{color:rgba(247,243,236,.7);max-width:460px;margin:0 auto}
+.orb{position:relative;width:min(340px,62vw);aspect-ratio:1;margin:clamp(60px,9vw,90px) auto clamp(70px,10vw,100px);display:grid;place-items:center;pointer-events:none}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(230,211,176,.25)}
+.orb .ring:nth-child(2){inset:-14%;opacity:.5}.orb .ring:nth-child(3){inset:-28%;opacity:.25}
+.orb .ball{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3E6CC,#C49A5A 55%,#7E6A44);box-shadow:0 0 80px rgba(196,154,90,.45);transform:scale(.62);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+.orb .say{position:relative;font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-style:italic;color:var(--ink);transition:opacity .6s}
+.orb .count{position:absolute;bottom:-2.2em;left:0;right:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,236,.6)}
+.breathe .btn{position:relative;z-index:2;background:var(--paper);color:var(--ink)}
+.breathe .btn:hover{background:#E6D3B0}
+.breathe .after{margin-top:22px;min-height:28px;color:#E6D3B0;font-family:var(--serif);font-style:italic;font-size:22px}
+
+/* circuit */
+.circuit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center}
+.stations{display:flex;flex-direction:column;gap:10px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--paper);text-align:left;transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.st:hover{transform:translateX(4px)}
+.st[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.st i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:18px;color:#fff}
+.st b{display:block;font-weight:500;font-size:16.5px}
+.st small{display:block;font-size:13.5px;opacity:.7}
+.st em{font-style:normal;font-family:var(--serif);font-size:24px}
+.thermo{position:relative;border-radius:30px;overflow:hidden;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;color:#fff;background:#2a2a2a}
+.thermo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s,transform 1.4s var(--ease)}
+.thermo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(10,14,12,.8))}
+.thermo>*:not(img){position:relative;z-index:1}
+.thermo .temp{font-family:var(--serif);font-size:clamp(84px,10vw,140px);line-height:.9;font-variation-settings:"SOFT" 100,"opsz" 144}
+.thermo .temp small{font-size:.35em;vertical-align:top;margin-left:.08em}
+.thermo h3{font-size:38px;margin:6px 0 8px}
+.thermo p{max-width:440px;color:rgba(255,255,255,.85)}
+.gauge{position:absolute;right:28px;top:28px;bottom:28px;width:10px;border-radius:10px;background:rgba(255,255,255,.2);overflow:hidden}
+.gauge i{position:absolute;left:0;right:0;bottom:0;border-radius:10px;transition:height 1s var(--ease),background 1s}
+.tnav{display:flex;align-items:center;gap:12px;margin-top:22px}
+.tnav .btn{height:44px;padding:0 20px;font-size:14px;background:#fff;color:var(--ink)}
+.tnav .dots{display:flex;gap:6px}
+.tnav .dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s,transform .3s}
+.tnav .dots span.on{background:#fff;transform:scale(1.3)}
+
+/* ritual builder */
+.builder{background:var(--paper);border-block:1px solid var(--line)}
+.rb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:start}
+.rbform{display:grid;gap:30px}
+.rstep{display:flex;align-items:baseline;gap:12px;font-family:var(--serif);font-size:26px;margin-bottom:14px}
+.rstep i{font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--moss)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line2);background:var(--linen);border-radius:16px;padding:12px 16px;text-align:left;font-size:15px;transition:border-color .3s,background .3s,color .3s,transform .3s var(--ease)}
+.opt small{display:block;font-size:12.5px;color:var(--mute)}
+.opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt[aria-pressed="true"] small{color:rgba(247,243,236,.7)}
+.press{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.press input{width:100%;accent-color:var(--moss)}
+.press b{display:block;text-align:center;grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+.oils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.oil{border-radius:18px;padding:14px;border:1px solid var(--line2);background:var(--linen);text-align:left;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.oil:hover{transform:translateY(-3px)}
+.oil[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.oil .sw{width:34px;height:34px;border-radius:50%;margin-bottom:10px;box-shadow:inset 0 -6px 10px rgba(0,0,0,.12)}
+.oil b{display:block;font-weight:500;font-size:15px}
+.oil small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4}
+.ticket{position:sticky;top:100px;border-radius:28px;background:var(--ink);color:var(--paper);padding:30px;overflow:hidden}
+.ticket::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.4;transition:background .8s}
+.ticket>*{position:relative}
+.ticket .k{color:#C9D3BE}
+.ticket h3{font-size:34px;margin:8px 0 18px}
+.flow{list-style:none;margin:0 0 20px;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(247,243,236,.2)}
+.flow li{position:relative;padding:0 0 14px 28px;font-size:14.5px;animation:fl .5s var(--ease) both}
+.flow li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--accent);transition:background .8s}
+.flow li b{display:block;font-weight:500;font-size:15.5px}
+.flow li span{color:rgba(247,243,236,.65)}
+@keyframes fl{from{opacity:0;transform:translateX(-8px)}}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(247,243,236,.2);padding-top:16px;margin-bottom:18px}
+.total span{color:rgba(247,243,236,.7);font-size:14px}
+.total b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1}
+.ticket .btn{width:100%}
+.ticket .fine{font-size:12.5px;color:rgba(247,243,236,.55);margin-top:12px}
+.ok{display:none}.ok.on{display:block;animation:fl .5s var(--ease)}
+.ok p{font-size:15px;color:rgba(247,243,236,.85)}
+.ok .demo{margin-top:12px;font-size:12.5px;border:1px dashed rgba(247,243,236,.3);border-radius:14px;padding:12px;color:rgba(247,243,236,.65)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:12.5px;letter-spacing:.06em;color:var(--mute)}
+.fld input,.fld select,.fld textarea{height:50px;border-radius:14px;border:1px solid var(--line2);background:var(--paper);padding:0 14px;font-size:16px;font-weight:300}
+.fld textarea{height:84px;padding:12px 14px;resize:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--moss);box-shadow:0 0 0 4px rgba(94,111,82,.16)}
+.ticket .fld label{color:rgba(247,243,236,.6)}
+.ticket .fld input,.ticket .fld select{background:rgba(247,243,236,.08);border-color:rgba(247,243,236,.22);color:var(--paper)}
+.ticket .fld select option{color:var(--ink)}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mcard{border-radius:26px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.mcard:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(30,42,35,.45)}
+.mcard .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
+.mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.mcard:hover img{transform:scale(1.06)}
+.mcard .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.mcard h3{font-size:30px}
+.mcard p{font-size:15px;color:var(--ink2);margin:8px 0 16px}
+.mcard .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mute)}
+.mcard .meta b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ink)}
+.pdots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.pdots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.pdots i.on{background:var(--moss)}
+
+/* gift */
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.gcard-wrap{perspective:1200px}
+.gcard{position:relative;aspect-ratio:1.6/1;border-radius:26px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),background .8s,color .8s;box-shadow:0 40px 70px -30px rgba(30,42,35,.5)}
+.gcard::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.gcard .waves{position:absolute;right:-20px;bottom:-30px;width:70%;opacity:.25}
+.gcard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.gcard .brand{font-family:var(--serif);font-weight:500;letter-spacing:.2em;font-size:22px}
+.gcard .amt{font-family:var(--serif);font-size:clamp(48px,6vw,72px);line-height:1}
+.gcard .to{position:relative;font-size:15px}
+.gcard .to b{font-family:var(--serif);font-weight:400;font-size:26px;display:block}
+.gcard .msg{font-style:italic;opacity:.85;font-size:14.5px;margin-top:4px;min-height:22px}
+.gform{display:grid;gap:18px}
+.swatches{display:flex;gap:10px}
+.swatches button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--ease),border-color .3s}
+.swatches button[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.1)}
+.gdone{display:none;border-radius:20px;background:var(--sage);padding:18px 20px}
+.gdone.on{display:block;animation:fl .5s var(--ease)}
+.gdone p{font-size:15px}
+.gdone small{display:block;margin-top:8px;color:var(--mute);font-size:12.5px}
+
+/* space + reviews */
+.space{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;height:520px}
+.space figure{margin:0;border-radius:26px;overflow:hidden;position:relative;background:var(--stone)}
+.space figure:nth-child(2){transform:translateY(40px)}
+.space img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.space figure:hover img{transform:scale(1.05)}
+.space figcaption{position:absolute;left:16px;bottom:16px;background:rgba(247,243,236,.88);border-radius:999px;padding:7px 14px;font-size:13.5px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:100px}
+.rev{border-top:1px solid var(--line2);padding-top:22px}
+.rev p{font-family:var(--serif);font-size:24px;line-height:1.3;margin-bottom:14px}
+.rev b{font-weight:500}
+.rev small{display:block;color:var(--mute)}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
+
+/* faq + visit */
+.faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.visit{border-radius:26px;background:var(--ink);color:var(--paper);padding:30px;position:sticky;top:100px}
+.visit h2{font-size:48px;margin:10px 0 18px}
+.visit h2 em{color:#E6D3B0}
+.visit .k{color:#C9D3BE}
+.visit dl{margin:0 0 20px;display:grid;gap:10px}
+.visit dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(247,243,236,.18);padding-bottom:8px;font-size:15px}
+.visit dt{color:rgba(247,243,236,.6)}
+.visit .open{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:18px}
+.visit .open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#8fbf7f)}
+.visit .btn{background:var(--paper);color:var(--ink);width:100%}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 0;font-family:var(--serif);font-size:25px;line-height:1.2}
+.qa button i{font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--sans);font-size:18px;transition:transform .45s var(--ease),background .3s,color .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 40px 24px 0;color:var(--ink2)}
+
+footer{border-top:1px solid var(--line);padding:56px 0 130px;font-size:14.5px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+footer .logo{font-family:var(--serif);font-weight:500;letter-spacing:.2em;font-size:24px;color:var(--ink)}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--ink2)}
+footer nav a:hover{color:var(--moss)}
+footer .credit{flex-basis:100%;border-top:1px solid var(--line);padding-top:22px;font-size:13px}
+footer .credit a{color:var(--moss)}
+
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;grid-template-columns:1fr 1.5fr 1fr;gap:6px;padding:6px;border-radius:22px;background:rgba(30,42,35,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translateY(150%);transition:transform .5s var(--ease)}
+.mbar.on{transform:none}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:17px;background:rgba(247,243,236,.08);color:var(--paper);font-size:14px}
+.mbar a svg{width:18px;height:18px}
+.mbar a.m{background:var(--accent);color:var(--ink);font-weight:500;transition:background .8s}
+
+@media (max-width:1020px){
+  .xs-head{flex-direction:column;align-items:flex-start;gap:18px}
+  .circuit,.rb,.gift,.faq{grid-template-columns:minmax(0,1fr)}
+  .ticket,.visit{position:relative;top:auto}
+  .menu,.revs{grid-template-columns:minmax(0,1fr)}
+  .menu{max-width:560px}
+  .space{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}
+  .space figure{aspect-ratio:4/5}
+  .space figure:nth-child(2){transform:none}
+  .space figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .oils{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  :root{--fs:min(30vw,20vh,150px)}
+  .hero{height:auto;min-height:max(100svh,640px)}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .word{flex-direction:column;gap:.06em;top:44%}
+  .pill{height:1.05em;width:.012em}
+  .pill canvas,.pill img{width:max(100%,3.2em)}
+  .hfoot{left:20px;right:20px;bottom:24px;flex-direction:column;align-items:stretch;gap:16px}
+  .hfoot p{width:auto;min-width:0;font-size:15px}
+  .hfoot .rule{display:none}
+  .hfoot .btn{width:100%}
+  .sec{padding:90px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(40px,11vw,56px)}
+  .thermo{min-height:460px;padding:24px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .space{grid-template-columns:minmax(0,1fr)}
+  .space figure,.space figure:first-child{aspect-ratio:4/3}
+  .revs{margin-top:60px}
+  .qa button{font-size:21px}.qa .ans p{padding-right:0}
+  .mbar{display:grid}
+  .xc{width:78vw;padding:18px}
+  .xc h3{font-size:28px}
+  .xs{gap:14px;padding:10px 20px 20px;scroll-padding-inline:20px}
+  .xs-ctrl button{width:46px;height:46px}
+  .band{height:72vh;min-height:460px}
+  .band p{font-size:16px}
+  .gcard{padding:22px}
+  .gcard .brand{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .cur{clip-path:none}.cur img{transform:none}
+  .mrow{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="waves" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 22c10-10 20-10 30 0s20 10 30 0 20-10 30 0 20 10 22 0"/><path d="M4 38c10-10 20-10 30 0s20 10 30 0 20-10 30 0 20 10 22 0"/><path d="M4 54c10-10 20-10 30 0s20 10 30 0 20-10 30 0 20 10 22 0"/></g></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19l7-7"/></g></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c4 5.5 6 8.5 6 11a6 6 0 0 1-12 0c0-2.5 2-5.5 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></g></symbol>
+</svg>
+
+<!-- sticky nav after the hero -->
+<header class="tnav" id="tnav"><div class="bar"><a class="logo" href="#top" aria-label="HUSH home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M16 7c3.6 4.4 5.6 7.6 5.6 10.4A5.6 5.6 0 0 1 10.4 17.4C10.4 14.6 12.4 11.4 16 7z" fill="var(--accent,#C49A5A)"/><path d="M9.5 23.5c2.2-1.3 4.3-1.3 6.5 0s4.3 1.3 6.5 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>HUSH</a><nav class="links" aria-label="Main"><a href="#experiences" data-s="experiences">Experiences</a><a href="#circuit" data-s="circuit">Bathhouse</a><a href="#ritual" data-s="ritual">Build a ritual</a><a href="#menu" data-s="menu">Massage</a><a href="#gift" data-s="gift">Gift cards</a><a href="#visit" data-s="visit">Visit</a><i class="ind" aria-hidden="true"></i></nav><div class="lang" id="lang" data-noi18n><button class="lbtn" id="lbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lmenu" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8z"/></svg><span id="lcur">EN</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><ul class="lmenu" id="lmenu" role="menu" aria-label="Language"><li class="lh" role="presentation">Language · Idioma · Sprache · Langue · اللغة</li><li><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en"><b>EN</b><span>English<small>United States · UK</small></span></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><b>ES</b><span>Español<small>EE. UU. · México · España</small></span></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" lang="de"><b>DE</b><span>Deutsch<small>Deutschland · Österreich</small></span></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr"><b>FR</b><span>Français<small>France · Canada</small></span></button></li><li><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar"><b>ع</b><span>العربية<small>الإمارات · السعودية</small></span></button></li></ul></div><span class="stat" id="navStat"><i></i><span>Open today</span></span><a class="book" href="#ritual"><span>Book a ritual</span><b><svg aria-hidden="true"><use href="#arrow"/></svg></b></a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="msheet"><span></span></button></div></header>
+<div class="msheet" id="msheet" aria-hidden="true"><div class="mlang" data-noi18n role="group" aria-label="Language"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en">English</button><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es">Español</button><button type="button" role="menuitemradio" aria-checked="false" data-lang="de" lang="de">Deutsch</button><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr" lang="fr">Français</button><button type="button" role="menuitemradio" aria-checked="false" data-lang="ar" lang="ar">العربية</button></div><nav aria-label="Menu"><a href="#experiences"><small>01</small>Experiences</a><a href="#circuit"><small>02</small>Bathhouse</a><a href="#ritual"><small>03</small>Build a ritual</a><a href="#menu"><small>04</small>Massage</a><a href="#gift"><small>05</small>Gift cards</a><a href="#visit"><small>06</small>Visit</a></nav><div class="ph"><a href="tel:+18285550119">(828) 555-0119 · West Asheville, NC</a><a class="btn" href="#ritual">Book a ritual <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+
+<main id="top">
+  <section class="hero" aria-label="HUSH Bathhouse and Spa">
+    <div class="paper" id="paper" aria-hidden="true"><svg id="strokes" preserveAspectRatio="none" viewBox="0 0 1000 600"></svg></div>
+    <h1 class="word" id="word" aria-label="HUSH Bathhouse and Spa"><span aria-hidden="true">HU</span>
+      <span class="pill" id="pill" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1581284943246-0eb528155992?w=1400&q=70&auto=format&fit=crop" alt="" id="waterImg" crossorigin="anonymous" width="1400" height="933">
+        <canvas id="water"></canvas>
+        <span class="line" id="pline"></span>
+        <svg class="ico l" aria-hidden="true"><use href="#leaf"/></svg><svg class="ico r" aria-hidden="true"><use href="#drop"/></svg>
+        <span class="hint" id="phint">Touch the water</span>
+      </span><span aria-hidden="true">SH</span></h1>
+    <div class="hfoot" id="hfoot">
+      <p>Every visit starts with stillness. Hush is a bathhouse and day spa in the Blue Ridge Mountains: warm cedar, cold mountain water and unhurried hands.</p>
+      <span class="rule" id="hrule"></span>
+      <a class="btn btn-ink" href="#ritual">Build your ritual <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- BREATHE -->
+  <section class="sec breathe" id="breathe">
+    <div class="wrap">
+      <span class="k">Before you scroll on</span>
+      <h2>Take one <em>slow</em> breath</h2>
+      <p class="sub">Three rounds, thirty seconds. This is how every visit at Hush begins.</p>
+      <div class="orb" aria-live="polite"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="ball" id="ball"></span><span class="say" id="say">Ready?</span><span class="count" id="bcount">3 rounds</span></div>
+      <button class="btn" type="button" id="bstart">Begin</button>
+      <p class="after" id="bafter"></p>
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCES CAROUSEL -->
+  <section class="sec" id="experiences" style="padding-bottom:110px">
+    <div class="wrap">
+      <div class="xs-head rv"><div><span class="k">Signature experiences</span><h2>Six ways to<br><em>disappear</em></h2></div>
+        <div class="xs-ctrl"><button type="button" class="prev" id="xPrev" aria-label="Previous experiences"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="next" id="xNext" aria-label="Next experiences"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+    </div>
+    <div class="xs" id="xs" role="region" aria-label="Signature experiences, scroll sideways"><article class="xc"><img src="https://images.unsplash.com/photo-1696841212541-449ca29397cc?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>90 min</span><span>Hot stone</span></div><div class="body"><span class="n">01</span><h3>The Ember Ritual</h3><p>Hot stones, cedar oil and a slow scalp massage. Made for cold mountain evenings.</p><div class="foot"><b>$230</b><button type="button" data-preset='{"dur": 90, "mas": "stone", "oil": "cedar", "add": ["scalp"]}' aria-label="Choose The Ember Ritual">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article><article class="xc"><img src="https://images.unsplash.com/photo-1713270232602-bf8dc038d91c?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>60 min</span><span>Deep tissue</span></div><div class="body"><span class="n">02</span><h3>Mountain Reset</h3><p>Deep tissue for tired legs and shoulders, then sauna and the cold plunge.</p><div class="foot"><b>$155</b><button type="button" data-preset='{"dur": 60, "mas": "deep", "oil": "euca", "add": []}' aria-label="Choose Mountain Reset">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article><article class="xc"><img src="https://images.unsplash.com/photo-1706795033849-7ca391f007c5?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>120 min</span><span>Swedish</span></div><div class="body"><span class="n">03</span><h3>Slow Sunday</h3><p>Two unhurried hours: Swedish massage, lavender and honey tea in the lounge.</p><div class="foot"><b>$250</b><button type="button" data-preset='{"dur": 120, "mas": "swedish", "oil": "lavender", "add": ["tea"]}' aria-label="Choose Slow Sunday">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article><article class="xc"><img src="https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>90 min</span><span>Couples</span></div><div class="body"><span class="n">04</span><h3>Together</h3><p>Side-by-side massages in the double suite, then the warm pool for two.</p><div class="foot"><b>$352</b><button type="button" data-preset='{"dur": 90, "mas": "couples", "oil": "orange", "add": []}' aria-label="Choose Together">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article><article class="xc"><img src="https://images.unsplash.com/photo-1660735698223-23a4edefa264?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>60 min</span><span>Swedish</span></div><div class="body"><span class="n">05</span><h3>Forest Steam</h3><p>Eucalyptus steam, then a light massage and foot reflexology. Clear head, light feet.</p><div class="foot"><b>$160</b><button type="button" data-preset='{"dur": 60, "mas": "swedish", "oil": "euca", "add": ["feet"]}' aria-label="Choose Forest Steam">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article><article class="xc"><img src="https://images.unsplash.com/photo-1572168400468-62e1b3209d7d?w=900&q=72&auto=format&fit=crop" alt="" loading="eager" decoding="async" width="900" height="1200" draggable="false"><div class="tag"><span>90 min</span><span>Swedish</span></div><div class="body"><span class="n">06</span><h3>First Visit</h3><p>Our gentle introduction: the full bathhouse circuit and a 90 minute Swedish.</p><div class="foot"><b>$185</b><button type="button" data-preset='{"dur": 90, "mas": "swedish", "oil": "cedar", "add": []}' aria-label="Choose First Visit">Choose <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></article></div>
+    <div class="wrap"><div class="xs-prog" aria-hidden="true"><i id="xProg"></i></div></div>
+  </section>
+
+  <!-- CIRCUIT -->
+  <section class="sec" id="circuit">
+    <div class="wrap">
+      <div class="head rv"><div><span class="k">The bathhouse</span><h2>Hot, cold,<br><em>repeat</em></h2></div><p>Our thermal circuit moves you between heat and cold, then rest. Tap through the five stations in the order we recommend.</p></div>
+      <div class="circuit">
+        <div class="stations rv" id="stations" role="group" aria-label="Circuit stations"></div>
+        <div class="thermo rv" id="thermo" aria-live="polite">
+          <img id="timg" src="https://images.unsplash.com/photo-1572168400468-62e1b3209d7d?w=1100&q=70&auto=format&fit=crop" alt="" loading="lazy" width="1100" height="1300">
+          <span class="gauge" aria-hidden="true"><i id="gbar"></i></span>
+          <p class="k" style="color:#fff;opacity:.8" id="tstep">Station 1 of 5</p>
+          <p class="temp num"><span id="tval">85</span><small>°C</small></p>
+          <h3 id="tname">Cedar sauna</h3>
+          <p id="tdesc"></p>
+          <div class="tnav"><button class="btn" type="button" id="tnext">Next station <svg aria-hidden="true"><use href="#arrow"/></svg></button><span class="dots" id="tdots"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PARALLAX BAND -->
+  <section class="band" id="band" aria-label="Leave the world at the door">
+    <img src="https://images.unsplash.com/photo-1470376619031-a6791e534bf0?w=1800&q=72&auto=format&fit=crop" alt="Woman floating peacefully in calm water" loading="lazy" width="1800" height="1200">
+    <div class="in"><span class="k">Two hours, no phone</span><h2>Leave the world<br>at the <em>door.</em></h2><p>Your phone stays in the locker. Your to-do list stays in the car. Everything else can wait.</p><a class="btn" href="#ritual">Plan my afternoon <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </section>
+
+  <!-- RITUAL BUILDER -->
+  <section class="sec builder" id="ritual">
+    <div class="wrap">
+      <div class="head rv"><div><span class="k">Build a ritual</span><h2>Your afternoon,<br><em>your way</em></h2></div><p>Choose your time, your massage, your pressure and your oil. We'll plan the rest, and you'll see the price before you book.</p></div>
+      <div class="rb">
+        <div class="rbform rv">
+          <div><p class="rstep"><i>01</i>How long can you stay?</p><div class="opts" id="rDur"></div></div>
+          <div><p class="rstep"><i>02</i>Choose a massage</p><div class="opts" id="rMas"></div></div>
+          <div><p class="rstep"><i>03</i>Pressure</p><div class="press"><span>Light</span><input type="range" id="rPress" min="1" max="5" value="3" aria-label="Massage pressure"><span>Firm</span><b id="rPressV">Medium</b></div></div>
+          <div><p class="rstep"><i>04</i>Pick an oil</p><div class="oils" id="rOil"></div></div>
+          <div><p class="rstep"><i>05</i>Add a little more</p><div class="opts" id="rAdd"></div></div>
+        </div>
+        <aside class="ticket rv" aria-live="polite">
+          <div id="tBody">
+            <span class="k">Your ritual</span>
+            <h3 id="rTitle">90 minute Swedish</h3>
+            <ol class="flow" id="rFlow"></ol>
+            <div class="total"><span>Total</span><b class="num" id="rTotal">$0</b></div>
+            <div class="row2"><div class="fld"><label for="rDay">Day</label><select id="rDay"></select></div><div class="fld"><label for="rTime">Arrival</label><select id="rTime"></select></div></div>
+            <button class="btn btn-honey" type="button" id="rBook">Book this ritual <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p class="fine">Pay at the spa. Free to change up to 24 hours before. Robes, sandals and tea included.</p>
+          </div>
+          <div class="ok" id="rOk" role="status"><span class="k">Booked (demo)</span><h3 style="margin:8px 0 10px">See you <em style="color:#E6D3B0">soon</em></h3><p id="rOkText"></p><p class="demo">Demo website: nothing was booked. On a live site this goes straight to the spa's booking system and you get a text confirmation.</p></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="head rv"><div><span class="k">Massage &amp; treatments</span><h2>Unhurried<br><em>hands</em></h2></div><p>Every massage includes two hours in the bathhouse before or after. Prices shown are for 60 minutes unless noted.</p></div>
+      <div class="menu">
+        <article class="mcard rv"><div class="ph cur"><img src="https://images.unsplash.com/photo-1745327883508-b6cd32e5dde5?w=800&q=70&auto=format&fit=crop" alt="Massage therapist giving a relaxing back massage" loading="lazy" width="800" height="600"></div><div class="body"><h3>Swedish</h3><p>Long, flowing strokes that melt tension and quiet a busy mind. Our most loved massage.</p><div class="meta"><span>Pressure <span class="pdots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span><b>$135</b></div></div></article>
+        <article class="mcard rv"><div class="ph cur"><img src="https://images.unsplash.com/photo-1696841212541-449ca29397cc?w=800&q=70&auto=format&fit=crop" alt="Warm basalt stones placed along a client's back" loading="lazy" width="800" height="600"></div><div class="body"><h3>Hot stone</h3><p>Warm river stones release deep tension without heavy pressure. Ideal for cold mountain days.</p><div class="meta"><span>Pressure <span class="pdots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span><b>$205 <small style="font-family:var(--sans);font-size:12px;color:var(--mute)">90 min</small></b></div></div></article>
+        <article class="mcard rv"><div class="ph cur"><img src="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?w=800&q=70&auto=format&fit=crop" alt="Hands working deep into a client's forearm" loading="lazy" width="800" height="600"></div><div class="body"><h3>Deep tissue</h3><p>Slow, focused work on stubborn knots in the back, neck and shoulders. For runners, hikers and desk days.</p><div class="meta"><span>Pressure <span class="pdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span><b>$155</b></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT -->
+  <section class="sec builder" id="gift">
+    <div class="wrap">
+      <div class="head rv"><div><span class="k">Gift cards</span><h2>Give someone<br>an <em>afternoon</em></h2></div><p>Design a gift card in seconds. It's emailed instantly, so it's never too late for a birthday.</p></div>
+      <div class="gift">
+        <div class="gcard-wrap rv"><div class="gcard" id="gcard">
+          <svg class="waves" aria-hidden="true"><use href="#waves"/></svg>
+          <div class="top"><span class="brand">HUSH</span><span class="amt num" id="gAmt">$150</span></div>
+          <div class="to"><span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.7">For</span><b id="gTo">Someone lovely</b><p class="msg" id="gMsg">An afternoon of nothing but you.</p></div>
+        </div></div>
+        <form class="gform rv" id="gform" novalidate>
+          <div><p class="rstep" style="margin-bottom:10px"><i>01</i>Amount</p><div class="opts" id="gAmts"></div></div>
+          <div><p class="rstep" style="margin-bottom:10px"><i>02</i>Design</p><div class="swatches" id="gSw"></div></div>
+          <div class="row2" style="margin:0"><div class="fld"><label for="gToIn">To</label><input id="gToIn" maxlength="28" placeholder="Their name" required></div><div class="fld"><label for="gFrom">From</label><input id="gFrom" maxlength="28" placeholder="Your name" required></div></div>
+          <div class="fld"><label for="gMsgIn">Message</label><textarea id="gMsgIn" maxlength="90" placeholder="An afternoon of nothing but you."></textarea></div>
+          <div class="fld"><label for="gEmail">Their email</label><input id="gEmail" type="email" required placeholder="name@example.com"></div>
+          <button class="btn btn-ink" type="submit"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#i-gift"/></svg>Send gift card</button>
+          <div class="gdone" id="gDone" role="status"><p id="gDoneText"></p><small>Demo website: no card was sent or charged.</small></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACE + REVIEWS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="head rv"><div><span class="k">The space</span><h2>Cedar, steam<br>and <em>silence</em></h2></div><p>Phones stay in the locker. Conversation stays at a whisper. Time stays wherever you left it.</p></div>
+      <div class="space rv">
+        <figure class="cur"><img src="https://images.unsplash.com/photo-1773423386572-4ad451dc6c26?w=900&q=70&auto=format&fit=crop" alt="Wooden room with a tiled hot tub and tall windows" loading="lazy" width="900" height="1100"><figcaption>Warm pool</figcaption></figure>
+        <figure class="cur"><img src="https://images.unsplash.com/photo-1706795033849-7ca391f007c5?w=900&q=70&auto=format&fit=crop" alt="Candles and folded towels in a calm treatment room" loading="lazy" width="900" height="1100"><figcaption>Treatment rooms</figcaption></figure>
+        <figure class="cur"><img src="https://images.unsplash.com/photo-1639690265149-d70d289a6638?w=900&q=70&auto=format&fit=crop" alt="Fresh eucalyptus leaves on white linen" loading="lazy" width="900" height="1100"><figcaption>Eucalyptus steam</figcaption></figure>
+      </div>
+    </div>
+  <div class="moments" aria-label="Moments at Hush"><div class="mrow "><figure class="w"><img src="https://images.unsplash.com/photo-1601479604588-68d9e6d386b5?w=700&q=72&auto=format&fit=crop" alt="White candles" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?w=700&q=72&auto=format&fit=crop" alt="Massage hands" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1712659604528-b179a3634560?w=700&q=72&auto=format&fit=crop" alt="Wooden lounge" loading="eager" decoding="async" width="700" height="700"></figure><figure class="s"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=72&auto=format&fit=crop" alt="Amber oil bottle" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1766246595813-98526a874f46?w=700&q=72&auto=format&fit=crop" alt="Outdoor hot tub" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&q=72&auto=format&fit=crop" alt="Smooth black stones" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1601479604588-68d9e6d386b5?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="White candles" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1757689314932-bec6e9c39e51?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Massage hands" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1712659604528-b179a3634560?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Wooden lounge" loading="eager" decoding="async" width="700" height="700"></figure><figure class="s"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Amber oil bottle" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1766246595813-98526a874f46?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Outdoor hot tub" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Smooth black stones" loading="eager" decoding="async" width="700" height="700"></figure></div><div class="mrow mrev"><figure class="w"><img src="https://images.unsplash.com/photo-1728404259075-209cfb5bb89c?w=700&q=72&auto=format&fit=crop" alt="Cabin stove" loading="eager" decoding="async" width="700" height="700"></figure><figure class="s"><img src="https://images.unsplash.com/photo-1639690265149-d70d289a6638?w=700&q=72&auto=format&fit=crop" alt="Eucalyptus" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1511198922712-e31c72f8fcd4?w=700&q=72&auto=format&fit=crop" alt="Ripples" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1745327883508-b6cd32e5dde5?w=700&q=72&auto=format&fit=crop" alt="Back massage" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1643122966676-29e8597257f7?w=700&q=72&auto=format&fit=crop" alt="Candles" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1572168400468-62e1b3209d7d?w=700&q=72&auto=format&fit=crop" alt="Sauna rest" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1728404259075-209cfb5bb89c?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Cabin stove" loading="eager" decoding="async" width="700" height="700"></figure><figure class="s"><img src="https://images.unsplash.com/photo-1639690265149-d70d289a6638?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Eucalyptus" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1511198922712-e31c72f8fcd4?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Ripples" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1745327883508-b6cd32e5dde5?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Back massage" loading="eager" decoding="async" width="700" height="700"></figure><figure class="w"><img src="https://images.unsplash.com/photo-1643122966676-29e8597257f7?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Candles" loading="eager" decoding="async" width="700" height="700"></figure><figure class="t"><img src="https://images.unsplash.com/photo-1572168400468-62e1b3209d7d?w=700&q=72&auto=format&fit=crop" aria-hidden="true" alt="Sauna rest" loading="eager" decoding="async" width="700" height="700"></figure></div></div>
+    <div class="wrap">
+      <div class="revs">
+        <article class="rev rv"><p>"I didn't check the time once. The cold plunge after the sauna is now a weekly habit."</p><b>Hannah P.</b><small>Bathhouse regular</small></article>
+        <article class="rev rv"><p>"Built a 2-hour ritual for our anniversary on the website. Every detail was exactly as I picked it."</p><b>Marcus &amp; Leah</b><small>Couples ritual</small></article>
+        <article class="rev rv"><p>"The hot stone massage on a rainy Asheville afternoon is the closest thing to a reset button."</p><b>Priya N.</b><small>Hot stone, 90 min</small></article>
+      </div>
+      <p class="note">Sample reviews for this demo website.</p>
+    </div>
+  </section>
+
+  <!-- FAQ + VISIT -->
+  <section class="sec" id="visit" style="padding-top:40px">
+    <div class="wrap faq">
+      <aside class="visit rv">
+        <span class="k">Visit</span>
+        <h2>Find your <em>quiet</em></h2>
+        <p class="open" id="openNow">Open today</p>
+        <dl><div><dt>Where</dt><dd>West Asheville, NC</dd></div><div><dt>Mon – Thu</dt><dd>10am – 9pm</dd></div><div><dt>Fri – Sun</dt><dd>9am – 10pm</dd></div><div><dt>Parking</dt><dd>Free, on site</dd></div><div><dt>Phone</dt><dd><a href="tel:+18285550119">(828) 555-0119</a></dd></div></dl>
+        <a class="btn" href="#ritual">Book a ritual</a>
+      </aside>
+      <div>
+        <p class="k" style="margin-bottom:10px">Spa etiquette</p>
+        <div class="qa"><button type="button" aria-expanded="false">What should I wear in the bathhouse?<i aria-hidden="true">+</i></button><div class="ans"><div><p>A swimsuit. We provide robes, sandals and towels. For massages you undress to your comfort level and are always fully draped.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">When should I arrive?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Twenty minutes before your massage, so you can change, have tea and settle in. Arriving late shortens your treatment.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I use my phone?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Phones stay in your locker. It's part of the experience, and you'll be surprised how good it feels.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Is the cold plunge safe for me?<i aria-hidden="true">+</i></button><div class="ans"><div><p>For most people, yes. If you're pregnant or have a heart condition or high blood pressure, check with your doctor first and skip the plunge and the hottest sauna.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you offer couples rituals?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes. Choose "Couples" in the ritual builder for side-by-side massages in our double suite, with a private tea after.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">HUSH</span>
+    <nav aria-label="Footer"><a href="#circuit">Bathhouse</a><a href="#ritual">Build a ritual</a><a href="#menu">Massage</a><a href="#gift">Gift cards</a><a href="#visit">Visit</a></nav>
+    <p class="credit">© <span id="yr">2026</span> HUSH Bathhouse &amp; Spa. Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. HUSH is a fictional spa: prices, reviews, opening hours and the phone number are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a href="tel:+18285550119"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="m" href="#ritual"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book a ritual</a>
+  <a href="#gift"><svg aria-hidden="true"><use href="#i-gift"/></svg>Gift</a>
+</nav>
+
+<div class="ltoast" id="ltoast" role="status" aria-live="polite" data-noi18n></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  /* ---------- languages ---------- */
+  const DICT = {"es": {"Experiences": "Experiencias", "Bathhouse": "Baños", "Build a ritual": "Crea tu ritual", "Massage": "Masajes", "Gift cards": "Tarjetas regalo", "Visit": "Visítanos", "Open today": "Abierto hoy", "Book a ritual": "Reservar", "Touch the water": "Toca el agua", "Every visit starts with stillness. Hush is a bathhouse and day spa in the Blue Ridge Mountains: warm cedar, cold mountain water and unhurried hands.": "Cada visita empieza con calma. Hush es una casa de baños y spa de día en las Blue Ridge Mountains: cedro cálido, agua fría de montaña y manos sin prisa.", "Build your ritual": "Crea tu ritual", "Before you scroll on": "Antes de seguir", "Take one": "Respira", "slow": "lento", "breath": "una vez", "Three rounds, thirty seconds. This is how every visit at Hush begins.": "Tres rondas, treinta segundos. Así empieza cada visita a Hush.", "Ready?": "¿Listo?", "3 rounds": "3 rondas", "Begin": "Empezar", "Round {r} of 3": "Ronda {r} de 3", "Breathe in": "Inhala", "Hold": "Mantén", "Breathe out": "Exhala", "Lovely.": "Muy bien.", "Done": "Listo", "Now imagine ninety minutes of that.": "Ahora imagina noventa minutos así.", "Again": "Otra vez", "Signature experiences": "Experiencias exclusivas", "Six ways to": "Seis maneras de", "disappear": "desaparecer", "90 min": "90 min", "60 min": "60 min", "120 min": "120 min", "Hot stone": "Piedras calientes", "The Ember Ritual": "Ritual Brasa", "Hot stones, cedar oil and a slow scalp massage. Made for cold mountain evenings.": "Piedras calientes, aceite de cedro y un masaje lento del cuero cabelludo. Pensado para las noches frías de montaña.", "Choose": "Elegir", "Deep tissue": "Tejido profundo", "Mountain Reset": "Reinicio de montaña", "Deep tissue for tired legs and shoulders, then sauna and the cold plunge.": "Masaje profundo para piernas y hombros cansados, luego sauna y baño frío.", "Swedish": "Sueco", "Slow Sunday": "Domingo lento", "Two unhurried hours: Swedish massage, lavender and honey tea in the lounge.": "Dos horas sin prisa: masaje sueco, lavanda y té con miel en el salón.", "Couples": "Pareja", "Together": "Juntos", "Side-by-side massages in the double suite, then the warm pool for two.": "Masajes uno al lado del otro en la suite doble y luego la piscina templada para dos.", "Forest Steam": "Vapor del bosque", "Eucalyptus steam, then a light massage and foot reflexology. Clear head, light feet.": "Vapor de eucalipto, luego un masaje suave y reflexología podal. Mente despejada, pies ligeros.", "First Visit": "Primera visita", "Our gentle introduction: the full bathhouse circuit and a 90 minute Swedish.": "Nuestra introducción suave: el circuito completo de baños y un masaje sueco de 90 minutos.", "The bathhouse": "Los baños", "Hot, cold,": "Calor, frío,", "repeat": "repetir", "Our thermal circuit moves you between heat and cold, then rest. Tap through the five stations in the order we recommend.": "Nuestro circuito termal te lleva del calor al frío y luego al descanso. Recorre las cinco estaciones en el orden que recomendamos.", "Station 1 of 5": "Estación 1 de 5", "Station {a} of {b} · {c}": "Estación {a} de {b} · {c}", "Cedar sauna": "Sauna de cedro", "Cold plunge": "Baño frío", "Rest lounge": "Sala de descanso", "Warm pool": "Piscina templada", "Eucalyptus steam": "Vapor de eucalipto", "12 min": "12 min", "1–2 min": "1–2 min", "10 min": "10 min", "15 min": "15 min", "Dry heat opens the pores, loosens muscles and slows the breath. Sit on the lower bench first, then move up as you warm.": "El calor seco abre los poros, suelta los músculos y calma la respiración. Siéntate primero en el banco bajo y sube a medida que entres en calor.", "Mountain-cold water wakes up every nerve. Ten slow breaths in, and you will feel brand new when you step out.": "El agua fría de montaña despierta cada nervio. Diez respiraciones lentas y saldrás como nuevo.", "Wrapped in a warm robe with herbal tea, let your heart rate settle. This is where the calm really lands.": "Envuelto en una bata cálida con una infusión, deja que tu pulso se calme. Aquí es donde llega la verdadera calma.", "Body-temperature mineral water under tall windows. Float, stretch and watch the trees move.": "Agua mineral a temperatura corporal bajo grandes ventanales. Flota, estírate y mira moverse los árboles.", "Soft, humid heat scented with fresh eucalyptus to clear the head and the chest before you leave.": "Calor húmedo y suave con aroma a eucalipto fresco para despejar la mente y el pecho antes de irte.", "Next station": "Siguiente estación", "Start again": "Empezar de nuevo", "Two hours, no phone": "Dos horas, sin móvil", "Leave the world": "Deja el mundo", "at the": "en la", "door.": "puerta.", "Your phone stays in the locker. Your to-do list stays in the car. Everything else can wait.": "Tu móvil se queda en la taquilla. Tu lista de pendientes, en el coche. Todo lo demás puede esperar.", "Plan my afternoon": "Planear mi tarde", "Your afternoon,": "Tu tarde,", "your way": "a tu manera", "Choose your time, your massage, your pressure and your oil. We'll plan the rest, and you'll see the price before you book.": "Elige tu tiempo, tu masaje, la presión y el aceite. Nosotros planeamos el resto y verás el precio antes de reservar.", "How long can you stay?": "¿Cuánto tiempo puedes quedarte?", "Choose a massage": "Elige un masaje", "Pressure": "Presión", "Light": "Suave", "Firm": "Firme", "Medium": "Media", "Feather light": "Muy suave", "Very firm": "Muy firme", "Pick an oil": "Elige un aceite", "Add a little more": "Añade un poco más", "Your ritual": "Tu ritual", "Total": "Total", "Day": "Día", "Arrival": "Llegada", "Book this ritual": "Reservar este ritual", "Pay at the spa. Free to change up to 24 hours before. Robes, sandals and tea included.": "Pagas en el spa. Cambios gratis hasta 24 horas antes. Batas, sandalias y té incluidos.", "Booked (demo)": "Reservado (demo)", "See you": "Hasta", "soon": "pronto", "Demo website: nothing was booked. On a live site this goes straight to the spa's booking system and you get a text confirmation.": "Sitio de demostración: no se reservó nada. En un sitio real esto va directo al sistema de reservas del spa y recibes un SMS de confirmación.", "A quick reset": "Un respiro rápido", "Most popular": "El más pedido", "The full ritual": "El ritual completo", "Prenatal": "Prenatal", "Two guests": "Dos personas", "Included": "Incluido", "Lavender": "Lavanda", "Calm · floral": "Calma · floral", "Cedar & pine": "Cedro y pino", "Grounding · woody": "Equilibrio · amaderado", "Eucalyptus": "Eucalipto", "Clearing · fresh": "Despeja · fresco", "Wild orange": "Naranja silvestre", "Uplifting · bright": "Energía · luminoso", "Scalp ritual": "Ritual capilar", "Foot reflexology": "Reflexología podal", "Cupping": "Ventosas", "Private tea & honey": "Té privado con miel", "{d} minute {m}": "{m} de {d} minutos", "{d} minute couples massage": "Masaje en pareja de {d} minutos", "Arrive & tea": "Llegada y té", "20 min · robe, sandals, a warm cup": "20 min · bata, sandalias y una taza caliente", "Bathhouse circuit": "Circuito de baños", "{n} min · sauna, plunge, warm pool, steam": "{n} min · sauna, baño frío, piscina templada, vapor", "{m} massage": "Masaje {m}", "{d} min · {p} pressure, {o} oil": "{d} min · presión {p}, aceite de {o}", "20 min · stay as long as you like": "20 min · quédate cuanto quieras", "Tomorrow": "Mañana", "tomorrow": "mañana", "on {day}": "el {day}", "{title}, {when} at {time}. Total {total}, paid at the spa. We'll have your robe and {oil} oil ready.": "{title}, {when} a las {time}. Total {total}, se paga en el spa. Tendremos lista tu bata y el aceite de {oil}.", "Massage & treatments": "Masajes y tratamientos", "Unhurried": "Manos", "hands": "sin prisa", "Every massage includes two hours in the bathhouse before or after. Prices shown are for 60 minutes unless noted.": "Cada masaje incluye dos horas en los baños antes o después. Los precios son por 60 minutos salvo que se indique.", "Long, flowing strokes that melt tension and quiet a busy mind. Our most loved massage.": "Movimientos largos y fluidos que deshacen la tensión y calman la mente. Nuestro masaje favorito.", "Warm river stones release deep tension without heavy pressure. Ideal for cold mountain days.": "Piedras de río calientes que liberan la tensión profunda sin presión fuerte. Ideal para días fríos de montaña.", "Slow, focused work on stubborn knots in the back, neck and shoulders. For runners, hikers and desk days.": "Trabajo lento y preciso en los nudos de espalda, cuello y hombros. Para corredores, senderistas y días de oficina.", "Give someone": "Regala a alguien", "an": "una", "afternoon": "tarde", "Design a gift card in seconds. It's emailed instantly, so it's never too late for a birthday.": "Diseña una tarjeta regalo en segundos. Se envía al instante por correo, así que nunca es tarde para un cumpleaños.", "For": "Para", "Someone lovely": "Alguien especial", "An afternoon of nothing but you.": "Una tarde solo para ti.", "Amount": "Importe", "Design": "Diseño", "To": "Para", "From": "De", "Message": "Mensaje", "Their email": "Su correo", "Send gift card": "Enviar tarjeta", "Demo website: no card was sent or charged.": "Sitio de demostración: no se envió ni cobró ninguna tarjeta.", "A massage": "Un masaje", "Massage + circuit": "Masaje + circuito", "A full ritual": "Un ritual completo", "Ritual for two": "Ritual para dos", "{n} design": "Diseño {n}", "Please enter their email": "Introduce su correo", "Done! A ${a} HUSH gift card from {f} is on its way to {t} ({e}).": "¡Listo! Una tarjeta regalo HUSH de ${a} de parte de {f} va en camino a {t} ({e}).", "The space": "El espacio", "Cedar, steam": "Cedro, vapor", "and": "y", "silence": "silencio", "Phones stay in the locker. Conversation stays at a whisper. Time stays wherever you left it.": "Los móviles se quedan en la taquilla. Las conversaciones, en susurros. El tiempo, donde lo dejaste.", "Treatment rooms": "Salas de tratamiento", "\"I didn't check the time once. The cold plunge after the sauna is now a weekly habit.\"": "\"No miré la hora ni una vez. El baño frío después de la sauna ya es un hábito semanal.\"", "Bathhouse regular": "Cliente habitual", "\"Built a 2-hour ritual for our anniversary on the website. Every detail was exactly as I picked it.\"": "\"Creé un ritual de 2 horas para nuestro aniversario en la web. Cada detalle fue tal como lo elegí.\"", "Couples ritual": "Ritual en pareja", "\"The hot stone massage on a rainy Asheville afternoon is the closest thing to a reset button.\"": "\"El masaje con piedras calientes en una tarde lluviosa de Asheville es lo más parecido a un botón de reinicio.\"", "Hot stone, 90 min": "Piedras calientes, 90 min", "Sample reviews for this demo website.": "Reseñas de ejemplo para este sitio de demostración.", "Find your": "Encuentra tu", "quiet": "calma", "Where": "Dónde", "Mon – Thu": "Lun – Jue", "Fri – Sun": "Vie – Dom", "10am – 9pm": "10:00 – 21:00", "9am – 10pm": "9:00 – 22:00", "Parking": "Aparcamiento", "Free, on site": "Gratis, en el lugar", "Phone": "Teléfono", "Spa etiquette": "Normas del spa", "What should I wear in the bathhouse?": "¿Qué me pongo en los baños?", "A swimsuit. We provide robes, sandals and towels. For massages you undress to your comfort level and are always fully draped.": "Un bañador. Nosotros ponemos batas, sandalias y toallas. Para el masaje te desvistes hasta donde te sientas cómodo y siempre estarás cubierto.", "When should I arrive?": "¿Cuándo debo llegar?", "Twenty minutes before your massage, so you can change, have tea and settle in. Arriving late shortens your treatment.": "Veinte minutos antes de tu masaje, para cambiarte, tomar un té y relajarte. Llegar tarde acorta tu tratamiento.", "Can I use my phone?": "¿Puedo usar el móvil?", "Phones stay in your locker. It's part of the experience, and you'll be surprised how good it feels.": "El móvil se queda en tu taquilla. Es parte de la experiencia y te sorprenderá lo bien que sienta.", "Is the cold plunge safe for me?": "¿Es seguro para mí el baño frío?", "For most people, yes. If you're pregnant or have a heart condition or high blood pressure, check with your doctor first and skip the plunge and the hottest sauna.": "Para la mayoría, sí. Si estás embarazada o tienes una afección cardíaca o la tensión alta, consulta antes con tu médico y evita el baño frío y la sauna más caliente.", "Do you offer couples rituals?": "¿Tenéis rituales en pareja?", "Yes. Choose \"Couples\" in the ritual builder for side-by-side massages in our double suite, with a private tea after.": "Sí. Elige \"Pareja\" en el creador de rituales para masajes uno al lado del otro en nuestra suite doble, con un té privado después.", "HUSH Bathhouse & Spa. Demo website designed & built by": "HUSH Bathhouse & Spa. Sitio de demostración diseñado y creado por", ". HUSH is a fictional spa: prices, reviews, opening hours and the phone number are samples. Photos from Unsplash.": ". HUSH es un spa ficticio: precios, reseñas, horarios y teléfono son ejemplos. Fotos de Unsplash.", "Call": "Llamar", "Gift": "Regalo", "Open now · until {h}": "Abierto ahora · hasta las {h}", "Closed now · opens {h}": "Cerrado ahora · abre a las {h}", "Open now": "Abierto ahora", "Closed now": "Cerrado ahora", "9pm": "21:00", "10pm": "22:00", "10am": "10:00", "9am": "9:00", "HUSH home": "Inicio HUSH", "Main": "Principal", "Open menu": "Abrir menú", "Close menu": "Cerrar menú", "Menu": "Menú", "Language": "Idioma", "HUSH Bathhouse and Spa": "HUSH, baños y spa", "Previous experiences": "Experiencias anteriores", "Next experiences": "Siguientes experiencias", "Signature experiences, scroll sideways": "Experiencias exclusivas, desliza de lado", "Choose The Ember Ritual": "Elegir Ritual Brasa", "Choose Mountain Reset": "Elegir Reinicio de montaña", "Choose Slow Sunday": "Elegir Domingo lento", "Choose Together": "Elegir Juntos", "Choose Forest Steam": "Elegir Vapor del bosque", "Choose First Visit": "Elegir Primera visita", "Circuit stations": "Estaciones del circuito", "Leave the world at the door": "Deja el mundo en la puerta", "Woman floating peacefully in calm water": "Mujer flotando en agua tranquila", "Massage pressure": "Presión del masaje", "Massage therapist giving a relaxing back massage": "Terapeuta dando un masaje relajante de espalda", "Warm basalt stones placed along a client's back": "Piedras de basalto calientes sobre la espalda", "Hands working deep into a client's forearm": "Manos trabajando en profundidad el antebrazo", "Their name": "Su nombre", "Your name": "Tu nombre", "name@example.com": "nombre@ejemplo.com", "Wooden room with a tiled hot tub and tall windows": "Sala de madera con jacuzzi de azulejos y ventanales", "Candles and folded towels in a calm treatment room": "Velas y toallas dobladas en una sala tranquila", "Fresh eucalyptus leaves on white linen": "Hojas frescas de eucalipto sobre lino blanco", "Moments at Hush": "Momentos en Hush", "White candles": "Velas blancas", "Massage hands": "Manos de masaje", "Wooden lounge": "Salón de madera", "Amber oil bottle": "Frasco de aceite ámbar", "Outdoor hot tub": "Jacuzzi exterior", "Smooth black stones": "Piedras negras lisas", "Cabin stove": "Estufa de cabaña", "Ripples": "Ondas en el agua", "Back massage": "Masaje de espalda", "Candles": "Velas", "Sauna rest": "Descanso en sauna", "Footer": "Pie de página", "Quick actions": "Acciones rápidas"}, "de": {"Experiences": "Erlebnisse", "Bathhouse": "Badehaus", "Build a ritual": "Ritual gestalten", "Massage": "Massage", "Gift cards": "Gutscheine", "Visit": "Besuch", "Open today": "Heute geöffnet", "Book a ritual": "Jetzt buchen", "Touch the water": "Berühre das Wasser", "Every visit starts with stillness. Hush is a bathhouse and day spa in the Blue Ridge Mountains: warm cedar, cold mountain water and unhurried hands.": "Jeder Besuch beginnt mit Stille. Hush ist Badehaus und Day Spa in den Blue Ridge Mountains: warme Zeder, kaltes Bergwasser und Hände, die sich Zeit nehmen.", "Build your ritual": "Dein Ritual gestalten", "Before you scroll on": "Bevor du weiterscrollst", "Take one": "Nimm einen", "slow": "langsamen", "breath": "Atemzug", "Three rounds, thirty seconds. This is how every visit at Hush begins.": "Drei Runden, dreißig Sekunden. So beginnt jeder Besuch bei Hush.", "Ready?": "Bereit?", "3 rounds": "3 Runden", "Begin": "Starten", "Round {r} of 3": "Runde {r} von 3", "Breathe in": "Einatmen", "Hold": "Halten", "Breathe out": "Ausatmen", "Lovely.": "Wunderbar.", "Done": "Fertig", "Now imagine ninety minutes of that.": "Und jetzt stell dir neunzig Minuten davon vor.", "Again": "Noch einmal", "Signature experiences": "Signature-Erlebnisse", "Six ways to": "Sechs Wege,", "disappear": "abzutauchen", "90 min": "90 Min.", "60 min": "60 Min.", "120 min": "120 Min.", "Hot stone": "Hot Stone", "The Ember Ritual": "Glut-Ritual", "Hot stones, cedar oil and a slow scalp massage. Made for cold mountain evenings.": "Heiße Steine, Zedernöl und eine langsame Kopfhautmassage. Gemacht für kalte Bergabende.", "Choose": "Wählen", "Deep tissue": "Tiefengewebe", "Mountain Reset": "Berg-Reset", "Deep tissue for tired legs and shoulders, then sauna and the cold plunge.": "Tiefengewebsmassage für müde Beine und Schultern, danach Sauna und Kaltwasserbecken.", "Swedish": "Schwedisch", "Slow Sunday": "Langsamer Sonntag", "Two unhurried hours: Swedish massage, lavender and honey tea in the lounge.": "Zwei Stunden ohne Eile: schwedische Massage, Lavendel und Honigtee in der Lounge.", "Couples": "Paare", "Together": "Zu zweit", "Side-by-side massages in the double suite, then the warm pool for two.": "Massagen nebeneinander in der Doppelsuite, danach das warme Becken zu zweit.", "Forest Steam": "Wald-Dampf", "Eucalyptus steam, then a light massage and foot reflexology. Clear head, light feet.": "Eukalyptusdampf, dann eine leichte Massage und Fußreflexzonen. Klarer Kopf, leichte Füße.", "First Visit": "Erster Besuch", "Our gentle introduction: the full bathhouse circuit and a 90 minute Swedish.": "Unser sanfter Einstieg: der komplette Badehaus-Rundgang und 90 Minuten schwedische Massage.", "The bathhouse": "Das Badehaus", "Hot, cold,": "Heiß, kalt,", "repeat": "wiederholen", "Our thermal circuit moves you between heat and cold, then rest. Tap through the five stations in the order we recommend.": "Unser Thermalrundgang führt dich zwischen Wärme und Kälte und dann zur Ruhe. Tippe dich durch die fünf Stationen in der empfohlenen Reihenfolge.", "Station 1 of 5": "Station 1 von 5", "Station {a} of {b} · {c}": "Station {a} von {b} · {c}", "Cedar sauna": "Zedernsauna", "Cold plunge": "Kaltwasserbecken", "Rest lounge": "Ruheraum", "Warm pool": "Warmes Becken", "Eucalyptus steam": "Eukalyptusdampf", "12 min": "12 Min.", "1–2 min": "1–2 Min.", "10 min": "10 Min.", "15 min": "15 Min.", "Dry heat opens the pores, loosens muscles and slows the breath. Sit on the lower bench first, then move up as you warm.": "Trockene Hitze öffnet die Poren, lockert die Muskeln und verlangsamt den Atem. Setz dich zuerst auf die untere Bank und rück hoch, wenn dir warm wird.", "Mountain-cold water wakes up every nerve. Ten slow breaths in, and you will feel brand new when you step out.": "Bergkaltes Wasser weckt jeden Nerv. Zehn langsame Atemzüge, und du steigst wie neu geboren heraus.", "Wrapped in a warm robe with herbal tea, let your heart rate settle. This is where the calm really lands.": "Eingehüllt in einen warmen Bademantel mit Kräutertee kommt dein Puls zur Ruhe. Hier kommt die Ruhe wirklich an.", "Body-temperature mineral water under tall windows. Float, stretch and watch the trees move.": "Mineralwasser in Körpertemperatur unter hohen Fenstern. Treiben lassen, dehnen und den Bäumen zusehen.", "Soft, humid heat scented with fresh eucalyptus to clear the head and the chest before you leave.": "Sanfte, feuchte Wärme mit frischem Eukalyptusduft, die Kopf und Brust befreit, bevor du gehst.", "Next station": "Nächste Station", "Start again": "Von vorn", "Two hours, no phone": "Zwei Stunden, kein Handy", "Leave the world": "Lass die Welt", "at the": "vor der", "door.": "Tür.", "Your phone stays in the locker. Your to-do list stays in the car. Everything else can wait.": "Dein Handy bleibt im Spind. Deine To-do-Liste bleibt im Auto. Alles andere kann warten.", "Plan my afternoon": "Meinen Nachmittag planen", "Your afternoon,": "Dein Nachmittag,", "your way": "wie du willst", "Choose your time, your massage, your pressure and your oil. We'll plan the rest, and you'll see the price before you book.": "Wähle Zeit, Massage, Druck und Öl. Den Rest planen wir, und du siehst den Preis, bevor du buchst.", "How long can you stay?": "Wie lange kannst du bleiben?", "Choose a massage": "Wähle eine Massage", "Pressure": "Druck", "Light": "Leicht", "Firm": "Fest", "Medium": "Mittel", "Feather light": "Federleicht", "Very firm": "Sehr fest", "Pick an oil": "Wähle ein Öl", "Add a little more": "Noch etwas dazu", "Your ritual": "Dein Ritual", "Total": "Gesamt", "Day": "Tag", "Arrival": "Ankunft", "Book this ritual": "Dieses Ritual buchen", "Pay at the spa. Free to change up to 24 hours before. Robes, sandals and tea included.": "Bezahlung im Spa. Kostenlos änderbar bis 24 Stunden vorher. Bademantel, Sandalen und Tee inklusive.", "Booked (demo)": "Gebucht (Demo)", "See you": "Bis", "soon": "bald", "Demo website: nothing was booked. On a live site this goes straight to the spa's booking system and you get a text confirmation.": "Demo-Website: Es wurde nichts gebucht. Auf einer echten Website geht das direkt ins Buchungssystem des Spas und du bekommst eine SMS-Bestätigung.", "A quick reset": "Ein kurzer Reset", "Most popular": "Am beliebtesten", "The full ritual": "Das volle Ritual", "Prenatal": "Schwangerschaft", "Two guests": "Zwei Gäste", "Included": "Inklusive", "Lavender": "Lavendel", "Calm · floral": "Beruhigend · blumig", "Cedar & pine": "Zeder & Kiefer", "Grounding · woody": "Erdend · holzig", "Eucalyptus": "Eukalyptus", "Clearing · fresh": "Klärend · frisch", "Wild orange": "Wilde Orange", "Uplifting · bright": "Belebend · hell", "Scalp ritual": "Kopfhaut-Ritual", "Foot reflexology": "Fußreflexzonen", "Cupping": "Schröpfen", "Private tea & honey": "Privater Tee & Honig", "{d} minute {m}": "{m} {d} Minuten", "{d} minute couples massage": "Paarmassage {d} Minuten", "Arrive & tea": "Ankommen & Tee", "20 min · robe, sandals, a warm cup": "20 Min. · Bademantel, Sandalen, eine warme Tasse", "Bathhouse circuit": "Badehaus-Rundgang", "{n} min · sauna, plunge, warm pool, steam": "{n} Min. · Sauna, Kaltbecken, warmes Becken, Dampf", "{m} massage": "{m} Massage", "{d} min · {p} pressure, {o} oil": "{d} Min. · Druck {p}, Öl {o}", "20 min · stay as long as you like": "20 Min. · bleib, so lange du willst", "Tomorrow": "Morgen", "tomorrow": "morgen", "on {day}": "am {day}", "{title}, {when} at {time}. Total {total}, paid at the spa. We'll have your robe and {oil} oil ready.": "{title}, {when} um {time}. Gesamt {total}, zahlbar im Spa. Bademantel und {oil}-Öl liegen für dich bereit.", "Massage & treatments": "Massagen & Anwendungen", "Unhurried": "Hände ohne", "hands": "Eile", "Every massage includes two hours in the bathhouse before or after. Prices shown are for 60 minutes unless noted.": "Jede Massage enthält zwei Stunden im Badehaus davor oder danach. Preise gelten für 60 Minuten, sofern nicht anders angegeben.", "Long, flowing strokes that melt tension and quiet a busy mind. Our most loved massage.": "Lange, fließende Streichungen, die Spannung lösen und den Kopf beruhigen. Unsere beliebteste Massage.", "Warm river stones release deep tension without heavy pressure. Ideal for cold mountain days.": "Warme Flusssteine lösen tiefe Verspannungen ohne starken Druck. Ideal für kalte Bergtage.", "Slow, focused work on stubborn knots in the back, neck and shoulders. For runners, hikers and desk days.": "Langsame, gezielte Arbeit an hartnäckigen Verspannungen in Rücken, Nacken und Schultern. Für Läufer, Wanderer und lange Bürotage.", "Give someone": "Schenk jemandem", "an": "einen", "afternoon": "Nachmittag", "Design a gift card in seconds. It's emailed instantly, so it's never too late for a birthday.": "Gestalte in Sekunden einen Gutschein. Er wird sofort per E-Mail verschickt, also ist es nie zu spät für einen Geburtstag.", "For": "Für", "Someone lovely": "Einen lieben Menschen", "An afternoon of nothing but you.": "Ein Nachmittag nur für dich.", "Amount": "Betrag", "Design": "Design", "To": "An", "From": "Von", "Message": "Nachricht", "Their email": "Deren E-Mail", "Send gift card": "Gutschein senden", "Demo website: no card was sent or charged.": "Demo-Website: Es wurde kein Gutschein versendet oder berechnet.", "A massage": "Eine Massage", "Massage + circuit": "Massage + Rundgang", "A full ritual": "Ein volles Ritual", "Ritual for two": "Ritual zu zweit", "{n} design": "Design {n}", "Please enter their email": "Bitte gib die E-Mail ein", "Done! A ${a} HUSH gift card from {f} is on its way to {t} ({e}).": "Fertig! Ein HUSH-Gutschein über ${a} von {f} ist unterwegs zu {t} ({e}).", "The space": "Der Ort", "Cedar, steam": "Zeder, Dampf", "and": "und", "silence": "Stille", "Phones stay in the locker. Conversation stays at a whisper. Time stays wherever you left it.": "Handys bleiben im Spind. Gespräche bleiben ein Flüstern. Die Zeit bleibt, wo du sie gelassen hast.", "Treatment rooms": "Behandlungsräume", "\"I didn't check the time once. The cold plunge after the sauna is now a weekly habit.\"": "„Ich habe kein einziges Mal auf die Uhr geschaut. Das Kaltbecken nach der Sauna ist jetzt mein wöchentliches Ritual.“", "Bathhouse regular": "Stammgast im Badehaus", "\"Built a 2-hour ritual for our anniversary on the website. Every detail was exactly as I picked it.\"": "„Ich habe auf der Website ein 2-Stunden-Ritual zu unserem Jahrestag gestaltet. Jedes Detail war genau so, wie ich es gewählt hatte.“", "Couples ritual": "Paar-Ritual", "\"The hot stone massage on a rainy Asheville afternoon is the closest thing to a reset button.\"": "„Die Hot-Stone-Massage an einem verregneten Nachmittag in Asheville ist das Nächste an einem Reset-Knopf.“", "Hot stone, 90 min": "Hot Stone, 90 Min.", "Sample reviews for this demo website.": "Beispielbewertungen für diese Demo-Website.", "Find your": "Finde deine", "quiet": "Ruhe", "Where": "Wo", "Mon – Thu": "Mo – Do", "Fri – Sun": "Fr – So", "10am – 9pm": "10 – 21 Uhr", "9am – 10pm": "9 – 22 Uhr", "Parking": "Parken", "Free, on site": "Kostenlos, vor Ort", "Phone": "Telefon", "Spa etiquette": "Spa-Knigge", "What should I wear in the bathhouse?": "Was ziehe ich im Badehaus an?", "A swimsuit. We provide robes, sandals and towels. For massages you undress to your comfort level and are always fully draped.": "Badekleidung. Bademantel, Sandalen und Handtücher stellen wir. Zur Massage legst du so viel ab, wie es dir angenehm ist, und bist immer zugedeckt.", "When should I arrive?": "Wann sollte ich ankommen?", "Twenty minutes before your massage, so you can change, have tea and settle in. Arriving late shortens your treatment.": "Zwanzig Minuten vor deiner Massage, damit du dich umziehen, Tee trinken und ankommen kannst. Wer zu spät kommt, hat eine kürzere Behandlung.", "Can I use my phone?": "Darf ich mein Handy benutzen?", "Phones stay in your locker. It's part of the experience, and you'll be surprised how good it feels.": "Handys bleiben im Spind. Das gehört zum Erlebnis, und du wirst staunen, wie gut es tut.", "Is the cold plunge safe for me?": "Ist das Kaltbecken sicher für mich?", "For most people, yes. If you're pregnant or have a heart condition or high blood pressure, check with your doctor first and skip the plunge and the hottest sauna.": "Für die meisten ja. Wenn du schwanger bist oder eine Herzerkrankung oder Bluthochdruck hast, sprich vorher mit deinem Arzt und lass das Kaltbecken und die heißeste Sauna aus.", "Do you offer couples rituals?": "Gibt es Rituale für Paare?", "Yes. Choose \"Couples\" in the ritual builder for side-by-side massages in our double suite, with a private tea after.": "Ja. Wähle „Paare“ im Ritual-Planer für Massagen nebeneinander in unserer Doppelsuite, danach ein privater Tee.", "HUSH Bathhouse & Spa. Demo website designed & built by": "HUSH Bathhouse & Spa. Demo-Website gestaltet & umgesetzt von", ". HUSH is a fictional spa: prices, reviews, opening hours and the phone number are samples. Photos from Unsplash.": ". HUSH ist ein fiktives Spa: Preise, Bewertungen, Öffnungszeiten und Telefonnummer sind Beispiele. Fotos von Unsplash.", "Call": "Anrufen", "Gift": "Gutschein", "Open now · until {h}": "Jetzt geöffnet · bis {h}", "Closed now · opens {h}": "Jetzt geschlossen · öffnet {h}", "Open now": "Jetzt geöffnet", "Closed now": "Jetzt geschlossen", "9pm": "21 Uhr", "10pm": "22 Uhr", "10am": "10 Uhr", "9am": "9 Uhr", "HUSH home": "HUSH Startseite", "Main": "Hauptmenü", "Open menu": "Menü öffnen", "Close menu": "Menü schließen", "Menu": "Menü", "Language": "Sprache", "HUSH Bathhouse and Spa": "HUSH Badehaus & Spa", "Previous experiences": "Vorherige Erlebnisse", "Next experiences": "Nächste Erlebnisse", "Signature experiences, scroll sideways": "Signature-Erlebnisse, seitlich scrollen", "Choose The Ember Ritual": "Glut-Ritual wählen", "Choose Mountain Reset": "Berg-Reset wählen", "Choose Slow Sunday": "Langsamer Sonntag wählen", "Choose Together": "Zu zweit wählen", "Choose Forest Steam": "Wald-Dampf wählen", "Choose First Visit": "Erster Besuch wählen", "Circuit stations": "Stationen des Rundgangs", "Leave the world at the door": "Lass die Welt vor der Tür", "Woman floating peacefully in calm water": "Frau, die ruhig im Wasser treibt", "Massage pressure": "Massagedruck", "Massage therapist giving a relaxing back massage": "Therapeutin bei einer entspannenden Rückenmassage", "Warm basalt stones placed along a client's back": "Warme Basaltsteine auf dem Rücken", "Hands working deep into a client's forearm": "Hände, die tief in den Unterarm arbeiten", "Their name": "Deren Name", "Your name": "Dein Name", "name@example.com": "name@beispiel.de", "Wooden room with a tiled hot tub and tall windows": "Holzraum mit gefliestem Whirlpool und hohen Fenstern", "Candles and folded towels in a calm treatment room": "Kerzen und gefaltete Handtücher in einem ruhigen Raum", "Fresh eucalyptus leaves on white linen": "Frische Eukalyptusblätter auf weißem Leinen", "Moments at Hush": "Momente bei Hush", "White candles": "Weiße Kerzen", "Massage hands": "Massierende Hände", "Wooden lounge": "Holzlounge", "Amber oil bottle": "Bernsteinfarbene Ölflasche", "Outdoor hot tub": "Whirlpool im Freien", "Smooth black stones": "Glatte schwarze Steine", "Cabin stove": "Hüttenofen", "Ripples": "Wellen", "Back massage": "Rückenmassage", "Candles": "Kerzen", "Sauna rest": "Saunaruhe", "Footer": "Fußzeile", "Quick actions": "Schnellaktionen"}, "fr": {"Experiences": "Expériences", "Bathhouse": "Bains", "Build a ritual": "Créer un rituel", "Massage": "Massages", "Gift cards": "Cartes cadeaux", "Visit": "Venir", "Open today": "Ouvert aujourd'hui", "Book a ritual": "Réserver", "Touch the water": "Touchez l'eau", "Every visit starts with stillness. Hush is a bathhouse and day spa in the Blue Ridge Mountains: warm cedar, cold mountain water and unhurried hands.": "Chaque visite commence par le calme. Hush est un bain et spa de jour au cœur des Blue Ridge Mountains : cèdre chaud, eau froide de montagne et des mains qui prennent leur temps.", "Build your ritual": "Créez votre rituel", "Before you scroll on": "Avant de continuer", "Take one": "Prenez une", "slow": "lente", "breath": "respiration", "Three rounds, thirty seconds. This is how every visit at Hush begins.": "Trois cycles, trente secondes. C'est ainsi que commence chaque visite chez Hush.", "Ready?": "Prêt ?", "3 rounds": "3 cycles", "Begin": "Commencer", "Round {r} of 3": "Cycle {r} sur 3", "Breathe in": "Inspirez", "Hold": "Retenez", "Breathe out": "Expirez", "Lovely.": "Parfait.", "Done": "Terminé", "Now imagine ninety minutes of that.": "Imaginez maintenant quatre-vingt-dix minutes comme ça.", "Again": "Encore", "Signature experiences": "Expériences signature", "Six ways to": "Six façons de", "disappear": "disparaître", "90 min": "90 min", "60 min": "60 min", "120 min": "120 min", "Hot stone": "Pierres chaudes", "The Ember Ritual": "Rituel Braise", "Hot stones, cedar oil and a slow scalp massage. Made for cold mountain evenings.": "Pierres chaudes, huile de cèdre et un lent massage du cuir chevelu. Pensé pour les soirées froides en montagne.", "Choose": "Choisir", "Deep tissue": "Tissus profonds", "Mountain Reset": "Pause montagne", "Deep tissue for tired legs and shoulders, then sauna and the cold plunge.": "Massage profond pour jambes et épaules fatiguées, puis sauna et bain froid.", "Swedish": "Suédois", "Slow Sunday": "Dimanche lent", "Two unhurried hours: Swedish massage, lavender and honey tea in the lounge.": "Deux heures sans hâte : massage suédois, lavande et thé au miel au salon.", "Couples": "Duo", "Together": "Ensemble", "Side-by-side massages in the double suite, then the warm pool for two.": "Massages côte à côte dans la suite double, puis le bassin chaud à deux.", "Forest Steam": "Vapeur de forêt", "Eucalyptus steam, then a light massage and foot reflexology. Clear head, light feet.": "Vapeur d'eucalyptus, puis un massage léger et une réflexologie plantaire. Tête claire, pieds légers.", "First Visit": "Première visite", "Our gentle introduction: the full bathhouse circuit and a 90 minute Swedish.": "Notre douce introduction : le circuit complet des bains et un massage suédois de 90 minutes.", "The bathhouse": "Les bains", "Hot, cold,": "Chaud, froid,", "repeat": "on recommence", "Our thermal circuit moves you between heat and cold, then rest. Tap through the five stations in the order we recommend.": "Notre circuit thermal alterne chaud et froid, puis repos. Parcourez les cinq étapes dans l'ordre que nous recommandons.", "Station 1 of 5": "Étape 1 sur 5", "Station {a} of {b} · {c}": "Étape {a} sur {b} · {c}", "Cedar sauna": "Sauna au cèdre", "Cold plunge": "Bain froid", "Rest lounge": "Salon de repos", "Warm pool": "Bassin chaud", "Eucalyptus steam": "Vapeur d'eucalyptus", "12 min": "12 min", "1–2 min": "1–2 min", "10 min": "10 min", "15 min": "15 min", "Dry heat opens the pores, loosens muscles and slows the breath. Sit on the lower bench first, then move up as you warm.": "La chaleur sèche ouvre les pores, détend les muscles et ralentit la respiration. Asseyez-vous d'abord sur le banc du bas, puis montez à mesure que vous vous réchauffez.", "Mountain-cold water wakes up every nerve. Ten slow breaths in, and you will feel brand new when you step out.": "L'eau froide de montagne réveille chaque nerf. Dix respirations lentes, et vous en ressortez comme neuf.", "Wrapped in a warm robe with herbal tea, let your heart rate settle. This is where the calm really lands.": "Enveloppé d'un peignoir chaud avec une tisane, laissez votre cœur ralentir. C'est ici que le calme s'installe vraiment.", "Body-temperature mineral water under tall windows. Float, stretch and watch the trees move.": "Une eau minérale à température du corps sous de hautes fenêtres. Flottez, étirez-vous et regardez bouger les arbres.", "Soft, humid heat scented with fresh eucalyptus to clear the head and the chest before you leave.": "Une chaleur douce et humide parfumée à l'eucalyptus frais pour dégager la tête et la poitrine avant de partir.", "Next station": "Étape suivante", "Start again": "Recommencer", "Two hours, no phone": "Deux heures, sans téléphone", "Leave the world": "Laissez le monde", "at the": "à la", "door.": "porte.", "Your phone stays in the locker. Your to-do list stays in the car. Everything else can wait.": "Votre téléphone reste au vestiaire. Votre liste de tâches reste dans la voiture. Tout le reste peut attendre.", "Plan my afternoon": "Planifier mon après-midi", "Your afternoon,": "Votre après-midi,", "your way": "à votre façon", "Choose your time, your massage, your pressure and your oil. We'll plan the rest, and you'll see the price before you book.": "Choisissez votre durée, votre massage, la pression et l'huile. Nous organisons le reste, et vous voyez le prix avant de réserver.", "How long can you stay?": "Combien de temps pouvez-vous rester ?", "Choose a massage": "Choisissez un massage", "Pressure": "Pression", "Light": "Légère", "Firm": "Ferme", "Medium": "Moyenne", "Feather light": "Très légère", "Very firm": "Très ferme", "Pick an oil": "Choisissez une huile", "Add a little more": "Un petit plus", "Your ritual": "Votre rituel", "Total": "Total", "Day": "Jour", "Arrival": "Arrivée", "Book this ritual": "Réserver ce rituel", "Pay at the spa. Free to change up to 24 hours before. Robes, sandals and tea included.": "Paiement au spa. Modification gratuite jusqu'à 24 h avant. Peignoirs, sandales et thé inclus.", "Booked (demo)": "Réservé (démo)", "See you": "À très", "soon": "bientôt", "Demo website: nothing was booked. On a live site this goes straight to the spa's booking system and you get a text confirmation.": "Site de démonstration : rien n'a été réservé. Sur un vrai site, cela part directement dans le système de réservation du spa et vous recevez un SMS de confirmation.", "A quick reset": "Une pause express", "Most popular": "Le plus demandé", "The full ritual": "Le rituel complet", "Prenatal": "Prénatal", "Two guests": "Deux personnes", "Included": "Inclus", "Lavender": "Lavande", "Calm · floral": "Apaisante · florale", "Cedar & pine": "Cèdre et pin", "Grounding · woody": "Ancrante · boisée", "Eucalyptus": "Eucalyptus", "Clearing · fresh": "Purifiante · fraîche", "Wild orange": "Orange sauvage", "Uplifting · bright": "Tonique · lumineuse", "Scalp ritual": "Rituel du cuir chevelu", "Foot reflexology": "Réflexologie plantaire", "Cupping": "Ventouses", "Private tea & honey": "Thé privé et miel", "{d} minute {m}": "{m} de {d} minutes", "{d} minute couples massage": "Massage en duo de {d} minutes", "Arrive & tea": "Arrivée et thé", "20 min · robe, sandals, a warm cup": "20 min · peignoir, sandales, une tasse chaude", "Bathhouse circuit": "Circuit des bains", "{n} min · sauna, plunge, warm pool, steam": "{n} min · sauna, bain froid, bassin chaud, vapeur", "{m} massage": "Massage {m}", "{d} min · {p} pressure, {o} oil": "{d} min · pression {p}, huile {o}", "20 min · stay as long as you like": "20 min · restez aussi longtemps que vous voulez", "Tomorrow": "Demain", "tomorrow": "demain", "on {day}": "le {day}", "{title}, {when} at {time}. Total {total}, paid at the spa. We'll have your robe and {oil} oil ready.": "{title}, {when} à {time}. Total {total}, à régler au spa. Votre peignoir et l'huile {oil} vous attendront.", "Massage & treatments": "Massages et soins", "Unhurried": "Des mains", "hands": "sans hâte", "Every massage includes two hours in the bathhouse before or after. Prices shown are for 60 minutes unless noted.": "Chaque massage inclut deux heures aux bains avant ou après. Prix indiqués pour 60 minutes sauf mention contraire.", "Long, flowing strokes that melt tension and quiet a busy mind. Our most loved massage.": "De longs mouvements fluides qui dissolvent les tensions et apaisent l'esprit. Notre massage préféré.", "Warm river stones release deep tension without heavy pressure. Ideal for cold mountain days.": "Des galets chauds libèrent les tensions profondes sans forte pression. Idéal pour les jours froids en montagne.", "Slow, focused work on stubborn knots in the back, neck and shoulders. For runners, hikers and desk days.": "Un travail lent et ciblé sur les nœuds du dos, de la nuque et des épaules. Pour les coureurs, randonneurs et journées de bureau.", "Give someone": "Offrez à quelqu'un", "an": "un", "afternoon": "après-midi", "Design a gift card in seconds. It's emailed instantly, so it's never too late for a birthday.": "Créez une carte cadeau en quelques secondes. Elle est envoyée aussitôt par e-mail : il n'est jamais trop tard pour un anniversaire.", "For": "Pour", "Someone lovely": "Quelqu'un de cher", "An afternoon of nothing but you.": "Un après-midi rien que pour vous.", "Amount": "Montant", "Design": "Design", "To": "À", "From": "De", "Message": "Message", "Their email": "Son e-mail", "Send gift card": "Envoyer la carte", "Demo website: no card was sent or charged.": "Site de démonstration : aucune carte n'a été envoyée ni débitée.", "A massage": "Un massage", "Massage + circuit": "Massage + circuit", "A full ritual": "Un rituel complet", "Ritual for two": "Rituel à deux", "{n} design": "Design {n}", "Please enter their email": "Veuillez saisir son e-mail", "Done! A ${a} HUSH gift card from {f} is on its way to {t} ({e}).": "C'est fait ! Une carte cadeau HUSH de ${a} de la part de {f} est en route vers {t} ({e}).", "The space": "Le lieu", "Cedar, steam": "Cèdre, vapeur", "and": "et", "silence": "silence", "Phones stay in the locker. Conversation stays at a whisper. Time stays wherever you left it.": "Les téléphones restent au vestiaire. Les conversations restent chuchotées. Le temps reste là où vous l'avez laissé.", "Treatment rooms": "Salles de soin", "\"I didn't check the time once. The cold plunge after the sauna is now a weekly habit.\"": "« Je n'ai pas regardé l'heure une seule fois. Le bain froid après le sauna est devenu une habitude chaque semaine. »", "Bathhouse regular": "Habituée des bains", "\"Built a 2-hour ritual for our anniversary on the website. Every detail was exactly as I picked it.\"": "« J'ai créé un rituel de 2 heures pour notre anniversaire sur le site. Chaque détail était exactement comme je l'avais choisi. »", "Couples ritual": "Rituel en duo", "\"The hot stone massage on a rainy Asheville afternoon is the closest thing to a reset button.\"": "« Le massage aux pierres chaudes par un après-midi pluvieux à Asheville, c'est ce qui se rapproche le plus d'un bouton reset. »", "Hot stone, 90 min": "Pierres chaudes, 90 min", "Sample reviews for this demo website.": "Avis d'exemple pour ce site de démonstration.", "Find your": "Trouvez votre", "quiet": "calme", "Where": "Où", "Mon – Thu": "Lun – Jeu", "Fri – Sun": "Ven – Dim", "10am – 9pm": "10 h – 21 h", "9am – 10pm": "9 h – 22 h", "Parking": "Parking", "Free, on site": "Gratuit, sur place", "Phone": "Téléphone", "Spa etiquette": "Savoir-vivre au spa", "What should I wear in the bathhouse?": "Que porter aux bains ?", "A swimsuit. We provide robes, sandals and towels. For massages you undress to your comfort level and are always fully draped.": "Un maillot de bain. Nous fournissons peignoirs, sandales et serviettes. Pour les massages, vous vous déshabillez selon votre confort et restez toujours couvert.", "When should I arrive?": "Quand dois-je arriver ?", "Twenty minutes before your massage, so you can change, have tea and settle in. Arriving late shortens your treatment.": "Vingt minutes avant votre massage, pour vous changer, prendre un thé et vous installer. Un retard écourte votre soin.", "Can I use my phone?": "Puis-je utiliser mon téléphone ?", "Phones stay in your locker. It's part of the experience, and you'll be surprised how good it feels.": "Les téléphones restent au vestiaire. Cela fait partie de l'expérience, et vous serez surpris du bien que ça fait.", "Is the cold plunge safe for me?": "Le bain froid est-il sans risque pour moi ?", "For most people, yes. If you're pregnant or have a heart condition or high blood pressure, check with your doctor first and skip the plunge and the hottest sauna.": "Pour la plupart des gens, oui. Si vous êtes enceinte ou avez un problème cardiaque ou de l'hypertension, consultez d'abord votre médecin et évitez le bain froid et le sauna le plus chaud.", "Do you offer couples rituals?": "Proposez-vous des rituels en duo ?", "Yes. Choose \"Couples\" in the ritual builder for side-by-side massages in our double suite, with a private tea after.": "Oui. Choisissez « Duo » dans le créateur de rituel pour des massages côte à côte dans notre suite double, suivis d'un thé privé.", "HUSH Bathhouse & Spa. Demo website designed & built by": "HUSH Bathhouse & Spa. Site de démonstration conçu et réalisé par", ". HUSH is a fictional spa: prices, reviews, opening hours and the phone number are samples. Photos from Unsplash.": ". HUSH est un spa fictif : prix, avis, horaires et numéro de téléphone sont des exemples. Photos Unsplash.", "Call": "Appeler", "Gift": "Cadeau", "Open now · until {h}": "Ouvert · jusqu'à {h}", "Closed now · opens {h}": "Fermé · ouvre à {h}", "Open now": "Ouvert", "Closed now": "Fermé", "9pm": "21 h", "10pm": "22 h", "10am": "10 h", "9am": "9 h", "HUSH home": "Accueil HUSH", "Main": "Principal", "Open menu": "Ouvrir le menu", "Close menu": "Fermer le menu", "Menu": "Menu", "Language": "Langue", "HUSH Bathhouse and Spa": "HUSH, bains et spa", "Previous experiences": "Expériences précédentes", "Next experiences": "Expériences suivantes", "Signature experiences, scroll sideways": "Expériences signature, faites défiler", "Choose The Ember Ritual": "Choisir le Rituel Braise", "Choose Mountain Reset": "Choisir Pause montagne", "Choose Slow Sunday": "Choisir Dimanche lent", "Choose Together": "Choisir Ensemble", "Choose Forest Steam": "Choisir Vapeur de forêt", "Choose First Visit": "Choisir Première visite", "Circuit stations": "Étapes du circuit", "Leave the world at the door": "Laissez le monde à la porte", "Woman floating peacefully in calm water": "Femme flottant paisiblement dans une eau calme", "Massage pressure": "Pression du massage", "Massage therapist giving a relaxing back massage": "Thérapeute réalisant un massage relaxant du dos", "Warm basalt stones placed along a client's back": "Pierres de basalte chaudes le long du dos", "Hands working deep into a client's forearm": "Des mains travaillant en profondeur l'avant-bras", "Their name": "Son nom", "Your name": "Votre nom", "name@example.com": "nom@exemple.fr", "Wooden room with a tiled hot tub and tall windows": "Pièce en bois avec bain chaud carrelé et hautes fenêtres", "Candles and folded towels in a calm treatment room": "Bougies et serviettes pliées dans une salle de soin calme", "Fresh eucalyptus leaves on white linen": "Feuilles d'eucalyptus fraîches sur du lin blanc", "Moments at Hush": "Moments chez Hush", "White candles": "Bougies blanches", "Massage hands": "Mains de massage", "Wooden lounge": "Salon en bois", "Amber oil bottle": "Flacon d'huile ambré", "Outdoor hot tub": "Bain chaud extérieur", "Smooth black stones": "Galets noirs lisses", "Cabin stove": "Poêle de chalet", "Ripples": "Ondulations", "Back massage": "Massage du dos", "Candles": "Bougies", "Sauna rest": "Repos au sauna", "Footer": "Pied de page", "Quick actions": "Actions rapides"}, "ar": {"Experiences": "التجارب", "Bathhouse": "الحمّام", "Build a ritual": "صمّم طقسك", "Massage": "التدليك", "Gift cards": "بطاقات الهدايا", "Visit": "زيارتنا", "Open today": "مفتوح اليوم", "Book a ritual": "احجز طقسك", "Touch the water": "المس الماء", "Every visit starts with stillness. Hush is a bathhouse and day spa in the Blue Ridge Mountains: warm cedar, cold mountain water and unhurried hands.": "كل زيارة تبدأ بالسكون. هَش حمّام وسبا نهاري في جبال بلو ريدج: خشب أرز دافئ، وماء جبلي بارد، وأيادٍ لا تستعجل.", "Build your ritual": "صمّم طقسك", "Before you scroll on": "قبل أن تتابع", "Take one": "خذ نفسًا", "slow": "بطيئًا", "breath": "واحدًا", "Three rounds, thirty seconds. This is how every visit at Hush begins.": "ثلاث جولات، ثلاثون ثانية. هكذا تبدأ كل زيارة في هَش.", "Ready?": "مستعد؟", "3 rounds": "3 جولات", "Begin": "ابدأ", "Round {r} of 3": "الجولة {r} من 3", "Breathe in": "شهيق", "Hold": "احبس", "Breathe out": "زفير", "Lovely.": "رائع.", "Done": "انتهى", "Now imagine ninety minutes of that.": "تخيّل الآن تسعين دقيقة من هذا.", "Again": "مرة أخرى", "Signature experiences": "تجارب مميزة", "Six ways to": "ست طرق", "disappear": "للاختفاء", "90 min": "90 دقيقة", "60 min": "60 دقيقة", "120 min": "120 دقيقة", "Hot stone": "الأحجار الساخنة", "The Ember Ritual": "طقس الجمر", "Hot stones, cedar oil and a slow scalp massage. Made for cold mountain evenings.": "أحجار ساخنة وزيت الأرز وتدليك هادئ لفروة الرأس. مثالي لأمسيات الجبل الباردة.", "Choose": "اختر", "Deep tissue": "الأنسجة العميقة", "Mountain Reset": "استراحة الجبل", "Deep tissue for tired legs and shoulders, then sauna and the cold plunge.": "تدليك عميق للساقين والكتفين المتعبين، ثم الساونا والغطس البارد.", "Swedish": "السويدي", "Slow Sunday": "أحد هادئ", "Two unhurried hours: Swedish massage, lavender and honey tea in the lounge.": "ساعتان بلا عجلة: تدليك سويدي ولافندر وشاي بالعسل في الاستراحة.", "Couples": "للأزواج", "Together": "معًا", "Side-by-side massages in the double suite, then the warm pool for two.": "تدليك جنبًا إلى جنب في الجناح المزدوج، ثم المسبح الدافئ لشخصين.", "Forest Steam": "بخار الغابة", "Eucalyptus steam, then a light massage and foot reflexology. Clear head, light feet.": "بخار الأوكالبتوس، ثم تدليك خفيف وتدليك انعكاسي للقدمين. ذهن صافٍ وقدمان خفيفتان.", "First Visit": "الزيارة الأولى", "Our gentle introduction: the full bathhouse circuit and a 90 minute Swedish.": "مقدّمتنا اللطيفة: جولة الحمّام الكاملة وتدليك سويدي لمدة 90 دقيقة.", "The bathhouse": "الحمّام", "Hot, cold,": "حار، بارد،", "repeat": "ثم كرّر", "Our thermal circuit moves you between heat and cold, then rest. Tap through the five stations in the order we recommend.": "تنقلك جولتنا الحرارية بين الحرارة والبرودة ثم الراحة. تنقّل بين المحطات الخمس بالترتيب الذي نوصي به.", "Station 1 of 5": "المحطة 1 من 5", "Station {a} of {b} · {c}": "المحطة {a} من {b} · {c}", "Cedar sauna": "ساونا الأرز", "Cold plunge": "الغطس البارد", "Rest lounge": "صالة الاسترخاء", "Warm pool": "المسبح الدافئ", "Eucalyptus steam": "بخار الأوكالبتوس", "12 min": "12 دقيقة", "1–2 min": "1–2 دقيقة", "10 min": "10 دقائق", "15 min": "15 دقيقة", "Dry heat opens the pores, loosens muscles and slows the breath. Sit on the lower bench first, then move up as you warm.": "الحرارة الجافة تفتح المسام وترخي العضلات وتبطئ التنفس. اجلس على المقعد السفلي أولًا ثم اصعد كلما دفئت.", "Mountain-cold water wakes up every nerve. Ten slow breaths in, and you will feel brand new when you step out.": "ماء الجبل البارد يوقظ كل عصب. عشرة أنفاس بطيئة وستخرج وكأنك شخص جديد.", "Wrapped in a warm robe with herbal tea, let your heart rate settle. This is where the calm really lands.": "ملفوفًا برداء دافئ مع شاي الأعشاب، دع نبضك يهدأ. هنا يحلّ الهدوء حقًا.", "Body-temperature mineral water under tall windows. Float, stretch and watch the trees move.": "مياه معدنية بحرارة الجسم تحت نوافذ عالية. اطفُ وتمدّد وراقب الأشجار تتمايل.", "Soft, humid heat scented with fresh eucalyptus to clear the head and the chest before you leave.": "حرارة رطبة ناعمة بعطر الأوكالبتوس الطازج لتصفية الذهن والصدر قبل المغادرة.", "Next station": "المحطة التالية", "Start again": "ابدأ من جديد", "Two hours, no phone": "ساعتان بلا هاتف", "Leave the world": "اترك العالم", "at the": "عند", "door.": "الباب.", "Your phone stays in the locker. Your to-do list stays in the car. Everything else can wait.": "هاتفك يبقى في الخزانة. وقائمة مهامك تبقى في السيارة. وكل شيء آخر يمكنه الانتظار.", "Plan my afternoon": "خطّط لعصري", "Your afternoon,": "عصرك،", "your way": "على طريقتك", "Choose your time, your massage, your pressure and your oil. We'll plan the rest, and you'll see the price before you book.": "اختر وقتك وتدليكك والضغط والزيت. نحن نخطّط للباقي، وسترى السعر قبل الحجز.", "How long can you stay?": "كم من الوقت يمكنك البقاء؟", "Choose a massage": "اختر التدليك", "Pressure": "الضغط", "Light": "خفيف", "Firm": "قوي", "Medium": "متوسط", "Feather light": "خفيف جدًا", "Very firm": "قوي جدًا", "Pick an oil": "اختر الزيت", "Add a little more": "أضف المزيد", "Your ritual": "طقسك", "Total": "الإجمالي", "Day": "اليوم", "Arrival": "الوصول", "Book this ritual": "احجز هذا الطقس", "Pay at the spa. Free to change up to 24 hours before. Robes, sandals and tea included.": "الدفع في السبا. التعديل مجاني حتى 24 ساعة قبل الموعد. الأرواب والصنادل والشاي مشمولة.", "Booked (demo)": "تم الحجز (تجريبي)", "See you": "نراك", "soon": "قريبًا", "Demo website: nothing was booked. On a live site this goes straight to the spa's booking system and you get a text confirmation.": "موقع تجريبي: لم يتم حجز أي شيء. في الموقع الحقيقي يصل الطلب مباشرة إلى نظام حجز السبا وتصلك رسالة تأكيد.", "A quick reset": "استراحة سريعة", "Most popular": "الأكثر طلبًا", "The full ritual": "الطقس الكامل", "Prenatal": "للحوامل", "Two guests": "ضيفان", "Included": "مشمول", "Lavender": "اللافندر", "Calm · floral": "مهدّئ · زهري", "Cedar & pine": "الأرز والصنوبر", "Grounding · woody": "متوازن · خشبي", "Eucalyptus": "الأوكالبتوس", "Clearing · fresh": "منعش · صافٍ", "Wild orange": "البرتقال البري", "Uplifting · bright": "منشّط · مشرق", "Scalp ritual": "طقس فروة الرأس", "Foot reflexology": "التدليك الانعكاسي للقدمين", "Cupping": "الحجامة", "Private tea & honey": "شاي خاص مع العسل", "{d} minute {m}": "{m} لمدة {d} دقيقة", "{d} minute couples massage": "تدليك للأزواج لمدة {d} دقيقة", "Arrive & tea": "الوصول والشاي", "20 min · robe, sandals, a warm cup": "20 دقيقة · روب وصندل وكوب دافئ", "Bathhouse circuit": "جولة الحمّام", "{n} min · sauna, plunge, warm pool, steam": "{n} دقيقة · ساونا، غطس، مسبح دافئ، بخار", "{m} massage": "تدليك {m}", "{d} min · {p} pressure, {o} oil": "{d} دقيقة · ضغط {p}، زيت {o}", "20 min · stay as long as you like": "20 دقيقة · ابقَ كما تشاء", "Tomorrow": "غدًا", "tomorrow": "غدًا", "on {day}": "يوم {day}", "{title}, {when} at {time}. Total {total}, paid at the spa. We'll have your robe and {oil} oil ready.": "{title}، {when} الساعة {time}. الإجمالي {total} يُدفع في السبا. سيكون رداؤك وزيت {oil} جاهزين.", "Massage & treatments": "التدليك والعلاجات", "Unhurried": "أيادٍ", "hands": "بلا عجلة", "Every massage includes two hours in the bathhouse before or after. Prices shown are for 60 minutes unless noted.": "يشمل كل تدليك ساعتين في الحمّام قبله أو بعده. الأسعار لمدة 60 دقيقة ما لم يُذكر غير ذلك.", "Long, flowing strokes that melt tension and quiet a busy mind. Our most loved massage.": "حركات طويلة انسيابية تذيب التوتر وتهدّئ العقل المشغول. التدليك الأحب لدى ضيوفنا.", "Warm river stones release deep tension without heavy pressure. Ideal for cold mountain days.": "أحجار نهرية دافئة تحرّر التوتر العميق دون ضغط قوي. مثالية لأيام الجبل الباردة.", "Slow, focused work on stubborn knots in the back, neck and shoulders. For runners, hikers and desk days.": "عمل بطيء ومركّز على العُقد العنيدة في الظهر والرقبة والكتفين. للعدّائين والمتنزهين وأيام المكتب.", "Give someone": "أهدِ أحدهم", "an": " ", "afternoon": "عصرًا هادئًا", "Design a gift card in seconds. It's emailed instantly, so it's never too late for a birthday.": "صمّم بطاقة هدية في ثوانٍ. تُرسل بالبريد فورًا، فلا يفوت أي عيد ميلاد.", "For": "إلى", "Someone lovely": "شخص عزيز", "An afternoon of nothing but you.": "عصرٌ لك وحدك.", "Amount": "المبلغ", "Design": "التصميم", "To": "إلى", "From": "من", "Message": "الرسالة", "Their email": "بريده الإلكتروني", "Send gift card": "أرسل البطاقة", "Demo website: no card was sent or charged.": "موقع تجريبي: لم تُرسل أي بطاقة ولم يُخصم أي مبلغ.", "A massage": "تدليك", "Massage + circuit": "تدليك + جولة", "A full ritual": "طقس كامل", "Ritual for two": "طقس لشخصين", "{n} design": "تصميم {n}", "Please enter their email": "يرجى إدخال البريد الإلكتروني", "Done! A ${a} HUSH gift card from {f} is on its way to {t} ({e}).": "تم! بطاقة هدية HUSH بقيمة ${a} من {f} في طريقها إلى {t} ({e}).", "The space": "المكان", "Cedar, steam": "أرز، بخار", "and": "و", "silence": "صمت", "Phones stay in the locker. Conversation stays at a whisper. Time stays wherever you left it.": "الهواتف تبقى في الخزانة. والحديث يبقى همسًا. والوقت يبقى حيث تركته.", "Treatment rooms": "غرف العلاج", "\"I didn't check the time once. The cold plunge after the sauna is now a weekly habit.\"": "\"لم أنظر إلى الساعة ولو مرة. الغطس البارد بعد الساونا صار عادتي الأسبوعية.\"", "Bathhouse regular": "ضيفة دائمة", "\"Built a 2-hour ritual for our anniversary on the website. Every detail was exactly as I picked it.\"": "\"صمّمت طقسًا لمدة ساعتين لذكرى زواجنا عبر الموقع. كل تفصيل كان تمامًا كما اخترته.\"", "Couples ritual": "طقس للأزواج", "\"The hot stone massage on a rainy Asheville afternoon is the closest thing to a reset button.\"": "\"تدليك الأحجار الساخنة في عصر ممطر في آشفيل هو أقرب شيء إلى زر إعادة الضبط.\"", "Hot stone, 90 min": "الأحجار الساخنة، 90 دقيقة", "Sample reviews for this demo website.": "تقييمات تجريبية لهذا الموقع.", "Find your": "اعثر على", "quiet": "هدوئك", "Where": "الموقع", "Mon – Thu": "الإثنين – الخميس", "Fri – Sun": "الجمعة – الأحد", "10am – 9pm": "10 ص – 9 م", "9am – 10pm": "9 ص – 10 م", "Parking": "مواقف السيارات", "Free, on site": "مجانية في الموقع", "Phone": "الهاتف", "Spa etiquette": "آداب السبا", "What should I wear in the bathhouse?": "ماذا أرتدي في الحمّام؟", "A swimsuit. We provide robes, sandals and towels. For massages you undress to your comfort level and are always fully draped.": "ملابس سباحة. نوفّر الأرواب والصنادل والمناشف. أثناء التدليك تخلع ما يريحك وتبقى مغطّى دائمًا.", "When should I arrive?": "متى يجب أن أصل؟", "Twenty minutes before your massage, so you can change, have tea and settle in. Arriving late shortens your treatment.": "قبل موعد التدليك بعشرين دقيقة، لتبدّل ملابسك وتشرب الشاي وتسترخي. التأخير يقصّر مدة العلاج.", "Can I use my phone?": "هل يمكنني استخدام هاتفي؟", "Phones stay in your locker. It's part of the experience, and you'll be surprised how good it feels.": "الهواتف تبقى في خزانتك. هذا جزء من التجربة، وستندهش كم هو مريح.", "Is the cold plunge safe for me?": "هل الغطس البارد آمن لي؟", "For most people, yes. If you're pregnant or have a heart condition or high blood pressure, check with your doctor first and skip the plunge and the hottest sauna.": "لمعظم الناس نعم. إن كنتِ حاملًا أو لديك مرض في القلب أو ارتفاع في ضغط الدم، استشر طبيبك أولًا وتجنّب الغطس البارد وأشد الساونا حرارة.", "Do you offer couples rituals?": "هل لديكم طقوس للأزواج؟", "Yes. Choose \"Couples\" in the ritual builder for side-by-side massages in our double suite, with a private tea after.": "نعم. اختر \"للأزواج\" في مصمّم الطقوس لتدليك جنبًا إلى جنب في جناحنا المزدوج، مع شاي خاص بعده.", "HUSH Bathhouse & Spa. Demo website designed & built by": "HUSH Bathhouse & Spa. موقع تجريبي من تصميم وتنفيذ", ". HUSH is a fictional spa: prices, reviews, opening hours and the phone number are samples. Photos from Unsplash.": ". HUSH سبا خيالي: الأسعار والتقييمات وساعات العمل ورقم الهاتف أمثلة فقط. الصور من Unsplash.", "Call": "اتصل", "Gift": "هدية", "Open now · until {h}": "مفتوح الآن · حتى {h}", "Closed now · opens {h}": "مغلق الآن · يفتح {h}", "Open now": "مفتوح الآن", "Closed now": "مغلق الآن", "9pm": "9 م", "10pm": "10 م", "10am": "10 ص", "9am": "9 ص", "HUSH home": "الصفحة الرئيسية", "Main": "الرئيسية", "Open menu": "افتح القائمة", "Close menu": "أغلق القائمة", "Menu": "القائمة", "Language": "اللغة", "HUSH Bathhouse and Spa": "هَش للحمّام والسبا", "Previous experiences": "التجارب السابقة", "Next experiences": "التجارب التالية", "Signature experiences, scroll sideways": "تجارب مميزة، مرّر جانبيًا", "Choose The Ember Ritual": "اختر طقس الجمر", "Choose Mountain Reset": "اختر استراحة الجبل", "Choose Slow Sunday": "اختر أحد هادئ", "Choose Together": "اختر معًا", "Choose Forest Steam": "اختر بخار الغابة", "Choose First Visit": "اختر الزيارة الأولى", "Circuit stations": "محطات الجولة", "Leave the world at the door": "اترك العالم عند الباب", "Woman floating peacefully in calm water": "امرأة تطفو بهدوء على ماء ساكن", "Massage pressure": "ضغط التدليك", "Massage therapist giving a relaxing back massage": "معالِجة تقدّم تدليكًا مريحًا للظهر", "Warm basalt stones placed along a client's back": "أحجار بازلت دافئة على الظهر", "Hands working deep into a client's forearm": "أيادٍ تعمل بعمق على الساعد", "Their name": "اسمه", "Your name": "اسمك", "name@example.com": "name@example.com", "Wooden room with a tiled hot tub and tall windows": "غرفة خشبية بحوض ساخن مبلّط ونوافذ عالية", "Candles and folded towels in a calm treatment room": "شموع ومناشف مطوية في غرفة علاج هادئة", "Fresh eucalyptus leaves on white linen": "أوراق أوكالبتوس طازجة على كتان أبيض", "Moments at Hush": "لحظات في هَش", "White candles": "شموع بيضاء", "Massage hands": "أيادي التدليك", "Wooden lounge": "صالة خشبية", "Amber oil bottle": "زجاجة زيت كهرمانية", "Outdoor hot tub": "حوض ساخن خارجي", "Smooth black stones": "أحجار سوداء ناعمة", "Cabin stove": "موقد كوخ", "Ripples": "تموّجات", "Back massage": "تدليك الظهر", "Candles": "شموع", "Sauna rest": "استراحة الساونا", "Footer": "تذييل", "Quick actions": "إجراءات سريعة"}};
+  const LOC = { en: 'en-US', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', ar: 'ar-u-nu-latn' };
+  const LNAME = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', ar: 'العربية' };
+  const LSHORT = { en: 'EN', es: 'ES', de: 'DE', fr: 'FR', ar: 'ع' };
+  let LANG = 'en';
+  const t = (k) => (LANG !== 'en' && DICT[LANG] && DICT[LANG][k] != null ? DICT[LANG][k] : k);
+  const tf = (k, o) => t(k).replace(/\{(\w+)\}/g, (_, x) => (o[x] != null ? o[x] : ''));
+  const lc = (x) => (LANG === 'de' || LANG === 'ar' ? x : x.toLowerCase());
+  const keyOf = (v) => v.replace(/\s+/g, ' ').trim();
+  // remember every English text node and label once, before anything is translated
+  const TN = [], TA = [];
+  (function () {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('script,style,svg,[data-noi18n]') || !/[A-Za-z]/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    let n; while ((n = w.nextNode())) TN.push([n, n.nodeValue, keyOf(n.nodeValue)]);
+    $$('[aria-label],[alt],[placeholder]').forEach((el) => { if (el.closest('[data-noi18n]')) return; ['aria-label', 'alt', 'placeholder'].forEach((a) => { const v = el.getAttribute(a); if (v && /[A-Za-z]/.test(v)) TA.push([el, a, v]); }); });
+  })();
+  const relang = [];   // parts of the page that draw their own text register a redraw here
+  function applyLang(code, opts = {}) {
+    if (!LNAME[code]) code = 'en'; LANG = code;
+    const html = document.documentElement; html.lang = code; html.dir = code === 'ar' ? 'rtl' : 'ltr';
+    if (code === 'ar' && !$('#arFonts')) { const l = document.createElement('link'); l.id = 'arFonts'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap'; document.head.appendChild(l); }
+    TN.forEach(([n, orig, k]) => { const tr = t(k); n.nodeValue = tr === k ? orig : orig.match(/^\s*/)[0] + tr + orig.match(/\s*$/)[0]; });
+    TA.forEach(([el, a, orig]) => el.setAttribute(a, t(orig)));
+    relang.forEach((f) => f());
+    $('#lcur').textContent = LSHORT[code]; $('#lbtn').setAttribute('aria-label', t('Language') + ': ' + LNAME[code]);
+    $$('[data-lang]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.lang === code)));
+    try { if (!opts.auto) localStorage.setItem('hush-lang', code); } catch (e) {}
+    try { const u = new URL(location.href); if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code); history.replaceState(null, '', u); } catch (e) {}
+    dispatchEvent(new Event('resize'));
+    if (opts.toast) { const tt = $('#ltoast'); tt.textContent = '✓ ' + LNAME[code]; tt.classList.add('on'); clearTimeout(tt._t); tt._t = setTimeout(() => tt.classList.remove('on'), 1800); }
+  }
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- hero background strokes ---------- */
+  (function () {
+    let d = ''; for (let i = 0; i < 15; i++) { const y = 80 + i * 36 + Math.sin(i) * 20, w = (1.2 + (i % 4) * .9).toFixed(1); d += `<path d="M-50 ${y + 160} C 250 ${y + 60}, 500 ${y + 220}, 1050 ${y - 120}" fill="none" stroke="#fff" stroke-width="${w}" opacity="${(.55 + (i % 3) * .14).toFixed(2)}" vector-effect="non-scaling-stroke"/>`; }
+    $('#strokes').innerHTML = d;
+  })();
+
+  /* ---------- hero reveal (one 2.1 s timeline) ---------- */
+  const pill = $('#pill'), word = $('#word');
+  const isPhone = () => innerWidth <= 720;
+  function finalW() { return isPhone() ? 2.1 : 3.62; }
+  function reveal() {
+    const fs = parseFloat(getComputedStyle(word).fontSize), D = 2100, fw = finalW(), circ = isPhone() ? 1.05 : 1.81;
+    if (reduce) { pill.style.width = fw + 'em'; pill.style.clipPath = 'inset(0)'; $('#pline').style.opacity = 0; ['#paper', '#hfoot'].forEach((s) => { $(s).style.opacity = 1; $(s).style.transform = 'none'; }); $('#hrule').style.transform = 'scaleX(1)'; $$('.pill .ico, #phint').forEach((e) => e.style.opacity = .85); return; }
+    const o = { duration: D, fill: 'forwards' };
+    pill.animate([{ width: '.012em', offset: 0, easing: 'cubic-bezier(.5,0,.3,1)' }, { width: '.012em', offset: .14, easing: 'cubic-bezier(.5,0,.3,1)' }, { width: '.16em', offset: .3, easing: 'cubic-bezier(.45,0,.3,1)' }, { width: circ + 'em', offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' }, { width: fw + 'em', offset: 1 }], o);
+    pill.animate([{ clipPath: 'inset(50% 0)', offset: 0 }, { clipPath: 'inset(0% 0)', offset: .14 }, { clipPath: 'inset(0% 0)', offset: 1 }], o);
+    $('#pline').animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .14 }, { opacity: 0, offset: .3 }, { opacity: 0, offset: 1 }], o);
+    word.animate([{ gap: '.026em', offset: 0 }, { gap: '.026em', offset: .14 }, { gap: '.05em', offset: .58 }, { gap: isPhone() ? '.06em' : '.085em', offset: 1 }], o);
+    $('#paper').animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .45 }, { opacity: 1, offset: .78 }, { opacity: 1, offset: 1 }], o);
+    $('#hfoot').animate([{ transform: 'translateY(160%)', offset: 0 }, { transform: 'translateY(160%)', offset: .52, easing: 'cubic-bezier(.2,.8,.2,1)' }, { transform: 'none', offset: .9 }, { transform: 'none', offset: 1 }], o);
+    $('#hrule').animate([{ transform: 'scaleX(0)', offset: 0 }, { transform: 'scaleX(0)', offset: .4 }, { transform: 'scaleX(1)', offset: .95 }, { transform: 'scaleX(1)', offset: 1 }], o);
+    $$('.pill .ico, #phint').forEach((e) => e.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .8 }, { opacity: .85, offset: 1 }], o));
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(reveal, 150));
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { pill.getAnimations().forEach((a) => a.finish()); pill.style.width = finalW() + 'em'; word.getAnimations().forEach((a) => a.finish()); }, 120); });
+
+  /* ---------- breathing ---------- */
+  const ball = $('#ball'), say = $('#say'), bc = $('#bcount'), bstart = $('#bstart');
+  let breathing = false;
+  bstart.addEventListener('click', async () => {
+    if (breathing) return; breathing = true; bstart.disabled = true; bstart.style.opacity = .5; $('#bafter').textContent = '';
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 300 : ms));
+    for (let r = 1; r <= 3; r++) {
+      bc.textContent = tf('Round {r} of 3', { r });
+      ball.style.transitionDuration = '4s'; say.textContent = t('Breathe in'); ball.style.transform = 'scale(1)'; await wait(4000);
+      say.textContent = t('Hold'); await wait(2500);
+      ball.style.transitionDuration = '5.5s'; say.textContent = t('Breathe out'); ball.style.transform = 'scale(.62)'; await wait(5500);
+    }
+    say.textContent = t('Lovely.'); bc.textContent = t('Done');
+    $('#bafter').textContent = t('Now imagine ninety minutes of that.');
+    bstart.textContent = t('Again'); bstart.disabled = false; bstart.style.opacity = 1; breathing = false;
+  });
+
+  /* ---------- circuit ---------- */
+  const ST = [
+    { n: 'Cedar sauna', t: 85, min: '12 min', c: '#C9643E', img: 'photo-1572168400468-62e1b3209d7d', d: 'Dry heat opens the pores, loosens muscles and slows the breath. Sit on the lower bench first, then move up as you warm.' },
+    { n: 'Cold plunge', t: 10, min: '1–2 min', c: '#5E8FA3', img: 'photo-1713270232602-bf8dc038d91c', d: 'Mountain-cold water wakes up every nerve. Ten slow breaths in, and you will feel brand new when you step out.' },
+    { n: 'Rest lounge', t: 22, min: '10 min', c: '#8C9A7C', img: 'photo-1706795033849-7ca391f007c5', d: 'Wrapped in a warm robe with herbal tea, let your heart rate settle. This is where the calm really lands.' },
+    { n: 'Warm pool', t: 38, min: '15 min', c: '#C49A5A', img: 'photo-1773423386572-4ad451dc6c26', d: 'Body-temperature mineral water under tall windows. Float, stretch and watch the trees move.' },
+    { n: 'Eucalyptus steam', t: 45, min: '10 min', c: '#A9785A', img: 'photo-1660735698223-23a4edefa264', d: 'Soft, humid heat scented with fresh eucalyptus to clear the head and the chest before you leave.' }
+  ];
+  let si = 0, shownT = 85;
+  const drawSt = () => { $('#stations').innerHTML = ST.map((s, i) => `<button type="button" class="st" data-i="${i}" aria-pressed="${i === si}"><i style="background:${s.c}" aria-hidden="true">${i + 1}</i><span><b>${t(s.n)}</b><small>${t(s.min)}</small></span><em class="num">${s.t}°</em></button>`).join(''); };
+  drawSt();
+  $('#tdots').innerHTML = ST.map((_, i) => `<span class="${i === 0 ? 'on' : ''}"></span>`).join('');
+  function stText() { const s = ST[si]; $('#tstep').textContent = tf('Station {a} of {b} · {c}', { a: si + 1, b: ST.length, c: t(s.min) }); $('#tname').textContent = t(s.n); $('#tdesc').textContent = t(s.d); $('#tnext').innerHTML = t(si === ST.length - 1 ? 'Start again' : 'Next station') + ' <svg aria-hidden="true"><use href="#arrow"/></svg>'; }
+  relang.push(() => { drawSt(); stText(); });
+  function showSt(i) {
+    si = i; const s = ST[i];
+    $$('.st').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    $$('#tdots span').forEach((d, k) => d.classList.toggle('on', k === i));
+    stText();
+    const img = $('#timg'); img.style.opacity = 0;
+    setTimeout(() => { img.src = `https://images.unsplash.com/${s.img}?w=1100&q=70&auto=format&fit=crop`; img.onload = () => { img.style.opacity = 1; }; }, reduce ? 0 : 300);
+    const g = $('#gbar'); g.style.height = (s.t / 90 * 100) + '%'; g.style.background = s.c;
+    const from = shownT, to = s.t; shownT = to; const el = $('#tval');
+    if (reduce) { el.textContent = to; return; }
+    const t0 = performance.now(); const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 900)); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+  $('#stations').addEventListener('click', (e) => { const b = e.target.closest('.st'); if (b) showSt(+b.dataset.i); });
+  $('#tnext').addEventListener('click', () => showSt((si + 1) % ST.length));
+  showSt(0);
+
+  /* ---------- ritual builder ---------- */
+  const DUR = [[60, '60 min', 'A quick reset'], [90, '90 min', 'Most popular'], [120, '120 min', 'The full ritual']];
+  const MAS = [['swedish', 'Swedish', 0], ['deep', 'Deep tissue', 20], ['stone', 'Hot stone', 40], ['prenatal', 'Prenatal', 10], ['couples', 'Couples', 0]];
+  const BASE = { 60: 135, 90: 185, 120: 235 };
+  const OILS = [['lavender', 'Lavender', 'Calm · floral', '#A99BC9', '#B7A8D8'], ['cedar', 'Cedar & pine', 'Grounding · woody', '#8A6B4A', '#C49A5A'], ['euca', 'Eucalyptus', 'Clearing · fresh', '#7FA79A', '#9CC3B4'], ['orange', 'Wild orange', 'Uplifting · bright', '#E08E45', '#E8A464']];
+  const ADD = [['scalp', 'Scalp ritual', 25], ['feet', 'Foot reflexology', 25], ['cup', 'Cupping', 30], ['tea', 'Private tea & honey', 15]];
+  const PRESS = ['Feather light', 'Light', 'Medium', 'Firm', 'Very firm'];
+  const rb = { dur: 90, mas: 'swedish', oil: 'cedar', add: new Set() };
+  function drawOpts() {
+    $('#rDur').innerHTML = DUR.map(([v, n, s]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${v === rb.dur}">${t(n)}<small>${t(s)}</small></button>`).join('');
+    $('#rMas').innerHTML = MAS.map(([v, n, p]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${v === rb.mas}">${t(n)}<small>${p ? '+$' + p : v === 'couples' ? t('Two guests') : t('Included')}</small></button>`).join('');
+    $('#rOil').innerHTML = OILS.map(([v, n, s, c]) => `<button type="button" class="oil" data-v="${v}" aria-pressed="${v === rb.oil}"><span class="sw" style="background:${c}"></span><b>${t(n)}</b><small>${t(s)}</small></button>`).join('');
+    $('#rAdd').innerHTML = ADD.map(([v, n, p]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${rb.add.has(v)}">${t(n)}<small>+$${p}</small></button>`).join('');
+  }
+  drawOpts();
+  const group = (sel, key) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; rb[key] = key === 'dur' ? +b.dataset.v : b.dataset.v; $$(sel + ' [data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ritual(); });
+  group('#rDur', 'dur'); group('#rMas', 'mas'); group('#rOil', 'oil');
+  $('#rAdd').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v; rb.add.has(v) ? rb.add.delete(v) : rb.add.add(v); b.setAttribute('aria-pressed', String(rb.add.has(v))); ritual(); });
+  $('#rPress').addEventListener('input', ritual);
+  let shownTot = 0;
+  function ritual() {
+    const m = MAS.find((x) => x[0] === rb.mas), oil = OILS.find((x) => x[0] === rb.oil), guests = rb.mas === 'couples' ? 2 : 1;
+    const press = t(PRESS[+$('#rPress').value - 1]); $('#rPressV').textContent = press;
+    let total = (BASE[rb.dur] + m[2]) * guests; rb.add.forEach((a) => total += ADD.find((x) => x[0] === a)[2] * guests);
+    if (guests === 2) total *= .95;
+    document.documentElement.style.setProperty('--accent', oil[4]);
+    $('#rTitle').textContent = guests === 2 ? tf('{d} minute couples massage', { d: rb.dur }) : tf('{d} minute {m}', { d: rb.dur, m: LANG === 'en' ? m[1].toLowerCase() : t(m[1]) });
+    const circuitMin = rb.dur >= 90 ? 75 : 45, adds = [...rb.add].map((a) => t(ADD.find((x) => x[0] === a)[1]));
+    const steps = [[t('Arrive & tea'), t('20 min · robe, sandals, a warm cup')], [t('Bathhouse circuit'), tf('{n} min · sauna, plunge, warm pool, steam', { n: circuitMin })], [tf('{m} massage', { m: LANG === 'es' || LANG === 'fr' ? lc(t(m[1])) : t(m[1]) }), tf('{d} min · {p} pressure, {o} oil', { d: rb.dur, p: lc(press), o: lc(t(oil[1])) }) + (adds.length ? ' · ' + lc(adds.join(', ')) : '')], [t('Rest lounge'), t('20 min · stay as long as you like')]];
+    $('#rFlow').innerHTML = steps.map(([b, s], i) => `<li style="animation-delay:${i * .06}s"><b>${b}</b><span>${s}</span></li>`).join('');
+    const el = $('#rTotal'), from = shownTot, to = Math.round(total); shownTot = to;
+    if (reduce) { el.textContent = money(to); return; }
+    const t0 = performance.now(); const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = money(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }
+  const days = Array.from({ length: 10 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
+  const TIMES = [[10, 0, '10:00 am'], [11, 30, '11:30 am'], [13, 0, '1:00 pm'], [14, 30, '2:30 pm'], [16, 0, '4:00 pm'], [17, 30, '5:30 pm']];
+  function drawDays() {
+    const di = $('#rDay').selectedIndex, ti = $('#rTime').selectedIndex;
+    $('#rDay').innerHTML = days.map((d, i) => `<option value="${i}">${i === 0 ? t('Tomorrow') : d.toLocaleDateString(LOC[LANG], { weekday: 'short', month: 'short', day: 'numeric' })}</option>`).join('');
+    $('#rTime').innerHTML = TIMES.map(([h, mi, en]) => `<option>${LANG === 'en' ? en : new Date(2026, 0, 1, h, mi).toLocaleTimeString(LOC[LANG], { hour: 'numeric', minute: '2-digit' })}</option>`).join('');
+    if (di > 0) $('#rDay').selectedIndex = di; if (ti > 0) $('#rTime').selectedIndex = ti;
+  }
+  drawDays();
+  relang.push(() => { drawOpts(); drawDays(); ritual(); });
+  $('#rBook').addEventListener('click', () => {
+    const dayI = $('#rDay').selectedIndex;
+    $('#rOkText').textContent = tf("{title}, {when} at {time}. Total {total}, paid at the spa. We'll have your robe and {oil} oil ready.", { title: $('#rTitle').textContent.replace(/^./, (c) => c.toUpperCase()), when: dayI === 0 ? t('tomorrow') : tf('on {day}', { day: $('#rDay').selectedOptions[0].text }), time: $('#rTime').value, total: $('#rTotal').textContent, oil: lc(t(OILS.find((x) => x[0] === rb.oil)[1])) });
+    $('#tBody').hidden = true; $('#rOk').classList.add('on');
+  });
+  ritual();
+
+  /* ---------- gift card ---------- */
+  const AM = [100, 150, 250, 400]; const SW = [['moss', '#2F3F33', '#F2EDE4'], ['linen', '#EFE6D6', '#1E2A23'], ['dusk', '#7C5F73', '#F7EEF2'], ['honey', '#C49A5A', '#1E2A23']];
+  let gAmt = 150;
+  const drawAmts = () => { $('#gAmts').innerHTML = AM.map((a) => `<button type="button" class="opt" data-a="${a}" aria-pressed="${a === gAmt}">$${a}<small>${t(a === 100 ? 'A massage' : a === 150 ? 'Massage + circuit' : a === 250 ? 'A full ritual' : 'Ritual for two')}</small></button>`).join(''); };
+  drawAmts();
+  relang.push(() => { drawAmts(); $('#gTo').textContent = $('#gToIn').value.trim() || t('Someone lovely'); $('#gMsg').textContent = $('#gMsgIn').value.trim() || t('An afternoon of nothing but you.'); });
+  $('#gSw').innerHTML = SW.map(([n, bg], i) => `<button type="button" data-s="${i}" aria-pressed="${i === 0}" aria-label="${n} design" style="background:${bg}"></button>`).join('');
+  const card = $('#gcard');
+  function setSw(i) { card.style.background = SW[i][1]; card.style.color = SW[i][2]; $$('#gSw button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.s === i))); }
+  setSw(0);
+  $('#gAmts').addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; gAmt = +b.dataset.a; $$('#gAmts .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#gAmt').textContent = '$' + gAmt; card.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(180deg) scale(.96)' }, { transform: 'rotateY(360deg)' }], { duration: reduce ? 1 : 700, easing: 'cubic-bezier(.2,.75,.2,1)' }); });
+  $$('#gSw button').forEach((b) => b.addEventListener('click', () => setSw(+b.dataset.s)));
+  $('#gToIn').addEventListener('input', (e) => $('#gTo').textContent = e.target.value.trim() || t('Someone lovely'));
+  $('#gMsgIn').addEventListener('input', (e) => $('#gMsg').textContent = e.target.value.trim() || t('An afternoon of nothing but you.'));
+  if (matchMedia('(hover:hover)').matches && !reduce) {
+    card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; card.style.transform = `rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 12}deg)`; card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%'); });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  }
+  $('#gform').addEventListener('submit', (e) => {
+    e.preventDefault(); const em = $('#gEmail'); em.setCustomValidity(/^\S+@\S+\.\S+$/.test(em.value) ? '' : t('Please enter their email'));
+    if (!e.target.reportValidity()) return;
+    $('#gDoneText').textContent = tf('Done! A ${a} HUSH gift card from {f} is on its way to {t} ({e}).', { a: gAmt, f: $('#gFrom').value.trim(), t: $('#gToIn').value.trim(), e: em.value });
+    $('#gDone').classList.add('on');
+  });
+
+
+  /* ---------- experiences carousel ---------- */
+  (function () {
+    const xs = $('#xs'), cards = $$('.xc', xs), prev = $('#xPrev'), next = $('#xNext'), prog = $('#xProg');
+    const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(xs).gap || 20);
+    prev.addEventListener('click', () => xs.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => xs.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    function upd() {
+      const max = xs.scrollWidth - xs.clientWidth, k = max > 0 ? xs.scrollLeft / max : 0;
+      const frac = Math.min(1, xs.clientWidth / xs.scrollWidth);
+      prog.style.width = frac * 100 + '%'; prog.style.transform = `translateX(${k * (1 / frac - 1) * 100}%)`;
+      prev.disabled = xs.scrollLeft < 4; next.disabled = xs.scrollLeft > max - 4;
+      const mid = xs.getBoundingClientRect().left + Math.min(xs.clientWidth, 1220) * .35;
+      let best = null, bd = 1e9; cards.forEach((c) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left - mid + r.width * .1); if (d < bd) { bd = d; best = c; } });
+      cards.forEach((c) => c.classList.toggle('act', c === best));
+    }
+    xs.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd();
+    // drag with the mouse (touch uses native swipe)
+    let down = false, sx = 0, sl = 0, moved = 0;
+    xs.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = xs.scrollLeft; });
+    addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 5) xs.classList.add('drag'); xs.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; if (xs.classList.contains('drag')) { xs.classList.remove('drag'); const s = step(), i = Math.round(xs.scrollLeft / s); xs.scrollTo({ left: i * s, behavior: reduce ? 'auto' : 'smooth' }); } });
+    xs.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { next.click(); e.preventDefault(); } if (e.key === 'ArrowLeft') { prev.click(); e.preventDefault(); } });
+    xs.tabIndex = 0;
+    // choose -> fill the ritual builder
+    $$('[data-preset]', xs).forEach((b) => b.addEventListener('click', () => {
+      const p = JSON.parse(b.dataset.preset);
+      $(`#rDur [data-v="${p.dur}"]`).click(); $(`#rMas [data-v="${p.mas}"]`).click(); $(`#rOil [data-v="${p.oil}"]`).click();
+      $$('#rAdd [data-v]').forEach((a) => { const want = p.add.includes(a.dataset.v), on = a.getAttribute('aria-pressed') === 'true'; if (want !== on) a.click(); });
+      $('#ritual').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      const t = $('.ticket'); if (!reduce) t.animate([{ boxShadow: '0 0 0 0 rgba(196,154,90,.0)' }, { boxShadow: '0 0 0 10px rgba(196,154,90,.35)' }, { boxShadow: '0 0 0 0 rgba(196,154,90,0)' }], { duration: 1200, delay: 500 });
+    }));
+  })();
+
+  /* ---------- parallax band ---------- */
+  (function () {
+    const band = $('#band'); if (reduce) { band.style.setProperty('--ci', '0%'); band.style.setProperty('--cs', '0%'); band.style.setProperty('--bz', '1'); return; }
+    let tick = false;
+    function upd() {
+      tick = false; const r = band.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const enter = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));      // 0 -> 1 as it comes in
+      const pass = (vh - r.top) / (vh + r.height);                            // 0 -> 1 across the screen
+      band.style.setProperty('--ci', (8 * (1 - enter)).toFixed(2) + '%');
+      band.style.setProperty('--cs', (6 * (1 - enter)).toFixed(2) + '%');
+      band.style.setProperty('--bz', (1.18 - .14 * enter).toFixed(3));
+      band.style.setProperty('--by', ((pass - .5) * -6).toFixed(2) + '%');
+    }
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
+
+  /* ---------- open now (Asheville time) ---------- */
+  function drawOpen() { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date()); const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.find((x) => x.type === 'weekday').value), h = +p.find((x) => x.type === 'hour').value % 24; const wk = d >= 1 && d <= 4, open = wk ? h >= 10 && h < 21 : h >= 9 && h < 22; const o = $('#openNow'); o.textContent = open ? tf('Open now · until {h}', { h: t(wk ? '9pm' : '10pm') }) : tf('Closed now · opens {h}', { h: t(wk ? '10am' : '9am') }); o.style.setProperty('--dot', open ? '#8fbf7f' : '#d98a5b'); const ns = $('#navStat'); if (ns) { ns.lastChild.textContent = t(open ? 'Open now' : 'Closed now'); ns.style.setProperty('--dot', open ? '#8fbf7f' : '#d98a5b'); } }
+  drawOpen(); relang.push(drawOpen);
+
+  /* ---------- nav, reveal, faq ---------- */
+  const tnav = $('#tnav'), mbar = $('#mbar'), ind = $('.ind', tnav), navLinks = $$('.links a', tnav), sheet = $('#msheet'), burger = $('#burger');
+  const darkEls = ['#breathe', '#band'].map((q) => $(q)).filter(Boolean);
+  let navTick = false;
+  function moveInd(a) { if (!a) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`; }
+  function navUpd() {
+    navTick = false; const y = scrollY, probe = 45;
+    tnav.classList.toggle('sc', y > 30); mbar.classList.toggle('on', y > innerHeight * .85);
+    tnav.classList.toggle('dk', !tnav.classList.contains('open') && darkEls.some((el) => { const r = el.getBoundingClientRect(); return r.top < probe && r.bottom > probe; }));
+    let cur = null; navLinks.forEach((a) => { const sec = $('#' + a.dataset.s); if (sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a; });
+    navLinks.forEach((a) => a.classList.toggle('now', a === cur)); moveInd(cur);
+  }
+  addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(navUpd); } }, { passive: true });
+  addEventListener('resize', navUpd); document.fonts && document.fonts.ready.then(navUpd); navUpd();
+  navLinks.forEach((a) => { a.addEventListener('mouseenter', () => moveInd(a)); });
+  $('.links', tnav).addEventListener('mouseleave', navUpd);
+  function setSheet(on) { sheet.classList.toggle('on', on); tnav.classList.toggle('open', on); sheet.setAttribute('aria-hidden', !on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', t(on ? 'Close menu' : 'Open menu')); document.documentElement.style.overflow = on ? 'hidden' : ''; mbar.style.visibility = on ? 'hidden' : ''; if (on) tnav.classList.add('dk'); else navUpd(); }
+  burger.addEventListener('click', () => setSheet(!sheet.classList.contains('on')));
+  $$('a', sheet).forEach((a) => a.addEventListener('click', () => setSheet(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('on')) { setSheet(false); burger.focus(); } });
+  addEventListener('resize', () => { if (innerWidth > 960 && sheet.classList.contains('on')) setSheet(false); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + 's'; io.observe(el); });
+  // curtain photos: a fully clipped element never counts as visible, so watch its (unclipped) parent instead
+  const curIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { $$(':scope > .cur', e.target).forEach((c) => c.classList.add('in')); curIO.unobserve(e.target); } }), { threshold: .15 });
+  $$('.cur').forEach((el, i) => { el.style.transitionDelay = (i % 3) * .1 + 's'; if (reduce || !('IntersectionObserver' in window)) el.classList.add('in'); else curIO.observe(el.parentElement); });
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, o = !it.classList.contains('open');
+    $$('.qa.open').forEach((x) => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (o) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  /* ---------- language menu ---------- */
+  const lang = $('#lang'), lbtn = $('#lbtn');
+  const setLM = (on) => { lang.classList.toggle('open', on); lbtn.setAttribute('aria-expanded', on); };
+  lbtn.addEventListener('click', (e) => { e.stopPropagation(); setLM(!lang.classList.contains('open')); if (lang.classList.contains('open')) $('#lmenu [aria-checked="true"]').focus(); });
+  document.addEventListener('click', (e) => { if (!lang.contains(e.target)) setLM(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && lang.classList.contains('open')) { setLM(false); lbtn.focus(); } });
+  $('#lmenu').addEventListener('keydown', (e) => { const bs = $$('#lmenu button'), i = bs.indexOf(document.activeElement); if (e.key === 'ArrowDown') { bs[(i + 1) % bs.length].focus(); e.preventDefault(); } if (e.key === 'ArrowUp') { bs[(i - 1 + bs.length) % bs.length].focus(); e.preventDefault(); } });
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang, { toast: true }); setLM(false); }));
+  (function () {
+    let want = null;
+    try { want = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (!LNAME[want]) { try { want = localStorage.getItem('hush-lang'); } catch (e) {} }
+    let auto = false;
+    if (!LNAME[want]) { want = (navigator.languages || [navigator.language || 'en']).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => LNAME[l]) || 'en'; auto = true; }
+    if (want !== 'en') applyLang(want, { auto, toast: auto });
+  })();
+})();
+
+/* ---------- touchable water inside the pill (WebGL ripples) ---------- */
+(() => {
+  const cv = document.getElementById('water'), img = document.getElementById('waterImg');
+  const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+  if (!gl) return;
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;varying vec2 v;uniform sampler2D tex;uniform float time,aspect,ia;uniform vec3 drops[12];
+  void main(){
+    vec2 uv=v; uv.y=1.-uv.y;
+    vec2 p=vec2(uv.x*aspect,uv.y);
+    vec2 off=vec2(.0025*sin(uv.y*14.+time*.9),.0025*cos(uv.x*11.+time*.7));
+    float light=0.;
+    for(int i=0;i<12;i++){
+      vec3 d=drops[i]; float age=time-d.z; if(age<0.||age>5.) continue;
+      vec2 dp=p-vec2(d.x*aspect,d.y); float dist=length(dp);
+      float front=age*.32; float ring=exp(-pow((dist-front)*9.,2.));
+      float w=sin(dist*70.-age*10.)*ring*exp(-age*.7);
+      off+=normalize(dp+1e-5)*w*.018; light+=w*.22;
+    }
+    vec2 t=uv+off;
+    float r=aspect/ia; vec2 c=t; if(r>1.){c.y=(t.y-.5)/r+.5;}else{c.x=(t.x-.5)*r+.5;}
+    vec3 col=texture2D(tex,clamp(c,.001,.999)).rgb;
+    col+=light; gl_FragColor=vec4(col,1.);
+  }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(pr, n);
+  const tex = gl.createTexture(); let ready = false, ia = 1.5;
+  function upload() {
+    try {
+      gl.bindTexture(gl.TEXTURE_2D, tex); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); ia = img.naturalWidth / img.naturalHeight; ready = true; cv.style.opacity = 1;
+    } catch (e) { ready = false; cv.style.display = 'none'; }
+  }
+  cv.style.opacity = 0; cv.style.transition = 'opacity .6s';
+  if (img.complete && img.naturalWidth) upload(); else img.addEventListener('load', upload);
+  const drops = new Float32Array(36).fill(-10); let di = 0; const t0 = performance.now();
+  const now = () => (performance.now() - t0) / 1000;
+  function drop(x, y) { drops[di * 3] = x; drops[di * 3 + 1] = y; drops[di * 3 + 2] = now(); di = (di + 1) % 12; }
+  let last = 0;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  const pill = document.getElementById('pill');
+  pill.addEventListener('pointermove', (e) => { const t = now(); if (t - last < .12) return; last = t; drop(...pos(e)); });
+  pill.addEventListener('pointerdown', (e) => { drop(...pos(e)); setTimeout(() => drop(...pos(e)), 140); });
+  let vis = true; new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(pill);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let nextAuto = 1.6;
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.max(2, Math.round(r.width * d)); cv.height = Math.max(2, Math.round(r.height * d)); gl.viewport(0, 0, cv.width, cv.height); }
+  (function loop() {
+    requestAnimationFrame(loop); if (!vis || !ready) return;
+    const t = now(); size();
+    if (!reduce && t > nextAuto) { drop(.2 + Math.random() * .6, .25 + Math.random() * .5); nextAuto = t + 2.4 + Math.random() * 1.6; }
+    gl.uniform1f(U('time'), t); gl.uniform1f(U('aspect'), cv.width / cv.height); gl.uniform1f(U('ia'), ia); gl.uniform3fv(U('drops'), drops);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  })();
+
+})();
+</script>
+</body>
+</html>
