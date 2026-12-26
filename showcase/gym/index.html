@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KILN Athletic Club | Premium Gym in Wynwood, Miami (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for a premium Miami gym: scroll-driven 3D molten kettlebell, plan finder quiz, founding membership offer, live class board, price-per-workout calculator and a 3-step join flow.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/gym">
+<meta name="theme-color" content="#0D0B0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0B0A'/%3E%3Cpath d='M22 24a10 10 0 0 1 20 0' fill='none' stroke='%23FF4A12' stroke-width='5'/%3E%3Cpath d='M18 30h28l2 20a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z' fill='%23FF4A12'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/gym">
+<meta property="og:title" content="KILN Athletic Club | premium gym in Miami (demo)">
+<meta property="og:description" content="A 3D molten kettlebell that heats up as you scroll, a plan finder, live classes and a 3-step join. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/gym.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/gym.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"KILN Athletic Club (demo)","url":"https://ghufrannaseer.github.io/gym","image":"https://ghufrannaseer.github.io/assets/og/gym.jpg","description":"Demo website for a premium gym in Miami with a scroll-driven 3D molten kettlebell, a plan finder quiz, a founding membership offer, a live class board, a price-per-workout calculator and a 3-step join flow.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"}}
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#0D0B0A}
+:root{
+  --coal:#0D0B0A;--coal2:#16120F;--coal3:#211B16;--line:rgba(239,231,219,.12);--line2:rgba(239,231,219,.22);
+  --bone:#EFE7DB;--bone2:#CFC5B8;--ash:#9A8E84;--molten:#FF4A12;--molten2:#FF6A2B;--gold:#FFB547;--ok:#7BD88F;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--body:"Inter Tight",system-ui,sans-serif;
+  --heat:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--bone);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.hot{background:linear-gradient(100deg,var(--gold),var(--molten) 55%,#E0300A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-variant-numeric:tabular-nums}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15.5px;letter-spacing:.02em;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s,color .25s;isolation:isolate;overflow:hidden}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn-molten{background:linear-gradient(100deg,var(--molten),var(--molten2));color:#fff;box-shadow:0 14px 34px -12px rgba(255,74,18,.85)}
+.btn-molten::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-molten:hover::after{transform:translateX(120%)}
+.btn-molten:hover{box-shadow:0 18px 44px -12px rgba(255,74,18,1)}
+.btn-ghost{border:1px solid var(--line2);color:var(--bone)}
+.btn-ghost:hover{background:var(--bone);color:var(--coal)}
+.btn-bone{background:var(--bone);color:var(--coal)}
+.btn-bone:hover{background:#fff}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,border-color .35s,transform .35s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(13,11,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:.04em;line-height:1}
+.brand svg{width:30px;height:30px}
+.brand small{font-family:var(--body);font-size:10.5px;font-weight:600;letter-spacing:.26em;color:var(--ash);display:block;margin-top:3px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--bone2)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--molten);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.links a:hover{color:var(--bone)}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* ===== scroll hero ===== */
+.track{position:relative;height:360vh}
+.scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.scene .photo{position:absolute;inset:-4%;background:url("https://images.unsplash.com/photo-1709315957145-a4bad1feef28?w=1800&q=70&auto=format&fit=crop") center/cover;filter:grayscale(.6) brightness(calc(.42 - var(--heat) * .2)) contrast(1.1);transform:scale(calc(1.12 - var(--heat) * .1));will-change:transform}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(42% 46% at 50% 52%,rgba(255,74,18,calc(var(--heat) * .38)),transparent 70%),linear-gradient(180deg,rgba(13,11,10,.55),transparent 30%,transparent 62%,var(--coal) 99%)}
+#bell{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block}
+.scene .fallback{position:absolute;left:50%;top:52%;width:min(46vh,62vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;display:none;border-radius:50%;object-fit:cover;box-shadow:0 0 120px rgba(255,74,18,.5)}
+.no3d .scene .fallback{display:block}
+.no3d #bell{display:none}
+.heatbar{position:absolute;z-index:4;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--ash)}
+.heatbar .tube{position:relative;width:4px;height:180px;border-radius:4px;background:var(--line)}
+.heatbar .tube i{position:absolute;left:0;right:0;bottom:0;border-radius:4px;height:calc(var(--heat) * 100%);background:linear-gradient(0deg,var(--molten),var(--gold));box-shadow:0 0 14px var(--molten)}
+.heatbar b{font-family:var(--display);font-size:26px;color:var(--bone);letter-spacing:0}
+.scrollcue{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--ash);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:calc(1 - var(--heat) * 5)}
+.scrollcue i{width:1px;height:44px;background:linear-gradient(var(--bone),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+.content{position:absolute;inset:0;z-index:5;pointer-events:none}
+.content>*{pointer-events:auto}
+.intro{position:absolute;top:0;left:0;right:0;min-height:100vh;display:flex;flex-direction:column;justify-content:safe center;padding:90px 28px 40px;max-width:1240px;margin:0 auto}
+.intro h1{font-size:min(clamp(76px,13.5vw,212px),25vh);line-height:.82;margin:20px 0 26px;text-shadow:0 20px 60px rgba(0,0,0,.5)}
+.intro h1 span{display:block}
+.intro h1 .l2{padding-left:.9em}
+.intro .sub{max-width:430px;font-size:18px;color:var(--bone2)}
+.intro .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.feat{position:absolute;width:320px}
+.feat .ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:18px;color:var(--gold);background:rgba(13,11,10,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.feat .ic svg{width:22px;height:22px}
+.feat h3{font-size:40px;margin-bottom:10px;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.feat p{color:var(--bone2);font-size:15.5px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.feat.l{right:calc(50% + 230px);text-align:right}.feat.l .ic{margin-left:auto}
+.feat.r{left:calc(50% + 230px)}
+.f1{top:118vh}.f2{top:148vh}.f3{top:184vh}.f4{top:214vh}
+.forged{position:absolute;left:0;right:0;top:268vh;text-align:center;padding:0 24px}
+.forged h2{font-size:clamp(56px,9vw,136px)}
+.forged h2{text-shadow:0 10px 40px rgba(0,0,0,.7)}
+.forged p{max-width:540px;margin:18px auto 28px;color:var(--bone);font-size:18px;background:rgba(13,11,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:14px 22px}
+.forged .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--coal2);position:relative;z-index:6}
+.marquee .row{display:flex;gap:46px;width:max-content;padding:22px 0;animation:mq 36s linear infinite;font-family:var(--display);font-weight:800;font-size:34px;text-transform:uppercase;color:var(--bone2)}
+.marquee .row span{display:flex;align-items:center;gap:46px}
+.marquee .row span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--molten);box-shadow:0 0 12px var(--molten)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:130px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px}
+.head h2{font-size:clamp(54px,7.4vw,108px);margin-top:16px}
+.head p{max-width:380px;color:var(--bone2)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px;align-items:stretch}
+.qbox{background:var(--coal2);border:1px solid var(--line);border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.qprog{display:flex;gap:6px;margin-bottom:26px}
+.qprog i{flex:1;height:3px;border-radius:3px;background:var(--line);transition:background .4s}
+.qprog i.on{background:linear-gradient(90deg,var(--molten),var(--gold))}
+.qstep{display:none}
+.qstep.on{display:block;animation:qin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}}
+.qstep small{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.qstep h3{font-size:46px;margin:8px 0 24px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line2);border-radius:16px;text-align:left;font-weight:600;transition:border-color .2s,background .2s,transform .2s}
+.qopt:hover{border-color:var(--bone);transform:translateY(-2px)}
+.qopt[aria-pressed="true"]{background:var(--bone);color:var(--coal);border-color:var(--bone)}
+.qopt svg{width:24px;height:24px;flex:none;color:var(--molten)}
+.qopt span small{display:block;font-weight:400;font-size:13px;opacity:.7}
+.qback{margin-top:20px;font-size:14px;color:var(--ash)}
+.qback:hover{color:var(--bone)}
+.qres{background:linear-gradient(160deg,#2A1A10,var(--coal2) 60%);border:1px solid rgba(255,74,18,.35);border-radius:28px;padding:34px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.qres::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,74,18,.35),transparent 70%)}
+.qres>*{position:relative}
+.qres .match{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.qres h3{font-size:64px;margin:10px 0 4px}
+.qres .pr{font-family:var(--display);font-weight:800;font-size:30px}
+.qres .pr small{font-family:var(--body);font-size:14px;color:var(--ash);font-weight:500}
+.qres ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.qres li{display:flex;gap:10px;font-size:15.5px;color:var(--bone2)}
+.qres li svg{width:20px;height:20px;flex:none;color:var(--molten)}
+.qres .why{font-size:14.5px;color:var(--bone2);border-top:1px solid var(--line);padding-top:16px;margin-top:auto;margin-bottom:20px}
+.qres .why b{color:var(--bone)}
+.qres.wait{opacity:.5;filter:saturate(.3)}
+
+/* plans */
+.plans-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.toggle{display:inline-flex;padding:5px;border:1px solid var(--line2);border-radius:999px;position:relative}
+.toggle button{position:relative;z-index:1;padding:10px 20px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--bone2);transition:color .3s}
+.toggle button[aria-pressed="true"]{color:var(--coal)}
+.toggle i{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--bone);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s}
+.toggle small{color:var(--molten);font-weight:700;margin-left:4px}
+.toggle button[aria-pressed="true"] small{color:var(--molten)}
+.founding{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--bone2)}
+.founding .bar{width:180px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.founding .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--molten),var(--gold));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.founding b{color:var(--bone)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;border:1px solid var(--line);border-radius:28px;padding:32px;background:var(--coal2);display:flex;flex-direction:column;transition:transform .4s,border-color .4s}
+.plan:hover{transform:translateY(-8px);border-color:var(--line2)}
+.plan.pop{background:linear-gradient(170deg,#3A1A0C,#1A110C 55%);border-color:rgba(255,74,18,.6);box-shadow:0 40px 80px -40px rgba(255,74,18,.55)}
+.plan.pick{outline:2px solid var(--gold);outline-offset:4px}
+.plan .badge{position:absolute;top:-13px;left:32px;background:linear-gradient(90deg,var(--molten),var(--gold));color:var(--coal);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan h3{font-size:44px}
+.plan .tag{color:var(--ash);font-size:14.5px;margin:4px 0 22px}
+.plan .amt{display:flex;align-items:flex-end;gap:6px}
+.plan .amt b{font-family:var(--display);font-weight:900;font-size:78px;line-height:.85;letter-spacing:-.01em}
+.plan .amt span{color:var(--ash);font-size:14px;padding-bottom:6px}
+.plan .was{font-size:13.5px;color:var(--ash);margin-top:8px;min-height:21px}
+.plan .was s{opacity:.8}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:11px;border-top:1px solid var(--line);padding-top:22px}
+.plan li{display:flex;gap:10px;font-size:15px;color:var(--bone2)}
+.plan li svg{width:19px;height:19px;flex:none;color:var(--molten);margin-top:2px}
+.plan .btn{margin-top:auto;width:100%}
+.ppw{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:22px 28px;background:var(--coal2)}
+.ppw label{display:flex;justify-content:space-between;font-size:14px;color:var(--bone2);margin-bottom:10px}
+.ppw label b{color:var(--bone)}
+.ppw input[type=range]{width:100%;accent-color:var(--molten)}
+.ppw .out{text-align:right}
+.ppw .out b{display:block;font-family:var(--display);font-weight:900;font-size:56px;line-height:.9}
+.ppw .out small{color:var(--ash);font-size:13.5px}
+.fine{font-size:13px;color:var(--ash);margin-top:14px}
+
+/* spaces */
+.spaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:560px}
+.space{position:relative;border-radius:24px;overflow:hidden;transition:flex .6s;cursor:pointer;background:var(--coal3)}
+.space img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.5) brightness(.6)}
+.space:hover img,.space:focus-within img{transform:scale(1);filter:grayscale(0) brightness(.75)}
+.space::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,11,10,.92))}
+.space>div{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.space small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.space h3{font-size:42px;margin:6px 0 0}
+.space p{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .5s,margin .5s;color:var(--bone2);font-size:15px}
+.space:hover p,.space:focus-within p{max-height:120px;opacity:1;margin-top:10px}
+@media (hover:hover) and (min-width:1081px){
+  .spaces{display:flex}
+  .space{flex:1}
+  .space:hover{flex:2.2}
+}
+
+/* classes */
+.cls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:26px;align-items:start}
+.days{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);font-weight:600;font-size:14px;color:var(--bone2);transition:background .2s,color .2s}
+.days button[aria-pressed="true"]{background:var(--bone);color:var(--coal);border-color:var(--bone)}
+.board{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.crow{display:grid;grid-template-columns:90px minmax(0,1fr) 120px 128px;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);transition:background .25s}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:var(--coal2)}
+.crow .t{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.crow .t small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--ash);margin-top:4px}
+.crow b{display:block;font-size:17px}
+.crow .meta{font-size:13.5px;color:var(--ash)}
+.crow .spots{font-size:13px;font-weight:600}
+.crow .spots i{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.crow .spots i span{display:block;height:100%;background:var(--molten)}
+.crow .spots.low{color:var(--gold)}
+.crow button{height:40px;border-radius:999px;border:1px solid var(--line2);font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.crow button:hover:not(:disabled){background:var(--bone);color:var(--coal)}
+.crow button.done{background:var(--ok);color:var(--coal);border-color:var(--ok)}
+.crow button:disabled{opacity:.4;cursor:not-allowed}
+.crow .live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--molten);text-transform:uppercase}
+.crow .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--molten);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.classcard{position:sticky;top:110px;border-radius:24px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.classcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.classcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,rgba(13,11,10,.95))}
+.classcard>*:not(img){position:relative;z-index:2}
+.classcard h3{font-size:50px;margin:8px 0 10px}
+.classcard p{color:var(--bone2);margin-bottom:20px}
+
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.coach{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--coal3)}
+.coach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.85);transition:filter .6s,transform 1.2s}
+.coach:hover img{filter:grayscale(0) brightness(.7);transform:scale(1.05)}
+.coach::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(13,11,10,.95))}
+.coach>div{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
+.coach small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.coach h3{font-size:44px;margin:4px 0 0}
+.coach p{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s,margin .5s;color:var(--bone2);font-size:15px}
+.coach:hover p{max-height:140px;opacity:1;margin-top:10px}
+.coach .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.coach .tags span{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--bone2)}
+
+/* results */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:38px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(46px,5.4vw,84px);line-height:.85;white-space:nowrap}
+.stat span{color:var(--bone2);font-size:15px;display:block;margin-top:10px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.q{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--coal2)}
+.q .st{color:var(--gold);letter-spacing:3px;font-size:14px}
+.q p{font-size:17px;margin:12px 0 18px}
+.q b{display:block}
+.q small{color:var(--ash)}
+.q .res{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--molten);border:1px solid rgba(255,74,18,.4);border-radius:999px;padding:4px 10px}
+.note{text-align:center;color:var(--ash);font-size:13px;margin-top:26px}
+
+/* pass */
+.pass{position:relative;border-radius:34px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--coal2);border:1px solid var(--line)}
+.pass .pic{position:relative;min-height:520px}
+.pass .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.pass .pic span{position:absolute;left:24px;top:24px;background:var(--bone);color:var(--coal);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.pass form{padding:48px;display:flex;flex-direction:column;gap:16px}
+.pass h2{font-size:clamp(50px,5.6vw,80px)}
+.pass form>p{color:var(--bone2);margin-bottom:6px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
+.fld input,.fld select{height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--coal);padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--molten);box-shadow:0 0 0 4px rgba(255,74,18,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.done-msg{display:none;text-align:left}
+.done-msg.on{display:block;animation:qin .5s}
+.done-msg h3{font-size:54px;margin-bottom:10px}
+.done-msg p{color:var(--bone2)}
+.done-msg .demo{margin-top:16px;font-size:13px;color:var(--ash);border:1px dashed var(--line2);border-radius:14px;padding:12px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:start}
+.faq .head{position:sticky;top:120px;display:block;margin:0}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 0;text-align:left;font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;line-height:1}
+.qa button i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--body);font-size:20px;transition:transform .4s,background .3s,color .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--molten);border-color:var(--molten)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 60px 26px 0;color:var(--bone2)}
+
+/* final */
+.final{text-align:center;padding:150px 0;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,74,18,.32),transparent 60%);pointer-events:none}
+.final>*{position:relative}
+.final h2{font-size:clamp(70px,12vw,190px)}
+.cd{display:flex;justify-content:center;gap:12px;margin:30px 0 34px}
+.cd div{min-width:96px;border:1px solid var(--line2);border-radius:18px;padding:14px 10px;background:rgba(13,11,10,.6)}
+.cd b{display:block;font-family:var(--display);font-weight:900;font-size:54px;line-height:1}
+.cd small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.final .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:56px 0 130px;font-size:14.5px;color:var(--ash)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--bone2);font-weight:500}
+footer nav a:hover{color:var(--molten)}
+footer .credit{flex-basis:100%;border-top:1px solid var(--line);padding-top:22px;font-size:13.5px}
+footer .credit a{color:var(--gold)}
+
+/* sticky offer */
+.offer{position:fixed;left:50%;bottom:18px;z-index:70;transform:translate(-50%,160%);display:flex;align-items:center;gap:18px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(22,18,15,.92);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.offer.on{transform:translate(-50%,0)}
+.offer p{font-size:14.5px;color:var(--bone2)}
+.offer p b{color:var(--bone)}
+.offer .btn{height:46px;padding:0 20px;font-size:14px}
+.offer .x{width:32px;height:32px;border-radius:50%;color:var(--ash);font-size:18px}
+.offer .x:hover{color:var(--bone)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(5,4,3,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.modal.on{opacity:1;visibility:visible}
+.sheet{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--coal2);border:1px solid var(--line2);border-radius:28px;padding:34px;transform:translateY(30px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.on .sheet{transform:none}
+.sheet .close{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);font-size:20px;color:var(--bone2)}
+.sheet .close:hover{background:var(--bone);color:var(--coal)}
+.steps{display:flex;gap:8px;margin-bottom:24px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.steps span{display:flex;align-items:center;gap:8px}
+.steps span i{font-style:normal;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px}
+.steps span.on{color:var(--bone)}
+.steps span.on i{background:var(--molten);border-color:var(--molten);color:#fff}
+.steps span+span::before{content:"";width:18px;height:1px;background:var(--line2)}
+.mstep{display:none;flex-direction:column;gap:14px}
+.mstep.on{display:flex;animation:qin .4s}
+.mstep h3{font-size:44px}
+.mplans{display:grid;gap:10px}
+.mplan{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--line2);border-radius:16px;text-align:left;transition:border-color .2s,background .2s}
+.mplan[aria-pressed="true"]{border-color:var(--molten);background:rgba(255,74,18,.1)}
+.mplan b{font-family:var(--display);font-size:26px;text-transform:uppercase}
+.mplan small{display:block;color:var(--ash);font-size:13px}
+.mplan span{font-weight:700}
+.starts{display:flex;gap:8px;flex-wrap:wrap}
+.starts button{padding:10px 14px;border:1px solid var(--line2);border-radius:12px;font-size:14px;font-weight:600}
+.starts button[aria-pressed="true"]{background:var(--bone);color:var(--coal);border-color:var(--bone)}
+.sum{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;font-size:14.5px;color:var(--bone2)}
+.sum div{display:flex;justify-content:space-between}
+.sum b{color:var(--bone)}
+.sum .tot{font-size:17px;border-top:1px dashed var(--line2);padding-top:8px;margin-top:4px}
+.mnav{display:flex;gap:10px;margin-top:6px}
+.mnav .btn{flex:1}
+.check{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--molten),var(--gold));display:grid;place-items:center}
+.check svg{width:36px;height:36px;color:#fff}
+.exit .sheet{text-align:center;padding:44px 34px}
+.exit h3{font-size:62px;margin:14px 0 10px}
+.exit p{color:var(--bone2);margin-bottom:22px}
+.exit .no{display:block;margin:14px auto 0;font-size:14px;color:var(--ash);text-decoration:underline}
+
+@media (max-height:720px) and (min-width:701px){
+  .intro{padding-top:96px}
+  .intro h1{margin:10px 0 14px}
+  .intro .sub{font-size:16px}
+  .intro .ctas{margin-top:18px}
+}
+@media (max-width:1080px){
+  .links{display:none}
+  .nav .btn-ghost{margin-left:auto}
+  .quiz,.cls,.faq,.pass{grid-template-columns:minmax(0,1fr)}
+  .pgrid{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
+  .spaces{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}
+  .space{aspect-ratio:4/5}
+  .space p{max-height:none;opacity:1;margin-top:10px}
+  .coaches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+  .classcard,.faq .head{position:static}
+  .classcard{min-height:380px}
+  .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .feat.l,.feat.r{left:50%;right:auto;transform:translateX(-50%);text-align:center;width:min(440px,calc(100vw - 48px));background:rgba(13,11,10,.62);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .feat.l .ic,.feat.r .ic{margin:0 auto 14px}
+  .track{height:430vh}
+  .f1{top:108vh}.f2{top:160vh}.f3{top:212vh}.f4{top:264vh}
+  .forged{top:336vh}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav .wrap{height:66px;gap:10px}
+  .nav .btn-ghost{display:none}
+  .nav .btn-molten{margin-left:auto}
+  .brand{font-size:26px}.brand small{display:none}
+  .intro{padding:80px 20px 40px;justify-content:flex-start;padding-top:20vh}
+  .intro h1{font-size:clamp(64px,22vw,112px)}
+  .intro h1 .l2{padding-left:0}
+  .intro .ctas .btn{flex:1 1 100%}
+  .heatbar{display:none}
+  .sec{padding:90px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(40px,11.5vw,64px)}
+  .forged h2,.final h2{font-size:clamp(48px,15vw,90px)}
+  .qbox,.qres,.plan{padding:24px 20px}
+  .qstep h3{font-size:38px}
+  .qopts{grid-template-columns:minmax(0,1fr)}
+  .ppw{grid-template-columns:minmax(0,1fr);padding:20px}
+  .ppw .out{text-align:left}
+  .spaces,.coaches{grid-template-columns:minmax(0,1fr)}
+  .space{aspect-ratio:5/4}
+  .crow{grid-template-columns:64px minmax(0,1fr) 96px;gap:12px;padding:16px}
+  .crow .spots{display:none}
+  .crow .t{font-size:24px}
+  .stat{padding:28px 18px}
+  .pass form{padding:28px 20px}
+  .pass .pic{min-height:260px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .qa button{font-size:23px}.qa .ans p{padding-right:0}
+  .cd div{min-width:0;flex:1}.cd b{font-size:40px}
+  .offer{left:10px;right:10px;bottom:10px;transform:translateY(160%);border-radius:20px;padding:10px;justify-content:space-between}
+  .offer.on{transform:none}
+  .offer p{display:none}
+  .offer .btn{flex:1;min-width:0;height:48px;padding:0 12px}
+  .offer .x{flex:none}
+  .sheet{padding:26px 20px}
+  .mstep h3,.exit h3{font-size:40px}
+  .steps{font-size:11px}
+}
+@media (max-width:360px){
+  .btn{padding:0 16px;font-size:14.5px}
+}
+@media (hover:none){
+  .coach p,.space p{max-height:none;opacity:1;margin-top:10px}
+  .coach img{filter:grayscale(.3) brightness(.7)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bellmark" viewBox="0 0 32 32"><path d="M10.5 12a5.5 5.5 0 0 1 11 0" fill="none" stroke="#FF4A12" stroke-width="2.6"/><path d="M8 15h16l1.4 11a2 2 0 0 1-2 2.3H8.6a2 2 0 0 1-2-2.3z" fill="#FF4A12"/><path d="M12 21h8" stroke="#0D0B0A" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4l2 2 3-3M17 12h4"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></g></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12h20M5 7v10M8 5v14M16 5v14M19 7v10"/></g></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h3l2-6 4 12 2-6h5"/></g></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 10V7a5 5 0 0 1 10 0v6a5 5 0 0 1-5 5H9l-3-3v-3a2 2 0 0 1 3-2z M8 21h8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19l7-7"/></g></symbol>
+  <symbol id="i-solo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></g></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="KILN Athletic Club home"><svg aria-hidden="true"><use href="#bellmark"/></svg><span>KILN<small>ATHLETIC CLUB · MIAMI</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#finder">Find your plan</a><a href="#plans">Membership</a><a href="#club">The club</a><a href="#classes">Classes</a><a href="#coaches">Coaches</a><a href="#pass">Free pass</a></nav>
+    <a class="btn btn-ghost" href="#pass">Free day pass</a>
+    <button class="btn btn-molten" type="button" data-join>Join KILN</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCROLL HERO -->
+  <section class="track" id="track" aria-label="Introduction">
+    <div class="scene" id="scene">
+      <div class="photo" aria-hidden="true"></div>
+      <canvas id="bell" aria-label="A 3D iron kettlebell that heats to molten orange as you scroll"></canvas>
+      <img class="fallback" src="https://images.unsplash.com/photo-1644085159448-1659fd88a217?w=800&q=70&auto=format&fit=crop" alt="Chalked hand gripping a kettlebell" width="800" height="800">
+      <div class="heatbar" aria-hidden="true"><b class="num" id="heatV">0°</b><span class="tube"><i></i></span><span>HEAT</span></div>
+      <div class="scrollcue" aria-hidden="true">SCROLL TO HEAT<i></i></div>
+    </div>
+    <div class="content">
+      <div class="intro">
+        <span class="eyebrow">Wynwood, Miami · Open 5am–11pm</span>
+        <h1><span>Forged</span><span class="l2 hot">in heat.</span></h1>
+        <p class="sub">A premium strength club with coaches on every floor, a sauna and cold plunge in every membership, and no one shouting at you to buy shakes.</p>
+        <div class="ctas">
+          <button class="btn btn-molten" type="button" data-join>Become a founding member <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="btn btn-ghost" href="#finder">Find my plan in 30 sec</a>
+        </div>
+      </div>
+      <div class="feat l f1"><div class="ic"><svg aria-hidden="true"><use href="#i-coach"/></svg></div><h3>Coached,<br>not watched</h3><p>A certified coach on every floor, every hour we're open. Ask anything, get a real answer.</p></div>
+      <div class="feat r f2"><div class="ic"><svg aria-hidden="true"><use href="#i-flame"/></svg></div><h3>Heat &amp;<br>ice included</h3><p>Cedar sauna and 4°C cold plunge in every plan. Recovery isn't an add-on here.</p></div>
+      <div class="feat l f3"><div class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Progress<br>you can see</h3><p>Body scan every quarter and every lift logged in the app, so you see the numbers move.</p></div>
+      <div class="feat r f4"><div class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Never a<br>queue</h3><p>Membership capped at 900. Twelve racks, so you'll never wait on a Monday at 6pm.</p></div>
+      <div class="forged">
+        <span class="eyebrow">Founding memberships</span>
+        <h2>Now you're <span class="hot">hot.</span></h2>
+        <p>Join before December 31 and your rate is locked for life, with the $149 joining fee waived.</p>
+        <div class="ctas"><button class="btn btn-molten" type="button" data-join>Lock my founding rate <svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn btn-ghost" href="#plans">See plans</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="row"><span>Strength</span><span>Conditioning</span><span>Boxing</span><span>Sauna</span><span>Cold plunge</span><span>Mobility</span><span>Coaching</span><span>Strength</span><span>Conditioning</span><span>Boxing</span><span>Sauna</span><span>Cold plunge</span><span>Mobility</span><span>Coaching</span></div></div>
+
+  <!-- PLAN FINDER -->
+  <section class="sec" id="finder">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Plan finder</span><h2>Three taps to<br>your <span class="hot">plan</span></h2></div><p>Not sure which membership fits? Answer three questions and we'll match you, with the reason why.</p></div>
+      <div class="quiz">
+        <div class="qbox rv">
+          <div class="qprog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="qstep on" data-q="goal"><small>Question 1 of 3</small><h3>What are you here for?</h3><div class="qopts">
+            <button class="qopt" type="button" data-v="strength"><svg aria-hidden="true"><use href="#i-bar"/></svg><span>Get strong<small>Lift heavier, feel solid</small></span></button>
+            <button class="qopt" type="button" data-v="lean"><svg aria-hidden="true"><use href="#i-fire"/></svg><span>Get lean<small>Lose fat, keep muscle</small></span></button>
+            <button class="qopt" type="button" data-v="box"><svg aria-hidden="true"><use href="#i-glove"/></svg><span>Learn to box<small>Skill, sweat, confidence</small></span></button>
+            <button class="qopt" type="button" data-v="feel"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Feel better<small>Move well, sleep well</small></span></button>
+          </div></div>
+          <div class="qstep" data-q="days"><small>Question 2 of 3</small><h3>How many days a week?</h3><div class="qopts">
+            <button class="qopt" type="button" data-v="2"><span>2 days<small>Busy, but committed</small></span></button>
+            <button class="qopt" type="button" data-v="3"><span>3 days<small>The sweet spot</small></span></button>
+            <button class="qopt" type="button" data-v="4"><span>4 days<small>Serious about it</small></span></button>
+            <button class="qopt" type="button" data-v="6"><span>5+ days<small>This is my thing</small></span></button>
+          </div></div>
+          <div class="qstep" data-q="coach"><small>Question 3 of 3</small><h3>How do you like to train?</h3><div class="qopts">
+            <button class="qopt" type="button" data-v="solo"><svg aria-hidden="true"><use href="#i-solo"/></svg><span>On my own<small>Just give me the space</small></span></button>
+            <button class="qopt" type="button" data-v="group"><svg aria-hidden="true"><use href="#i-group"/></svg><span>Small groups<small>Classes of 12 max</small></span></button>
+            <button class="qopt" type="button" data-v="one"><svg aria-hidden="true"><use href="#i-coach"/></svg><span>1-to-1 coaching<small>A plan built for me</small></span></button>
+            <button class="qopt" type="button" data-v="mix"><svg aria-hidden="true"><use href="#i-bar"/></svg><span>A bit of all<small>Depends on the day</small></span></button>
+          </div></div>
+          <button class="qback" type="button" id="qback" hidden>← Back</button>
+        </div>
+        <aside class="qres wait rv" id="qres" aria-live="polite">
+          <span class="match" id="qmatch">Your match appears here</span>
+          <h3 id="qname">—</h3>
+          <p class="pr" id="qprice">Answer 3 questions</p>
+          <ul id="qperks"><li><svg aria-hidden="true"><use href="#check"/></svg>Takes about 30 seconds</li><li><svg aria-hidden="true"><use href="#check"/></svg>No email needed to see your result</li></ul>
+          <p class="why" id="qwhy">We'll explain why the plan fits you, and what each workout would cost.</p>
+          <button class="btn btn-molten" type="button" id="qcta" data-join="kiln" disabled>Lock this plan <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="sec" id="plans" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Membership</span><h2>Pick your<br><span class="hot">temperature</span></h2></div><p>Every plan includes the sauna, cold plunge, app and towel service. No contract on monthly. Freeze any time.</p></div>
+      <div class="plans-top rv">
+        <div class="toggle" role="group" aria-label="Billing"><i id="tgl"></i><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Annual <small>2 months free</small></button></div>
+        <div class="founding"><span><b class="num" id="fLeft">112</b> of 300 founding spots left</span><span class="bar"><i id="fBar"></i></span></div>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="ppw rv">
+        <div>
+          <label for="ppwDays">Days you'll train a week <b id="ppwD">3 days</b></label>
+          <input type="range" id="ppwDays" min="1" max="7" value="3">
+          <p class="fine" id="ppwNote">On Kiln, that's less than a Wynwood cold brew and a pastry.</p>
+        </div>
+        <div class="out"><b class="num" id="ppwV">$0</b><small id="ppwP">per workout on Kiln</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section class="sec" id="club" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Inside the club</span><h2>18,000 sq ft<br>of <span class="hot">no excuses</span></h2></div><p>Four rooms, one membership. Hover a room to step inside.</p></div>
+      <div class="spaces rv">
+        <article class="space" tabindex="0"><img src="https://images.unsplash.com/photo-1709315847224-6c8a812e886a?w=900&q=70&auto=format&fit=crop" alt="Lifter setting up a heavy deadlift" loading="lazy" width="900" height="1100"><div><small>Floor 01</small><h3>Iron room</h3><p>12 racks, calibrated plates, deadlift platforms and dumbbells to 70 kg.</p></div></article>
+        <article class="space" tabindex="0"><img src="https://images.unsplash.com/photo-1716307043003-dbe6a5cc496e?w=900&q=70&auto=format&fit=crop" alt="Boxing room with a ring and heavy bags" loading="lazy" width="900" height="1100"><div><small>Floor 01</small><h3>Fight room</h3><p>A full-size ring, 14 heavy bags and pad work with former pros.</p></div></article>
+        <article class="space" tabindex="0"><img src="https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=900&q=70&auto=format&fit=crop" alt="Group class training with weights" loading="lazy" width="900" height="1100"><div><small>Floor 02</small><h3>Studio</h3><p>Small-group strength and conditioning, 12 people max, coached every rep.</p></div></article>
+        <article class="space" tabindex="0"><img src="https://images.unsplash.com/photo-1786799901347-e45b3e2d64ea?w=900&q=70&auto=format&fit=crop" alt="Warm cedar sauna with wooden benches" loading="lazy" width="900" height="1100"><div><small>Floor 02</small><h3>Recovery</h3><p>Cedar sauna at 90°C, two cold plunges at 4°C, and a quiet stretch lounge.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES -->
+  <section class="sec" id="classes" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Live class board</span><h2>Train with<br>us <span class="hot">today</span></h2></div><p>Small groups fill fast. Grab a spot now: your first class is on us.</p></div>
+      <div class="cls">
+        <div class="rv">
+          <div class="days" id="cdays" role="group" aria-label="Day"></div>
+          <div class="board" id="board" aria-live="polite"></div>
+        </div>
+        <aside class="classcard rv"><img src="https://images.unsplash.com/photo-1648542036561-e1d66a5ae2b1?w=800&q=70&auto=format&fit=crop" alt="Coach correcting a member's kettlebell swing" loading="lazy" width="800" height="1000"><span class="eyebrow">First class free</span><h3>Your first<br>class is on us</h3><p>Reserve any class below. We'll meet you at the door, show you around, and you can decide after.</p><a class="btn btn-bone" href="#pass">Claim my free pass</a></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section class="sec" id="coaches" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Coaches</span><h2>The people<br>who <span class="hot">push</span></h2></div><p>Every KILN coach is certified, paid a salary (not commission), and trains here too.</p></div>
+      <div class="coaches">
+        <article class="coach rv"><img src="https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=700&q=70&auto=format&fit=crop" alt="Coach Daniel smiling with arms crossed in the gym" loading="lazy" width="700" height="875"><div><small>Head of strength</small><h3>Daniel R.</h3><p>Ten years coaching powerlifters and first-timers alike. Will fix your squat in one session.</p><div class="tags"><span>Strength</span><span>Powerlifting</span><span>Form</span></div></div></article>
+        <article class="coach rv"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=700&q=70&auto=format&fit=crop" alt="Coach Sofia in training gear" loading="lazy" width="700" height="875"><div><small>Conditioning lead</small><h3>Sofia M.</h3><p>Runs the 6am HIIT that people actually wake up for. Former collegiate sprinter.</p><div class="tags"><span>HIIT</span><span>Fat loss</span><span>Speed</span></div></div></article>
+        <article class="coach rv"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&q=70&auto=format&fit=crop" alt="Coach Marisol helping a member with a push-up" loading="lazy" width="700" height="875"><div><small>Mobility &amp; 1-to-1</small><h3>Marisol T.</h3><p>Physio-trained. Builds programs around old injuries and busy weeks, not around them.</p><div class="tags"><span>Mobility</span><span>Rehab</span><span>1-to-1</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head rv"><div><span class="eyebrow">Results</span><h2>Numbers that<br><span class="hot">don't lie</span></h2></div><p>Members who trained three times a week for 12 weeks, measured on our body scanner.</p></div>
+      <div class="stats rv">
+        <div class="stat"><b class="num" data-count="6.8" data-dec="1" data-pre="−" data-suf=" kg">0</b><span>average fat lost in 12 weeks</span></div>
+        <div class="stat"><b class="num" data-count="31" data-pre="+" data-suf="%">0</b><span>average squat strength gain</span></div>
+        <div class="stat"><b class="num" data-count="89" data-suf="%">0</b><span>still training after 6 months</span></div>
+        <div class="stat"><b class="num" data-count="12">0</b><span>max people in any class</span></div>
+      </div>
+      <div class="quotes">
+        <article class="q rv"><span class="st" aria-label="5 stars">★★★★★</span><p>I came for the sauna, honestly. Stayed because Daniel got me from zero to a 120 kg deadlift in five months.</p><b>Andrés V.</b><small>Member since opening</small><br><span class="res">+120 kg deadlift</span></article>
+        <article class="q rv"><span class="st" aria-label="5 stars">★★★★★</span><p>The quiz put me on Kiln, three days a week. It was right. Down two dress sizes and I actually look forward to 6am.</p><b>Priya S.</b><small>Edgewater</small><br><span class="res">−8 kg in 14 weeks</span></article>
+        <article class="q rv"><span class="st" aria-label="5 stars">★★★★★</span><p>Never waited for a rack once. After years of crowded chain gyms, that alone is worth it.</p><b>Marcus O.</b><small>Brickell</small><br><span class="res">4x a week, 1 year</span></article>
+      </div>
+      <p class="note">Sample results and reviews for this demo website.</p>
+    </div>
+  </section>
+
+  <!-- FREE PASS -->
+  <section class="sec" id="pass" style="padding-top:40px">
+    <div class="wrap">
+      <div class="pass rv">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1644085159448-1659fd88a217?w=900&q=70&auto=format&fit=crop" alt="Chalked hand gripping a kettlebell" loading="lazy" width="900" height="900"><span>No card needed</span></div>
+        <form id="passForm" novalidate>
+          <div id="passBody" style="display:flex;flex-direction:column;gap:16px">
+            <span class="eyebrow">Free day pass</span>
+            <h2>Feel the <span class="hot">heat</span> first</h2>
+            <p>One full day: any class, the iron room, sauna and plunge. A coach shows you around. No card, no pressure.</p>
+            <div class="row2">
+              <div class="fld"><label for="pName">First name</label><input id="pName" autocomplete="given-name" required></div>
+              <div class="fld"><label for="pPhone">Mobile</label><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(305) 555-0123" required></div>
+            </div>
+            <div class="fld"><label for="pDay">When will you come?</label><select id="pDay"></select></div>
+            <button class="btn btn-molten" type="submit">Send my free pass <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="done-msg" id="passDone" role="status">
+            <div class="check" style="margin-bottom:18px"><svg aria-hidden="true"><use href="#check"/></svg></div>
+            <h3>See you <span class="hot" id="passWhen">soon</span></h3>
+            <p id="passText"></p>
+            <button class="btn btn-ghost" type="button" data-join style="margin-top:18px">Skip the trial, join now</button>
+            <p class="demo">Demo website: no pass was sent. On a live site the front desk gets your name and you get a text with a QR code.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" style="padding-top:40px">
+    <div class="wrap faq">
+      <div class="head"><span class="eyebrow">Questions</span><h2 style="margin-top:16px">Before you<br><span class="hot">commit</span></h2></div>
+      <div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I cancel any time?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Monthly plans: yes, with 30 days' notice in the app. Annual plans are paid upfront and can be frozen or transferred to a friend.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">What does "founding rate" mean?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Join before December 31 and your monthly price never goes up for as long as you stay a member. The $149 joining fee is also waived.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">I've never lifted. Is this for me?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Most of our members started as beginners. Every plan comes with an intro session with a coach, and there's always a coach on the floor to help.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Can I freeze my membership?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes, up to 3 months a year for travel, injury or anything else, free of charge.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Is there parking?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Free parking for members in the garage next door, plus bike racks and showers with towels.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <span class="eyebrow">Founding rate ends in</span>
+      <div class="cd" id="cd"><div><b class="num" data-u="d">00</b><small>Days</small></div><div><b class="num" data-u="h">00</b><small>Hours</small></div><div><b class="num" data-u="m">00</b><small>Min</small></div><div><b class="num" data-u="s">00</b><small>Sec</small></div></div>
+      <h2>Get <span class="hot">hot.</span></h2>
+      <p style="color:var(--bone2);max-width:480px;margin:16px auto 30px;font-size:18px">Lock your rate for life and skip the $149 joining fee. Takes under a minute.</p>
+      <div class="ctas"><button class="btn btn-molten" type="button" data-join>Join KILN now <svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn btn-ghost" href="#pass">Try a free day first</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#bellmark"/></svg><span>KILN<small>2900 NW 2nd Ave · Wynwood, Miami</small></span></a>
+    <nav aria-label="Footer"><a href="#finder">Plan finder</a><a href="#plans">Membership</a><a href="#classes">Classes</a><a href="#coaches">Coaches</a><a href="#pass">Free pass</a><a href="tel:+13055550148">(305) 555-0148</a></nav>
+    <p class="credit">© <span id="yr">2026</span> KILN Athletic Club. Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. KILN is a fictional gym; the address, prices, spots, results, reviews, coaches' names and phone number are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+
+<div class="offer" id="offer" role="region" aria-label="Founding offer">
+  <p><b>Founding rate</b> · $0 joining fee · ends Dec 31</p>
+  <a class="btn btn-ghost" href="#pass">Free day</a>
+  <button class="btn btn-molten" type="button" data-join>Join now</button>
+  <button class="x" type="button" id="offerX" aria-label="Hide offer">×</button>
+</div>
+
+<!-- join modal -->
+<div class="modal" id="join" role="dialog" aria-modal="true" aria-labelledby="joinT">
+  <div class="sheet">
+    <button class="close" type="button" data-close aria-label="Close">×</button>
+    <div class="steps" aria-hidden="true"><span class="on" data-s="1"><i>1</i>Plan</span><span data-s="2"><i>2</i>You</span><span data-s="3"><i>3</i>Start</span></div>
+    <div class="mstep on" data-m="1"><h3 id="joinT">Choose your plan</h3><div class="mplans" id="mplans"></div>
+      <div class="mnav"><button class="btn btn-molten" type="button" data-next>Continue <svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+    <div class="mstep" data-m="2"><h3>About you</h3>
+      <div class="row2"><div class="fld"><label for="jName">Full name</label><input id="jName" autocomplete="name"></div><div class="fld"><label for="jPhone">Mobile</label><input id="jPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+      <div class="fld"><label for="jEmail">Email</label><input id="jEmail" type="email" autocomplete="email"></div>
+      <div class="mnav"><button class="btn btn-ghost" type="button" data-prev>Back</button><button class="btn btn-molten" type="button" data-next>Continue</button></div></div>
+    <div class="mstep" data-m="3"><h3>When do you start?</h3><div class="starts" id="starts"></div>
+      <div class="sum" id="sum"></div>
+      <div class="mnav"><button class="btn btn-ghost" type="button" data-prev>Back</button><button class="btn btn-molten" type="button" id="jGo">Become a member</button></div></div>
+    <div class="mstep" data-m="4" style="align-items:flex-start"><div class="check"><svg aria-hidden="true"><use href="#check"/></svg></div><h3>Welcome to <span class="hot">KILN</span></h3><p id="jDone" style="color:var(--bone2)"></p>
+      <p style="font-size:13px;color:var(--ash);border:1px dashed var(--line2);border-radius:14px;padding:12px">Demo website: no membership was created and nothing was charged. On a live site this step takes payment securely and sends the app invite.</p>
+      <button class="btn btn-ghost" type="button" data-close>Back to the site</button></div>
+  </div>
+</div>
+
+<!-- exit intent -->
+<div class="modal exit" id="exit" role="dialog" aria-modal="true" aria-labelledby="exitT">
+  <div class="sheet">
+    <button class="close" type="button" data-close aria-label="Close">×</button>
+    <span class="eyebrow">Before you go</span>
+    <h3 id="exitT">Take a <span class="hot">free day</span> on us</h3>
+    <p>Not ready to join? Come train for a day: any class, sauna and plunge. No card, no catch.</p>
+    <a class="btn btn-molten" href="#pass" data-close>Get my free day pass</a>
+    <button class="no" type="button" data-close>No thanks, I'll keep looking</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = (n, d = 0) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- plans data ---------- */
+  const PLANS = [
+    { id: 'forge', name: 'Forge', tag: 'Open gym, on your schedule', m: 119, perks: ['Iron room & fight room, 5am–11pm', '4 classes a month', 'Sauna & cold plunge', 'Intro session with a coach'] },
+    { id: 'kiln', name: 'Kiln', tag: 'Most members pick this', m: 189, pop: 1, perks: ['Everything in Forge', 'Unlimited small-group classes', 'Body scan every quarter', '1 guest pass a month', 'Program in the app'] },
+    { id: 'ember', name: 'Ember', tag: 'Private coaching, all in', m: 349, perks: ['Everything in Kiln', '4 private sessions a month', 'Plan built around you', 'Laundry & locker included', 'Priority class booking'] }
+  ];
+  let bill = 'm', chosen = 'kiln';
+  const price = (p) => bill === 'y' ? Math.round(p.m * 10 / 12) : p.m;
+  function drawPlans() {
+    $('#pgrid').innerHTML = PLANS.map((p) => `<article class="plan ${p.pop ? 'pop' : ''} ${p.id === chosen ? 'pick' : ''}" data-p="${p.id}">${p.pop ? '<span class="badge">Most popular</span>' : ''}
+      <h3>${p.name}</h3><p class="tag">${p.tag}</p>
+      <div class="amt"><b class="num">$${price(p)}</b><span>/ month</span></div>
+      <p class="was">${bill === 'y' ? `<s>$${p.m}</s> · billed ${money(p.m * 10)} a year` : 'Founding rate, locked for life'}</p>
+      <ul>${p.perks.map((x) => `<li><svg aria-hidden="true"><use href="#check"/></svg>${x}</li>`).join('')}</ul>
+      <button class="btn ${p.pop ? 'btn-molten' : 'btn-ghost'}" type="button" data-join="${p.id}">Join ${p.name}</button></article>`).join('');
+    bindJoin($('#pgrid')); ppw();
+  }
+  $$('.toggle button').forEach((b) => b.addEventListener('click', () => {
+    bill = b.dataset.bill; $$('.toggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    pill(); drawPlans(); drawMPlans();
+  }));
+  const pill = () => { const b = $(`.toggle button[data-bill="${bill}"]`), t = $('#tgl'); t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft - 5}px)`; };
+  requestAnimationFrame(pill); addEventListener('resize', pill); if (document.fonts) document.fonts.ready.then(pill);
+
+  /* price per workout */
+  function ppw() {
+    const d = +$('#ppwDays').value, p = PLANS.find((x) => x.id === chosen), per = price(p) / (d * 4.33);
+    $('#ppwD').textContent = d + (d > 1 ? ' days' : ' day');
+    $('#ppwV').textContent = money(per, 2); $('#ppwP').textContent = 'per workout on ' + p.name;
+    $('#ppwNote').textContent = per < 12 ? `On ${p.name}, that's less than a Wynwood cold brew and a pastry.` : per < 25 ? `On ${p.name}, that's less than a single drop-in class elsewhere.` : `Train one more day a week and ${p.name} gets cheaper per session.`;
+  }
+  $('#ppwDays').addEventListener('input', ppw);
+
+  /* founding progress */
+  const fio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { $('#fBar').style.width = (188 / 300 * 100) + '%'; fio.disconnect(); } });
+  fio.observe($('#fBar'));
+
+  /* ---------- quiz ---------- */
+  const qa = {}; let qi = 0; const steps = $$('.qstep');
+  function showQ(i) { qi = i; steps.forEach((s, k) => s.classList.toggle('on', k === i)); $$('.qprog i').forEach((b, k) => b.classList.toggle('on', k <= i)); $('#qback').hidden = i === 0; }
+  steps.forEach((s, i) => $$('.qopt', s).forEach((b) => b.addEventListener('click', () => {
+    qa[s.dataset.q] = b.dataset.v; $$('.qopt', s).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (i < steps.length - 1) setTimeout(() => showQ(i + 1), reduce ? 0 : 220); else result();
+  })));
+  $('#qback').addEventListener('click', () => showQ(Math.max(0, qi - 1)));
+  function result() {
+    const d = +qa.days, c = qa.coach, g = qa.goal;
+    let id = 'kiln';
+    if (c === 'one') id = 'ember'; else if (c === 'solo' && d <= 3 && g !== 'box') id = 'forge';
+    const p = PLANS.find((x) => x.id === id); chosen = id; drawPlans();
+    const goalTxt = { strength: 'getting strong', lean: 'getting lean', box: 'learning to box', feel: 'feeling better' }[g];
+    const why = id === 'ember' ? `You want 1-to-1 coaching, and Ember includes 4 private sessions a month with a plan built around <b>${goalTxt}</b>.`
+      : id === 'forge' ? `You like training on your own ${d} days a week, so open gym access covers <b>${goalTxt}</b> without paying for classes you won't use.`
+      : `At ${d === 6 ? '5+' : d} days a week, unlimited classes make Kiln the best value for <b>${goalTxt}</b>${g === 'box' ? ', with boxing classes every day' : ''}.`;
+    const per = price(p) / (d * 4.33);
+    const r = $('#qres'); r.classList.remove('wait');
+    $('#qmatch').textContent = `${id === 'kiln' ? 96 : id === 'ember' ? 94 : 91}% match`;
+    $('#qname').textContent = p.name;
+    $('#qprice').innerHTML = `$${price(p)}<small> / month · ${money(per, 2)} per workout</small>`;
+    $('#qperks').innerHTML = p.perks.slice(0, 4).map((x) => `<li><svg aria-hidden="true"><use href="#check"/></svg>${x}</li>`).join('');
+    $('#qwhy').innerHTML = why;
+    const cta = $('#qcta'); cta.disabled = false; cta.dataset.join = id; cta.innerHTML = `Lock ${p.name} at $${price(p)} <svg aria-hidden="true"><use href="#arrow"/></svg>`;
+    $('#ppwDays').value = Math.min(7, d); ppw();
+    if (!reduce) r.animate([{ transform: 'scale(.97)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (innerWidth < 1081) r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  /* ---------- classes (Miami time) ---------- */
+  const miami = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()); const g = (t) => p.find((x) => x.type === t).value; return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), m: (+g('hour') % 24) * 60 + +g('minute') }; };
+  const CL = [[6 * 60, 'Ignite HIIT', 'Sofia M.', 45, 'Studio'], [7 * 60, 'Barbell Basics', 'Daniel R.', 60, 'Iron room'], [9 * 60 + 30, 'Mobility Flow', 'Marisol T.', 45, 'Studio'], [12 * 60 + 15, 'Lunch Burn', 'Sofia M.', 30, 'Studio'], [17 * 60 + 30, 'Strength Club', 'Daniel R.', 60, 'Iron room'], [18 * 60 + 30, 'Fight Night', 'Coach Ray', 60, 'Fight room'], [19 * 60 + 45, 'Sauna & Stretch', 'Marisol T.', 40, 'Recovery']];
+  const now = miami(); let cday = 0; const booked = new Set();
+  const hash = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const fmt = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')}`;
+  const dlabel = (i) => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][(now.d + i) % 7];
+  $('#cdays').innerHTML = Array.from({ length: 5 }, (_, i) => `<button type="button" data-d="${i}" aria-pressed="${i === 0}">${dlabel(i)}</button>`).join('');
+  $$('#cdays button').forEach((b) => b.addEventListener('click', () => { cday = +b.dataset.d; $$('#cdays button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); board(); }));
+  function board() {
+    const t = miami().m;
+    $('#board').innerHTML = CL.map(([st, n, coach, dur, room]) => {
+      const key = cday + n, taken = 4 + hash(key + now.d) % 9, left = 12 - taken - (booked.has(key) ? 1 : 0);
+      const past = cday === 0 && st + dur <= t, live = cday === 0 && st <= t && t < st + dur, soon = cday === 0 && st > t && st - t <= 90;
+      const status = live ? '<span class="live">Live now</span>' : soon ? `<span class="live" style="color:var(--gold)">In ${st - t} min</span>` : `${dur} min · ${room}`;
+      return `<div class="crow"><div class="t">${fmt(st)}<small>${st < 720 ? 'AM' : 'PM'}</small></div>
+        <div><b>${n}</b><span class="meta">${coach} · ${status}</span></div>
+        <div class="spots ${left <= 3 ? 'low' : ''}">${left} of 12 left<i><span style="width:${(12 - left) / 12 * 100}%"></span></i></div>
+        <button type="button" data-key="${key}" data-n="${n}" class="${booked.has(key) ? 'done' : ''}" ${past || live ? 'disabled' : ''}>${booked.has(key) ? '✓ Reserved' : past ? 'Ended' : live ? 'Started' : 'Reserve free'}</button></div>`;
+    }).join('');
+    $$('#board button').forEach((b) => b.addEventListener('click', () => {
+      if (booked.has(b.dataset.key)) return; booked.add(b.dataset.key); board();
+      toast(`${b.dataset.n} reserved (demo). Your first class is free.`);
+    }));
+  }
+  board(); setInterval(board, 60000);
+
+  /* ---------- free pass ---------- */
+  const pd = $('#pDay'); pd.innerHTML = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return `<option value="${i}">${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</option>`; }).join('');
+  pd.value = 1;
+  $('#passForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const n = $('#pName'), ph = $('#pPhone');
+    ph.setCustomValidity(ph.value.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a 10-digit mobile number');
+    if (!e.target.reportValidity()) return;
+    const raw = pd.options[pd.selectedIndex].text, when = /^(Today|Tomorrow)$/.test(raw) ? raw.toLowerCase() : raw;
+    $('#passWhen').textContent = when.split(',')[0];
+    $('#passText').textContent = `Thanks, ${n.value.trim()}. Your free day pass for ${/^(today|tomorrow)$/.test(when) ? when : when} is on its way to your phone. Ask for Daniel at the front desk and he'll show you around.`;
+    $('#passBody').style.display = 'none'; $('#passDone').classList.add('on'); ss.set('kiln-pass', '1');
+  });
+
+  /* ---------- join modal ---------- */
+  const join = $('#join'); let ms = 1, start = 1;
+  function drawMPlans() {
+    $('#mplans').innerHTML = PLANS.map((p) => `<button type="button" class="mplan" data-p="${p.id}" aria-pressed="${p.id === chosen}"><div><b>${p.name}</b><small>${p.tag}</small></div><span>$${price(p)}/mo</span></button>`).join('');
+    $$('#mplans .mplan').forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.p; drawMPlans(); drawPlans(); }));
+  }
+  const STARTS = Array.from({ length: 5 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); });
+  function drawStarts() {
+    $('#starts').innerHTML = STARTS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === start}">${s}</button>`).join('');
+    $$('#starts button').forEach((b) => b.addEventListener('click', () => { start = +b.dataset.i; drawStarts(); }));
+    const p = PLANS.find((x) => x.id === chosen), first = bill === 'y' ? p.m * 10 : price(p);
+    $('#sum').innerHTML = `<div><span>${p.name} · ${bill === 'y' ? 'annual' : 'monthly'}</span><b>${bill === 'y' ? money(p.m * 10) + '/yr' : '$' + price(p) + '/mo'}</b></div>
+      <div><span>Joining fee</span><b><s style="color:var(--ash);font-weight:400">$149</s> $0</b></div>
+      <div><span>First class & intro session</span><b>Included</b></div>
+      <div class="tot"><span>Due on ${STARTS[start]}</span><b>${money(first)}</b></div>`;
+  }
+  function goM(n) {
+    if (n === 3) {
+      const nm = $('#jName'), ph = $('#jPhone'), em = $('#jEmail');
+      nm.setCustomValidity(nm.value.trim() ? '' : 'Please enter your name');
+      ph.setCustomValidity(ph.value.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a 10-digit mobile number');
+      em.setCustomValidity(/^\S+@\S+\.\S+$/.test(em.value) ? '' : 'Please enter your email');
+      for (const f of [nm, ph, em]) if (!f.reportValidity()) return;
+      drawStarts();
+    }
+    ms = n; $$('.mstep', join).forEach((s) => s.classList.toggle('on', +s.dataset.m === n));
+    $$('.steps span', join).forEach((s) => s.classList.toggle('on', +s.dataset.s <= Math.min(n, 3)));
+    $('.sheet', join).scrollTop = 0;
+  }
+  $$('[data-next]', join).forEach((b) => b.addEventListener('click', () => goM(ms + 1)));
+  $$('[data-prev]', join).forEach((b) => b.addEventListener('click', () => goM(ms - 1)));
+  $('#jGo').addEventListener('click', () => {
+    const p = PLANS.find((x) => x.id === chosen);
+    $('#jDone').textContent = `${$('#jName').value.trim().split(' ')[0]}, you're a founding ${p.name} member from ${STARTS[start]}. Your rate of $${price(p)}/month is locked for life. We've texted your app invite and intro session times.`;
+    goM(4); ss.set('kiln-joined', '1');
+  });
+  let lastFocus = null;
+  function open(m) { lastFocus = document.activeElement; $$('.modal.on').forEach((x) => x.classList.remove('on')); m.classList.add('on'); document.body.style.overflow = 'hidden'; setTimeout(() => $('.close', m).focus(), 50); }
+  function close(m) { m.classList.remove('on'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  function bindJoin(root = document) {
+    $$('[data-join]', root).forEach((b) => { if (b.__j) return; b.__j = 1; b.addEventListener('click', () => { if (b.dataset.join && b.dataset.join !== '') chosen = b.dataset.join; drawMPlans(); drawPlans(); goM(1); open(join); }); });
+  }
+  $$('.modal').forEach((m) => {
+    m.addEventListener('click', (e) => { if (e.target === m) close(m); });
+    $$('[data-close]', m).forEach((b) => b.addEventListener('click', () => close(m)));
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.modal.on').forEach(close); });
+  drawPlans(); drawMPlans(); bindJoin();
+
+  /* exit intent: desktop, once per visit, after 10s */
+  const t0 = Date.now();
+  document.addEventListener('mouseout', (e) => {
+    if (e.relatedTarget || e.clientY > 0 || Date.now() - t0 < 10000 || innerWidth < 900) return;
+    if (ss.get('kiln-exit') || ss.get('kiln-pass') || ss.get('kiln-joined') || $('.modal.on')) return;
+    ss.set('kiln-exit', '1'); open($('#exit'));
+  });
+
+  /* toast */
+  function toast(msg) {
+    const t = document.createElement('div'); t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;left:50%;top:94px;transform:translateX(-50%);z-index:95;background:var(--bone);color:var(--coal);font-weight:600;font-size:14.5px;padding:12px 18px;border-radius:999px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);max-width:calc(100vw - 32px)';
+    t.textContent = msg; document.body.appendChild(t);
+    if (!reduce) t.animate([{ opacity: 0, transform: 'translate(-50%,-10px)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: 300 });
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  /* ---------- countdown to Dec 31, Miami ---------- */
+  const yr = new Date().getFullYear();
+  const end = new Date(`${yr}-12-31T23:59:59-05:00`).getTime();
+  function cd() {
+    let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    const u = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+    $$('#cd b').forEach((b) => b.textContent = String(u[b.dataset.u]).padStart(2, '0'));
+  }
+  cd(); setInterval(cd, 1000);
+
+  /* if the 3D module never starts (blocked or failed), show the photo */
+  setTimeout(() => { if (!window.__bellOK) document.documentElement.classList.add('no3d'); }, 6000);
+
+  /* ---------- scroll: nav, heat, offer bar ---------- */
+  const nav = $('#nav'), track = $('#track'), offer = $('#offer'); let offerOff = false;
+  $('#offerX').addEventListener('click', () => { offerOff = true; offer.classList.remove('on'); });
+  window.__heat = 0;
+  function onScroll() {
+    const y = scrollY, r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / span));
+    const heat = Math.min(1, p / .82);
+    window.__heat = heat; window.__prog = p;
+    document.documentElement.style.setProperty('--heat', heat.toFixed(3));
+    $('#heatV').textContent = Math.round(20 + heat * 1180) + '°';
+    nav.classList.toggle('on', y > 40);
+    const pastHero = r.bottom < innerHeight * .6, nearEnd = $('.final').getBoundingClientRect().top < innerHeight;
+    offer.classList.toggle('on', pastHero && !nearEnd && !offerOff && !ss.get('kiln-joined'));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+
+  /* ---------- reveal + counters + faq ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; const el = e.target; el.classList.add('in'); io.unobserve(el);
+    $$('[data-count]', el).forEach((c) => {
+      const to = +c.dataset.count, dec = +(c.dataset.dec || 0), pre = c.dataset.pre || '', suf = c.dataset.suf || '';
+      if (reduce) { c.textContent = pre + to.toFixed(dec) + suf; return; }
+      const s0 = performance.now();
+      const step = (t) => { const k = Math.max(0, Math.min(1, (t - s0) / 1600)); c.textContent = pre + (to * (1 - Math.pow(1 - k, 4))).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }), { threshold: .15 });
+  $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * .08 + 's'; io.observe(el); });
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, o = !it.classList.contains('open');
+    $$('.qa.open').forEach((x) => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (o) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('bell');
+let ok = false; try { ok = !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl')); } catch (e) {}
+if (!ok) document.documentElement.classList.add('no3d'); else init();
+
+function init() {
+  window.__bellOK = 1;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.set(0, .2, 9);
+
+  // molten vein texture (only the veins glow)
+  const S = 1024, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 46; k++) {
+    let x = rnd() * S, y = rnd() * S, a = rnd() * Math.PI * 2; const w = 1.5 + rnd() * 5;
+    g.strokeStyle = `rgba(255,${120 + rnd() * 100 | 0},40,${.5 + rnd() * .5})`; g.lineWidth = w; g.lineCap = 'round';
+    g.shadowColor = '#ff5a1f'; g.shadowBlur = 18; g.beginPath(); g.moveTo(x, y);
+    for (let s = 0; s < 14; s++) { a += (rnd() - .5) * 1.3; x += Math.cos(a) * 26; y += Math.sin(a) * 26; g.lineTo(x, y); }
+    g.stroke();
+  }
+  const veins = new THREE.CanvasTexture(c); veins.colorSpace = THREE.SRGBColorSpace; veins.wrapS = veins.wrapT = THREE.RepeatWrapping;
+  // rough iron bump
+  const b = document.createElement('canvas'); b.width = b.height = 512; const bg = b.getContext('2d');
+  const id = bg.createImageData(512, 512); for (let i = 0; i < id.data.length; i += 4) { const v = 110 + Math.random() * 60; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } bg.putImageData(id, 0, 0);
+  const bump = new THREE.CanvasTexture(b); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(3, 3);
+
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0x1a1714, metalness: .85, roughness: .42, bumpMap: bump, bumpScale: .9, emissive: new THREE.Color(0xff5a1f), emissiveMap: veins, emissiveIntensity: 0, clearcoat: .25, clearcoatRoughness: .5 });
+  const bell = new THREE.Group(); scene.add(bell);
+  // body: lathe profile (flat base, round belly, shoulder)
+  const pts = []; const R = 1.25;
+  pts.push(new THREE.Vector2(0, -1.18));
+  pts.push(new THREE.Vector2(.72, -1.18)); pts.push(new THREE.Vector2(.86, -1.12));
+  for (let i = 0; i <= 28; i++) { const a = -Math.PI * .36 + (i / 28) * Math.PI * .94; pts.push(new THREE.Vector2(Math.cos(a) * R, Math.sin(a) * R * .96 - .05)); }
+  pts.push(new THREE.Vector2(0, 1.12));
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), mat); bell.add(body);
+  // handle: half torus + horns
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.78, .19, 28, 80, Math.PI), mat); handle.position.y = 1.45; bell.add(handle);
+  [-1, 1].forEach((s) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(.19, .26, .75, 28), mat); h.position.set(s * .78, 1.12, 0); h.rotation.z = s * -.12; bell.add(h); });
+  // flat logo plate
+  const pc = document.createElement('canvas'); pc.width = 512; pc.height = 256; const pg = pc.getContext('2d');
+  pg.fillStyle = '#000'; pg.fillRect(0, 0, 512, 256); pg.fillStyle = '#ffb547'; pg.font = '900 150px "Big Shoulders Display", Impact, sans-serif'; pg.textAlign = 'center'; pg.textBaseline = 'middle'; pg.fillText('24', 256, 132);
+  const plateTex = new THREE.CanvasTexture(pc); plateTex.colorSpace = THREE.SRGBColorSpace;
+  const plate = new THREE.Mesh(new THREE.CircleGeometry(.36, 48), new THREE.MeshStandardMaterial({ color: 0x0f0d0b, metalness: .6, roughness: .5, emissive: 0xffffff, emissiveMap: plateTex, emissiveIntensity: .2 }));
+  plate.position.set(0, -.15, R * .985); plate.scale.set(1, .8, 1); bell.add(plate);
+  bell.position.y = -.25;
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x221a14, .35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 6); scene.add(key);
+  const rimL = new THREE.PointLight(0xff4a12, 30, 20); rimL.position.set(-4, 1, -2); scene.add(rimL);
+  const rimR = new THREE.PointLight(0xffb547, 18, 20); rimR.position.set(4, -1, -2); scene.add(rimR);
+  const glow = new THREE.PointLight(0xff5a1f, 0, 8); glow.position.set(0, 0, 3); scene.add(glow);
+
+  // embers
+  const N = 220, pos = new Float32Array(N * 3), sd = new Float32Array(N);
+  for (let i = 0; i < N; i++) sd[i] = Math.random();
+  const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const ec = document.createElement('canvas'); ec.width = ec.height = 64; const e2 = ec.getContext('2d'); const gr = e2.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,220,160,1)'); gr.addColorStop(.3, 'rgba(255,110,30,.8)'); gr.addColorStop(1, 'rgba(255,60,0,0)'); e2.fillStyle = gr; e2.fillRect(0, 0, 64, 64);
+  const em = new THREE.PointsMaterial({ size: .12, map: new THREE.CanvasTexture(ec), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+  scene.add(new THREE.Points(eg, em));
+
+  // pointer tilt
+  let tx = 0, ty = 0, mx = 0, my = 0;
+  addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); }, { passive: true });
+
+  let wide = true;
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < h ? 14 : 10.5; wide = w >= 1000; cam.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+  let vis = true; new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(canvas);
+
+  const clock = new THREE.Clock(); let hs = 0;
+  const cold = new THREE.Color(0x1a1714), hot = new THREE.Color(0x3a1a0c);
+  (function tick() {
+    requestAnimationFrame(tick); if (!vis) return;
+    const t = clock.getElapsedTime(), heat = window.__heat || 0, p = window.__prog || 0;
+    hs += (heat - hs) * .08;
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    bell.rotation.y = (reduce ? 0 : t * .25) + p * Math.PI * 2.2 + mx * .6;
+    bell.rotation.x = .12 + my * .3 + Math.sin(t * .6) * .03;
+    bell.rotation.z = Math.sin(t * .4) * .04;
+    const off = wide ? 2.15 * (1 - Math.min(1, p / .22)) : 0, ease = off * off / 2.15;
+    bell.position.x += (ease - bell.position.x) * .12;
+    bell.position.y = -.25 + Math.sin(t * .9) * .06;
+    const s = .9 + Math.sin(Math.min(1, p * 1.2) * Math.PI) * .12; bell.scale.setScalar(s);
+    const flick = 1 + Math.sin(t * 7) * .05 + Math.sin(t * 13) * .03;
+    mat.emissiveIntensity = hs * 3.2 * flick; mat.color.copy(cold).lerp(hot, hs); mat.roughness = .42 - hs * .1;
+    veins.offset.y = -t * .01;
+    glow.intensity = hs * 40 * flick; rimL.intensity = 30 + hs * 40;
+    em.opacity = Math.min(1, hs * 1.4);
+    for (let i = 0; i < N; i++) {
+      const k = (sd[i] * 7 + t * (.08 + sd[i] * .12)) % 1, a = sd[i] * 50;
+      pos[i * 3] = Math.cos(a) * (.6 + sd[i] * 2.6) + Math.sin(t * .7 + a) * .2;
+      pos[i * 3 + 1] = -2 + k * 6;
+      pos[i * 3 + 2] = Math.sin(a) * (.4 + sd[i] * 1.6);
+    }
+    eg.attributes.position.needsUpdate = true;
+    renderer.render(scene, cam);
+  })();
+}
+</script>
+</body>
+</html>
