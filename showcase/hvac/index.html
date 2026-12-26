@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blue Norther Heating &amp; Air | AC Repair in Dallas, TX (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for a Dallas AC repair and heating company: 3D AC unit with a live thermostat, symptom troubleshooter, savings calculator, booking by arrival window and DFW service area check.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/hvac">
+<meta name="theme-color" content="#0A1A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A1A2B'/%3E%3Cg stroke='%231FB6E8' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 12v40M14.7 22l34.6 20M14.7 42l34.6-20'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/hvac">
+<meta property="og:title" content="Blue Norther Heating & Air | Dallas AC repair (demo)">
+<meta property="og:description" content="3D AC unit with a live thermostat, symptom troubleshooter, savings calculator and same-day booking. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/hvac.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/hvac.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Blue Norther Heating & Air (demo)","url":"https://ghufrannaseer.github.io/hvac","image":"https://ghufrannaseer.github.io/assets/og/hvac.jpg","description":"Demo website for an AC repair and heating company in Dallas, Texas, with a 3D AC unit tied to a live thermostat, a symptom troubleshooter, an energy savings calculator, booking by arrival window and a DFW service area check.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"}}
+</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{background:#F2F6F9}
+:root{
+  --ice:#F2F6F9;--ice2:#E4EDF3;--white:#fff;--ink:#0A1A2B;--ink2:#243B52;--muted:#5D7286;--line:rgba(10,26,43,.12);
+  --cool:#1FB6E8;--cool-d:#0E8FC0;--cool-l:#DDF3FB;--heat:#FF5A1F;--heat-d:#E0440C;--heat-l:#FFE6DB;--ok:#1E9E6A;
+  --display:"Sora",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --grid:linear-gradient(rgba(10,26,43,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,26,43,.06) 1px,transparent 1px);
+  --mix:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn-heat{background:var(--heat);color:#fff;box-shadow:0 10px 24px -10px rgba(255,90,31,.8)}
+.btn-heat:hover{background:var(--heat-d)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink2)}
+.btn-line{border:1.5px solid var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-cool{background:var(--cool);color:var(--ink)}
+.btn-cool:hover{background:#4CCAF3}
+
+/* emergency top bar */
+.alert{background:var(--ink);color:#C9D8E5;font-size:14px}
+.alert .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:42px}
+.alert b{color:#fff}
+.alert .live{display:inline-flex;align-items:center;gap:8px}
+.alert .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
+.alert a{color:var(--heat);font-weight:700}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(242,246,249,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.header.on{border-color:var(--line)}
+.header .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1;display:block}
+.logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px}
+.nav a{color:var(--ink2);transition:color .2s}
+.nav a:hover{color:var(--cool-d)}
+.header .btn{height:46px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:50px 0 80px;overflow:hidden;background:
+  radial-gradient(60% 70% at 80% 40%,rgba(255,90,31,calc(.22 * (1 - var(--mix)))),transparent 70%),
+  radial-gradient(60% 70% at 80% 40%,rgba(31,182,232,calc(.28 * var(--mix))),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--grid);background-size:36px 36px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 92%);mask-image:linear-gradient(180deg,#000,transparent 92%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;box-shadow:0 6px 18px -12px rgba(10,26,43,.3)}
+.pill i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--heat-l);color:var(--heat)}
+.pill b{color:var(--ok)}
+.hero h1{font-size:clamp(46px,6.2vw,84px);margin:20px 0 22px}
+.hero h1 .hot{color:var(--heat);transition:color .6s}
+.hero h1 .cold{color:var(--cool-d)}
+.hero .lead{font-size:19px;color:var(--ink2);max-width:500px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+.badges{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.badges span{display:flex;align-items:center;gap:8px}
+.badges svg{width:20px;height:20px;color:var(--cool-d)}
+
+/* unit + thermostat */
+.stage{position:relative;background:linear-gradient(180deg,#fff,#EEF4F8);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 40px 70px -40px rgba(10,26,43,.45)}
+.stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--grid);background-size:24px 24px;opacity:.7;pointer-events:none}
+.stage .tag{position:absolute;left:22px;top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:2}
+.stage .hint{position:absolute;right:22px;top:18px;font-family:var(--mono);font-size:12px;color:var(--muted);z-index:2}
+#unit3d{position:relative;display:block;width:100%;aspect-ratio:1.25/1;cursor:grab;touch-action:pan-y}
+#unit3d:active{cursor:grabbing}
+.unit-fallback{display:none;width:100%;aspect-ratio:1.25/1;object-fit:cover;border-radius:18px}
+.no3d #unit3d,.no3d .stage .hint{display:none}.no3d .unit-fallback{display:block}
+.thermo{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin-top:6px;background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px}
+.dial{position:relative;width:96px;height:96px;border-radius:50%;background:conic-gradient(from 220deg,var(--cool) 0deg,var(--cool) calc(var(--fill,.5) * 280deg),rgba(255,255,255,.1) calc(var(--fill,.5) * 280deg) 280deg,transparent 280deg);display:grid;place-items:center}
+.dial::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--ink)}
+.dial b{position:relative;font-family:var(--display);font-size:32px;letter-spacing:-.04em}
+.dial b small{font-size:14px;vertical-align:top;margin-left:1px}
+.tinfo small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8EA6BC}
+.tinfo p{font-size:15px;margin-top:4px}
+.tinfo p b{color:var(--cool)}
+.tinfo input[type=range]{width:100%;margin-top:10px;accent-color:var(--cool)}
+.tbtns{display:grid;gap:8px}
+.tbtns button{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);font-size:24px;font-weight:600;color:#fff;transition:background .2s}
+.tbtns button:hover{background:var(--cool);color:var(--ink)}
+
+/* trust strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
+.strip div{display:flex;gap:14px;align-items:center}
+.strip b{font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1;color:var(--cool)}
+.strip span{font-size:14.5px;color:#C9D8E5;line-height:1.35}
+
+/* sections */
+.sec{padding:110px 0}
+.head{max-width:680px;margin-bottom:50px}
+.head .k{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cool-d);margin-bottom:14px}
+.head .k::before{content:"";width:22px;height:2px;background:currentColor}
+.head h2{font-size:clamp(34px,4.4vw,56px)}
+.head p{color:var(--ink2);font-size:18px;margin-top:16px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* troubleshooter */
+.trouble{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.symptoms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sym{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:16px;border:1.5px solid var(--line);background:var(--ice);font-weight:700;font-size:16px;transition:border-color .2s,background .2s,transform .2s}
+.sym:hover{transform:translateY(-2px);border-color:var(--ink)}
+.sym[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sym i{font-style:normal;flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;font-size:22px}
+.sym[aria-pressed="true"] i{background:var(--cool)}
+.diag{background:var(--ice);border:1.5px solid var(--line);border-radius:22px;padding:28px;position:sticky;top:130px;min-height:380px}
+.diag .mono{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.diag h3{font-size:28px;margin:8px 0 16px}
+.causes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.causes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.checks{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15.5px;background:#fff;border-radius:12px;padding:12px 14px;border:1px solid var(--line);transition:background .2s}
+.checks input{width:20px;height:20px;accent-color:var(--ok);margin-top:2px;flex:none}
+.checks label:has(input:checked){background:#E6F6EF;text-decoration:line-through;color:var(--muted)}
+.urg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;margin-bottom:18px}
+.urg i{font-style:normal;padding:4px 10px;border-radius:999px;font-size:12.5px}
+.urg i.hi{background:var(--heat-l);color:var(--heat-d)}.urg i.md{background:#FFF4D6;color:#9A6B00}.urg i.lo{background:#E6F6EF;color:var(--ok)}
+.diag .fee{font-size:14px;color:var(--muted);margin-top:12px}
+.diag .acts{display:flex;flex-wrap:wrap;gap:10px}
+.fadein{animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.sv:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(10,26,43,.45)}
+.sv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--heat),var(--cool));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sv:hover::after{transform:scaleX(1)}
+.sv .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--cool-l);color:var(--cool-d);margin-bottom:18px}
+.sv .ic.h{background:var(--heat-l);color:var(--heat)}
+.sv .ic svg{width:26px;height:26px}
+.sv h3{font-size:20px;margin-bottom:8px}
+.sv p{color:var(--muted);font-size:15px}
+.sv .from{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.sv.photo{grid-column:span 2;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.sv.photo img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.sv.photo div{padding:24px;display:flex;flex-direction:column;justify-content:center}
+
+/* savings */
+.save{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.save::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px}
+.save .wrap{position:relative}
+.save .head p{color:#B6C8D8}
+.save .head .k{color:var(--cool)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.cin{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;display:grid;gap:24px}
+.cin label,.cin .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#8EA6BC;margin-bottom:10px}
+.cin label b,.cin .lab b{color:#fff;font-size:14px;letter-spacing:0}
+.cin input[type=range]{width:100%;accent-color:var(--cool)}
+.segs{display:flex;flex-wrap:wrap;gap:8px}
+.segs button{flex:1;min-width:70px;padding:10px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.2);font-weight:600;font-size:14px;color:#C9D8E5;transition:background .2s,color .2s}
+.segs button[aria-pressed="true"]{background:var(--cool);color:var(--ink);border-color:var(--cool)}
+.cout{background:#fff;color:var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.cout .big{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,80px);letter-spacing:-.05em;line-height:1;color:var(--ok)}
+.cout .big small{font-size:.35em;color:var(--muted);letter-spacing:0;font-weight:600}
+.bars{margin:22px 0;display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:90px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.barrow .track{height:14px;border-radius:7px;background:var(--ice2);overflow:hidden}
+.barrow .track i{display:block;height:100%;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.barrow .mono{text-align:right;font-size:13px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.kv div{background:var(--ice);border-radius:14px;padding:14px}
+.kv small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kv b{font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.cout .fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* plan */
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.pcard{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:34px;overflow:hidden}
+.pcard::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--cool-l),transparent 70%)}
+.pcard .mono{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cool-d)}
+.pcard h3{font-size:32px;margin:6px 0}
+.pcard .pr{font-family:var(--display);font-weight:800;font-size:58px;letter-spacing:-.05em}
+.pcard .pr small{font-size:16px;color:var(--muted);font-weight:600;letter-spacing:0}
+.pcard ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:12px}
+.pcard li{display:flex;gap:12px;font-size:16px}
+.pcard li svg{width:22px;height:22px;flex:none;color:var(--ok)}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.season{border-radius:18px;padding:20px;color:#fff}
+.season.s{background:linear-gradient(135deg,var(--heat),#FF8A4C)}
+.season.w{background:linear-gradient(135deg,var(--cool-d),var(--cool))}
+.season b{display:block;font-family:var(--display);font-size:20px}
+.season span{font-size:14.5px;opacity:.9}
+
+/* booking */
+.book{background:#fff;border-top:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px;align-items:start}
+.bform{background:var(--ice);border:1px solid var(--line);border-radius:22px;padding:28px}
+.step{font-family:var(--display);font-size:18px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.step i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+.blk{margin-bottom:24px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 15px;font-weight:600;font-size:14.5px;transition:border-color .2s,background .2s,color .2s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.em[aria-pressed="true"]{background:var(--heat);border-color:var(--heat)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.days .opt{flex:none;text-align:center;min-width:66px}
+.days .opt b{display:block;font-family:var(--display);font-size:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-weight:600;font-size:14px}
+.fld input{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;font-size:16px}
+.fld input:focus{outline:0;border-color:var(--cool);box-shadow:0 0 0 4px var(--cool-l)}
+.zmsg{font-size:13.5px;font-weight:600;min-height:20px}
+.zmsg.ok{color:var(--ok)}.zmsg.far{color:#9A6B00}.zmsg.no{color:var(--heat-d)}
+.summary{position:sticky;top:130px;background:var(--ink);color:#fff;border-radius:22px;padding:26px}
+.summary .mono{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8EA6BC}
+.summary h3{font-size:26px;margin:8px 0 16px}
+.summary dl{margin:0 0 18px;display:grid;gap:10px}
+.summary dl div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px dashed rgba(255,255,255,.15);padding-bottom:9px}
+.summary dt{color:#8EA6BC}.summary dd{margin:0;font-weight:600;text-align:right}
+.summary .btn{width:100%}
+.summary .fine{font-size:12.5px;color:#8EA6BC;margin-top:12px}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok.on{display:block;animation:fadein .45s ease}
+.ok .chk{width:70px;height:70px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:4px auto 14px}
+.ok .chk svg{width:34px;height:34px;color:#fff}
+.ok h3{font-size:28px;margin-bottom:8px}
+.ok p{color:#C9D8E5;font-size:14.5px}
+.ok .demo{margin-top:14px;font-size:12.5px;border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:10px;color:#8EA6BC}
+
+/* area */
+.area .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:center}
+.map{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;box-shadow:0 30px 60px -40px rgba(10,26,43,.4)}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:var(--body);font-weight:600;font-size:12.5px;fill:var(--ink)}
+.map .dot{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.map .dot:hover,.map .dot.hi{transform:scale(1.25)}
+.map .hq{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cities button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.cities button:hover,.cities button.hi{background:var(--ink);color:#fff}
+.eta{margin-top:22px;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.eta b{font-family:var(--display);font-size:30px;letter-spacing:-.03em;color:var(--cool-d)}
+.eta span{font-size:14.5px;color:var(--ink2)}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.rc .st{color:var(--heat);letter-spacing:2px}
+.rc p{margin:10px 0 16px;font-size:16px}
+.rc b{display:block}
+.rc small{color:var(--muted);font-size:13.5px}
+.rc .tagx{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--cool-l);color:var(--cool-d);padding:4px 8px;border-radius:6px}
+.rnote{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;margin-top:50px}
+.team figure{margin:0;border-radius:22px;overflow:hidden;position:relative;min-height:300px;background:var(--ice2)}
+.team img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.team figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(10,26,43,.82);color:#fff;border-radius:14px;padding:12px 16px;font-size:14.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.team figcaption b{display:block;font-family:var(--display);font-size:18px}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq .head{position:sticky;top:130px;margin:0}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;text-align:left;font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.02em}
+.qa button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;background:var(--ice2);display:grid;place-items:center;font-family:var(--mono);transition:transform .35s,background .3s,color .3s}
+.qa.open button i{transform:rotate(45deg);background:var(--cool);color:var(--ink)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 50px 22px 0;color:var(--ink2)}
+
+/* final + footer */
+.final{padding:0 0 110px}
+.final .box{position:relative;border-radius:30px;padding:60px;background:linear-gradient(120deg,var(--heat) 0%,#FF8A4C 40%,var(--cool) 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center;overflow:hidden}
+.final .box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:30px 30px}
+.final .box>*{position:relative}
+.final h2{font-size:clamp(34px,4.4vw,56px)}
+.final p{font-size:18px;margin-top:12px;opacity:.95}
+.final .acts{display:flex;flex-direction:column;gap:12px}
+.final .acts .btn{height:60px;font-size:17px}
+.final .btn-white{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#B6C8D8;padding:56px 0 120px;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo b{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600}
+footer a:hover{color:var(--cool)}
+footer .credit{flex-basis:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13.5px}
+footer .credit a{color:var(--cool)}
+
+/* mobile bar */
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;grid-template-columns:1.5fr 1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:rgba(10,26,43,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.on{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:13px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:12.5px}
+.mbar a svg{width:20px;height:20px}
+.mbar a.c{background:var(--heat);flex-direction:row;gap:8px;font-size:15px}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .header .btn-ink{margin-left:auto}
+  .hero .wrap,.tgrid,.calc,.plan .wrap,.bgrid,.area .wrap,.faq .wrap,.final .box{grid-template-columns:minmax(0,1fr)}
+  .diag,.summary,.faq .head{position:static}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .revs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .alert .hide-s{display:none}
+  .header .wrap{height:64px;gap:12px}
+  .header .btn-heat{display:none}
+  .logo b{font-size:17px}.logo svg{width:34px;height:34px}
+  .hero{padding:30px 0 60px}
+  .hero .lead{font-size:17px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .stage{padding:12px;border-radius:22px}
+  .thermo{grid-template-columns:auto 1fr;gap:14px}
+  .tbtns{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .tbtns button{width:100%}
+  .dial{width:80px;height:80px}.dial b{font-size:26px}
+  .sec{padding:76px 0}
+  .head{margin-bottom:34px}
+  .symptoms{grid-template-columns:minmax(0,1fr)}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .sv.photo{grid-column:auto;grid-template-columns:1fr}
+  .sv.photo img{min-height:200px}
+  .strip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .strip b{font-size:24px}
+  .row2{grid-template-columns:1fr}
+  .bform,.cin,.cout,.diag,.pcard{padding:22px 18px}
+  .seasons,.kv{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr}
+  .qa button{font-size:17px}.qa .ans p{padding-right:0}
+  .final .box{padding:36px 22px;border-radius:24px}
+  .mbar{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0A1A2B"/><g stroke="#1FB6E8" stroke-width="3.2" stroke-linecap="round"><path d="M24 9v30M11 16.5l26 15M11 31.5l26-15"/><path d="M24 9l-3.5 3.5M24 9l3.5 3.5M24 39l-3.5-3.5M24 39l3.5-3.5"/></g><circle cx="24" cy="24" r="4.6" fill="#FF5A1F"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8M14.5 6.5L13 5l-2 2 1.5 1.5M14.5 6.5L11 10M3 21l6-6"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></g></symbol>
+  <symbol id="i-duct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v10M11 7v10M15 7v10"/></g></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M12 10v2"/></g></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
+</svg>
+
+<div class="alert"><div class="wrap">
+  <span class="live"><span><b id="techNow">3 techs</b> <span class="hide-s">available in Dallas</span> right now</span></span>
+  <span><span class="hide-s">AC out? Same-day repair · </span><a href="tel:+12145550173">(214) 555-0173</a></span>
+</div></div>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Blue Norther Heating and Air home"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Blue Norther</b><small>Heating &amp; Air · Dallas</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="#fix">What's wrong?</a><a href="#services">Services</a><a href="#savings">Savings</a><a href="#plan">Comfort Club</a><a href="#area">Service area</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-ink" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book a tech</a>
+    <a class="btn btn-heat" href="tel:+12145550173"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><i>⚡</i><span>Next opening: <b id="nextSlot">today, 2–4pm</b></span></span>
+        <h1>Dallas is <span class="hot" id="hotWord">hot.</span><br>Your house <span class="cold">shouldn't be.</span></h1>
+        <p class="lead">Same-day AC repair, honest replacements and heating that just works. Upfront prices, no overtime fees, and a real tech at your door in hours.</p>
+        <div class="ctas">
+          <a class="btn btn-heat" href="tel:+12145550173"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (214) 555-0173</a>
+          <a class="btn btn-line" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book online</a>
+        </div>
+        <div class="badges">
+          <span><svg aria-hidden="true"><use href="#i-shield"/></svg>Licensed &amp; insured</span>
+          <span><svg aria-hidden="true"><use href="#i-clock"/></svg>24/7 emergency</span>
+          <span><svg aria-hidden="true"><use href="#i-tag"/></svg>Price before we start</span>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <span class="tag">Model BN-18 · 3 ton</span>
+        <span class="hint">↻ drag to rotate</span>
+        <canvas id="unit3d" aria-label="3D model of an outdoor AC unit. Its fan speeds up as you lower the thermostat."></canvas>
+        <img class="unit-fallback" src="https://images.unsplash.com/photo-1758798157512-f0a864c696c9?w=900&q=70&auto=format&fit=crop" alt="Outdoor AC condenser unit" width="900" height="720" loading="lazy">
+        <div class="thermo">
+          <div class="dial" id="dial"><b id="setT">72<small>°F</small></b></div>
+          <div class="tinfo">
+            <small>Try the thermostat</small>
+            <p>Inside now <b id="inT">94°F</b> · <span id="mode">cooling hard</span></p>
+            <label for="tRange" style="position:absolute;left:-9999px">Set temperature</label>
+            <input type="range" id="tRange" min="62" max="86" value="72">
+          </div>
+          <div class="tbtns"><button type="button" id="tUp" aria-label="Warmer">+</button><button type="button" id="tDown" aria-label="Cooler">−</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><b>90 min</b><span>average arrival time in Dallas</span></div>
+      <div><b>$0</b><span>overtime fees, nights or weekends</span></div>
+      <div><b>10 yr</b><span>parts &amp; labor warranty on new systems</span></div>
+      <div><b>4.9★</b><span>sample rating from Dallas homes</span></div>
+    </div>
+  </div>
+
+  <!-- TROUBLESHOOTER -->
+  <section class="sec trouble" id="fix">
+    <div class="wrap">
+      <div class="head">
+        <span class="k">Troubleshooter</span>
+        <h2>What's going on with your AC?</h2>
+        <p>Pick what you're seeing. We'll show the likely causes and a few things to check before you call. Sometimes it's just the breaker.</p>
+      </div>
+      <div class="tgrid">
+        <div class="symptoms" id="symptoms" role="group" aria-label="Symptoms"></div>
+        <div class="diag" id="diag" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="head">
+        <span class="k">Services</span>
+        <h2>Cooling, heating and the air in between</h2>
+        <p>One local team for repairs, new systems and yearly tune-ups. Every visit ends with a photo report.</p>
+      </div>
+      <div class="svc">
+        <article class="sv rv"><div class="ic"><svg aria-hidden="true"><use href="#i-snow"/></svg></div><h3>AC repair</h3><p>Warm air, strange noises, frozen lines, short-cycling. Most fixes done on the first visit.</p><p class="from">$89 diagnostic · waived with repair</p></article>
+        <article class="sv rv"><div class="ic"><svg aria-hidden="true"><use href="#i-house"/></svg></div><h3>New AC &amp; heat pumps</h3><p>Right-sized, high-efficiency systems installed in one day, with a 10-year warranty.</p><p class="from">from $89/mo with financing</p></article>
+        <article class="sv rv"><div class="ic h"><svg aria-hidden="true"><use href="#i-flame"/></svg></div><h3>Heating &amp; furnaces</h3><p>For those blue norther nights. Furnace repair, safety checks and heat pump service.</p><p class="from">$89 diagnostic</p></article>
+        <article class="sv rv"><div class="ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><h3>Tune-ups</h3><p>21-point check, coil clean and refrigerant check. Spring for AC, fall for heat.</p><p class="from">$99 · free with Comfort Club</p></article>
+        <article class="sv photo rv"><img src="https://images.unsplash.com/photo-1660330589827-da8ab7dd3c02?w=700&q=70&auto=format&fit=crop" alt="Technician checking an electrical panel for an AC system" loading="lazy" width="700" height="480"><div><h3>Real techs, not salespeople</h3><p style="color:var(--muted);font-size:15px;margin-top:8px">Our techs are paid for fixing things, not for selling things. If a $40 part fixes it, that's what you pay for.</p></div></article>
+        <article class="sv rv"><div class="ic"><svg aria-hidden="true"><use href="#i-duct"/></svg></div><h3>Ducts &amp; airflow</h3><p>Leaky ducts waste up to 30% of cooling. We seal, clean and balance hot rooms.</p><p class="from">free airflow check</p></article>
+        <article class="sv rv"><div class="ic"><svg aria-hidden="true"><use href="#i-air"/></svg></div><h3>Air quality</h3><p>Filters, purifiers and humidity control for allergy season and cedar fever.</p><p class="from">from $149</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVINGS -->
+  <section class="sec save" id="savings">
+    <div class="wrap">
+      <div class="head">
+        <span class="k">Savings calculator</span>
+        <h2>Is it time for a new system?</h2>
+        <p>Old AC units in Texas can cost more to run than to replace. Move the sliders to see what a new one could save you.</p>
+      </div>
+      <div class="calc">
+        <div class="cin rv">
+          <div><label for="sqft">Home size <b id="sqftV">2,000 sq ft</b></label><input type="range" id="sqft" min="1000" max="4500" step="100" value="2000"></div>
+          <div><span class="lab">Age of current AC <b id="ageV">12–15 yrs</b></span><div class="segs" data-k="age"><button type="button" data-v="8" aria-pressed="false">&lt; 8 yrs</button><button type="button" data-v="10" aria-pressed="false">8–12</button><button type="button" data-v="13" aria-pressed="true">12–15</button><button type="button" data-v="16" aria-pressed="false">15+</button></div></div>
+          <div><span class="lab">New system efficiency <b id="seerV">SEER2 17</b></span><div class="segs" data-k="seer"><button type="button" data-v="15" aria-pressed="false">Good · 15</button><button type="button" data-v="17" aria-pressed="true">Better · 17</button><button type="button" data-v="20" aria-pressed="false">Best · 20</button></div></div>
+          <div><label for="bill">Summer electric bill <b id="billV">$260/mo</b></label><input type="range" id="bill" min="120" max="600" step="10" value="260"></div>
+        </div>
+        <div class="cout rv" aria-live="polite">
+          <p class="mono" style="font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Estimated savings</p>
+          <p class="big"><span id="saveY">$0</span><small> / year</small></p>
+          <div class="bars">
+            <div class="barrow"><span>Your AC now</span><span class="track"><i id="barOld" style="background:var(--heat);width:100%"></i></span><span class="mono" id="oldC">$0</span></div>
+            <div class="barrow"><span>New system</span><span class="track"><i id="barNew" style="background:var(--cool);width:60%"></i></span><span class="mono" id="newC">$0</span></div>
+          </div>
+          <div class="kv">
+            <div><small>Right size</small><b id="tons">3.5 ton</b></div>
+            <div><small>Installed from</small><b id="price">$7,900</b></div>
+            <div><small>Or about</small><b id="monthly">$129/mo</b></div>
+            <div><small>10-year savings</small><b id="payback">$0</b></div>
+          </div>
+          <p class="fine">Sample numbers for this demo, based on summer cooling costs. A real quote comes after a free in-home check.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="sec plan" id="plan">
+    <div class="wrap">
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <span class="k">Maintenance plan</span>
+          <h2>Join the Comfort Club</h2>
+          <p>Two tune-ups a year keep your system running cheaper and longer, and you jump the line when Dallas hits 105°.</p>
+        </div>
+        <div class="seasons">
+          <div class="season s rv"><b>Spring AC tune-up</b><span>Coils cleaned, refrigerant checked, before the first heat wave.</span></div>
+          <div class="season w rv"><b>Fall heat check</b><span>Furnace safety, heat pump test, before the first norther.</span></div>
+        </div>
+      </div>
+      <div class="pcard rv">
+        <p class="mono">Comfort Club</p>
+        <h3>Peace of mind</h3>
+        <p class="pr">$14.99<small> / month</small></p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>2 precision tune-ups a year</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Priority same-day service, even in July</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>15% off every repair</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>No diagnostic fee, ever</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free filter with every visit</li>
+        </ul>
+        <a class="btn btn-ink" href="#book" data-svc="tune">Join &amp; book my tune-up</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="sec book" id="book">
+    <div class="wrap">
+      <div class="head">
+        <span class="k">Book online</span>
+        <h2>Pick a time. We'll text when we're on the way.</h2>
+        <p>2-hour arrival windows, a photo of your tech before they arrive, and the price before any work starts.</p>
+      </div>
+      <div class="bgrid">
+        <form class="bform rv" id="bkForm" novalidate>
+          <div class="blk"><p class="step"><i>1</i>What do you need?</p><div class="opts" id="svcOpts"></div></div>
+          <div class="blk"><p class="step"><i>2</i>Day</p><div class="days" id="days"></div></div>
+          <div class="blk"><p class="step"><i>3</i>Arrival window</p><div class="opts" id="wins"></div></div>
+          <div class="blk" style="margin-bottom:0"><p class="step"><i>4</i>Where &amp; who</p>
+            <div class="row2">
+              <div class="fld"><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="75214" autocomplete="postal-code" required><p class="zmsg" id="zmsg" aria-live="polite"></p></div>
+              <div class="fld"><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel" placeholder="(214) 555-0123" autocomplete="tel" required></div>
+            </div>
+            <div class="fld" style="margin-top:6px"><label for="nm">Name</label><input id="nm" autocomplete="name" required></div>
+          </div>
+        </form>
+        <aside class="summary rv" aria-live="polite">
+          <div id="sumBody">
+            <p class="mono">Your visit</p>
+            <h3 id="sSvc">AC repair</h3>
+            <dl>
+              <div><dt>When</dt><dd id="sWhen">Pick a day &amp; time</dd></div>
+              <div><dt>Where</dt><dd id="sWhere">Enter your ZIP</dd></div>
+              <div><dt>Visit fee</dt><dd id="sFee">$89, waived with repair</dd></div>
+            </dl>
+            <button class="btn btn-heat" type="submit" form="bkForm" id="bkBtn">Confirm visit</button>
+            <p class="fine">No payment now. Free to reschedule up to 2 hours before.</p>
+          </div>
+          <div class="ok" id="ok" role="status">
+            <div class="chk"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+            <h3>You're booked</h3>
+            <p id="okText"></p>
+            <p class="demo">Demo website: no visit was booked. On a live site the dispatcher gets it instantly and you get a text with your tech's photo.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <section class="sec area" id="area">
+    <div class="wrap">
+      <div class="map rv">
+        <svg viewBox="0 0 600 460" role="img" aria-label="Service area map of Dallas Fort Worth">
+          <rect width="600" height="460" rx="18" fill="#F2F6F9"/>
+          <g stroke="#E1EAF0" stroke-width="1"><path d="M0 46h600M0 92h600M0 138h600M0 184h600M0 230h600M0 276h600M0 322h600M0 368h600M0 414h600M60 0v460M120 0v460M180 0v460M240 0v460M300 0v460M360 0v460M420 0v460M480 0v460M540 0v460"/></g>
+          <path d="M120 300 C 180 280 220 330 300 300 S 430 260 520 300" stroke="#BFE7F7" stroke-width="10" fill="none" opacity=".8"/>
+          <ellipse cx="380" cy="240" rx="92" ry="80" fill="none" stroke="#1FB6E8" stroke-width="8" opacity=".55"/>
+          <g stroke="#0A1A2B" stroke-width="4" stroke-linecap="round" opacity=".35"><path d="M60 250 H560"/><path d="M380 40 V430"/><path d="M200 60 L520 420"/></g>
+          <rect x="418" y="148" width="58" height="20" rx="10" fill="#1FB6E8"/><text x="447" y="162" text-anchor="middle" style="font-size:11px;fill:#0A1A2B">I-635</text>
+          <rect x="70" y="232" width="44" height="20" rx="10" fill="#0A1A2B" opacity=".75"/><text x="92" y="246" text-anchor="middle" style="font-size:11px;fill:#fff">I-30</text>
+          <circle cx="380" cy="250" r="16" fill="#FF5A1F" class="hq"/>
+          <g id="dots"></g>
+        </svg>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <span class="k">Service area</span>
+          <h2>All over Dallas and the suburbs</h2>
+          <p>No trip fee inside I-635 and the cities around it. Fort Worth side? We come there too, with a small travel fee.</p>
+        </div>
+        <div class="cities" id="cities"></div>
+        <div class="eta"><b id="etaB">~90 min</b><span id="etaT">Typical arrival in Dallas today. Tap a city to see its ETA.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS + TEAM -->
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head"><span class="k">Reviews</span><h2>Cool homes, happy neighbors</h2></div>
+      <div class="revs">
+        <article class="rc rv"><span class="st" aria-label="5 stars">★★★★★</span><p>AC died on a 104° Saturday. Booked online at 11, tech was here by 1:30 with the part on his truck. No weekend fee. Unreal.</p><b>Tanya R.</b><small>Lake Highlands</small><br><span class="tagx">AC repair</span></article>
+        <article class="rc rv"><span class="st" aria-label="5 stars">★★★★★</span><p>The savings calculator was spot on. Our new system cut the July bill by almost $100. Install took one day.</p><b>Marcus &amp; Lee</b><small>Plano</small><br><span class="tagx">New system</span></article>
+        <article class="rc rv"><span class="st" aria-label="5 stars">★★★★★</span><p>Other company quoted a new unit. Blue Norther replaced a $38 capacitor instead. Honest people, now we're Comfort Club members.</p><b>Rosa G.</b><small>Oak Cliff</small><br><span class="tagx">Honest diagnosis</span></article>
+      </div>
+      <p class="rnote">Sample reviews for this demo website.</p>
+      <div class="team">
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=70&auto=format&fit=crop" alt="Technician in a hard hat checking an electrical box" loading="lazy" width="900" height="600"><figcaption><b>Background-checked techs</b>Every tech is trained, certified and drug-tested. You get their photo by text before they arrive.</figcaption></figure>
+        <figure class="rv"><img src="https://images.unsplash.com/photo-1758598738327-82de3cb31c56?w=700&q=70&auto=format&fit=crop" alt="Mother and son relaxing on the couch in a cool living room" loading="lazy" width="700" height="600"><figcaption><b>72° and happy</b>That's the whole goal.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head"><span class="k">FAQ</span><h2>Good questions, straight answers</h2></div>
+      <div>
+        <div class="qa"><button type="button" aria-expanded="false">How fast can you get here?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Most Dallas calls get a tech the same day, often within 2 hours. Comfort Club members go to the front of the line.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you charge more for nights or weekends?<i aria-hidden="true">+</i></button><div class="ans"><div><p>No. Same price 24/7. The only fee is the $89 diagnostic, and that's waived if you go ahead with the repair.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Repair or replace: how do I know?<i aria-hidden="true">+</i></button><div class="ans"><div><p>A simple rule: if your AC is over 12 years old and the repair costs more than a third of a new system, replacing usually saves money. We'll show you both prices and let you choose.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">How often should I change my filter?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Every 1–3 months in Texas summers, monthly if you have pets or allergies. A clogged filter is the #1 cause of frozen coils and high bills.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false">Do you offer financing?<i aria-hidden="true">+</i></button><div class="ans"><div><p>Yes, with approved credit, including options with no interest for a set period. You'll see the monthly payment before you sign anything.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="box rv">
+        <div><h2>Too hot to wait?</h2><p>Call now and talk to a real dispatcher in Dallas, or book online in under a minute.</p></div>
+        <div class="acts"><a class="btn btn-white" href="tel:+12145550173"><svg aria-hidden="true"><use href="#i-phone"/></svg>(214) 555-0173</a><a class="btn btn-ink" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book online</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Blue Norther</b><small style="color:#8EA6BC">Heating &amp; Air · Dallas</small></span></a>
+    <nav aria-label="Footer"><a href="#fix">Troubleshooter</a><a href="#services">Services</a><a href="#savings">Savings</a><a href="#plan">Comfort Club</a><a href="#book">Book</a><a href="#area">Service area</a><a href="tel:+12145550173">(214) 555-0173</a></nav>
+    <p class="credit">© <span id="yr">2026</span> Blue Norther Heating &amp; Air. Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. Blue Norther is a fictional company; prices, reviews, savings, arrival times and the phone number are samples. Photos from Unsplash.</p>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a class="c" href="tel:+12145550173"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+  <a href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book</a>
+  <a href="sms:+12145550173"><svg aria-hidden="true"><use href="#i-chat"/></svg>Text</a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- header + mobile bar ---------- */
+  const header = $('#header'), mbar = $('#mbar');
+  addEventListener('scroll', () => { header.classList.toggle('on', scrollY > 10); mbar.classList.toggle('on', scrollY > 400); }, { passive: true });
+
+  /* ---------- Dallas time: next opening + techs ---------- */
+  const dal = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date()); return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.find((x) => x.type === 'weekday').value), h: +p.find((x) => x.type === 'hour').value % 24 }; };
+  const now = dal();
+  const WINS = [[8, 10], [10, 12], [12, 14], [14, 16], [16, 18]];
+  const fmtH = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+  const nextW = WINS.find(([a]) => a >= now.h + 1);
+  $('#nextSlot').textContent = nextW ? `today, ${fmtH(nextW[0])}–${fmtH(nextW[1])}` : `tomorrow, ${fmtH(8)}–${fmtH(10)}`;
+  const techs = now.h >= 7 && now.h < 20 ? 2 + ((now.h * 7) % 3) : 1;
+  $('#techNow').textContent = `${techs} tech${techs > 1 ? 's' : ''}`;
+
+  /* ---------- thermostat (drives the 3D unit and the hero tint) ---------- */
+  const tR = $('#tRange'), hero = $('#hero');
+  const INSIDE = 94;
+  window.__ac = { set: 72, load: .9 };
+  function setTemp(v) {
+    v = Math.max(62, Math.min(86, v)); tR.value = v;
+    $('#setT').innerHTML = `${v}<small>°F</small>`;
+    const load = Math.max(0, Math.min(1, (INSIDE - v) / 26)); // how hard the AC works
+    window.__ac = { set: v, load };
+    $('#dial').style.setProperty('--fill', (86 - v) / 24);
+    hero.style.setProperty('--mix', (load * 1.15).toFixed(3));
+    $('#mode').textContent = load > .75 ? 'cooling hard' : load > .45 ? 'cooling' : load > .2 ? 'cooling gently' : 'fan only';
+  }
+  tR.addEventListener('input', () => setTemp(+tR.value));
+  $('#tUp').addEventListener('click', () => setTemp(+tR.value + 1));
+  $('#tDown').addEventListener('click', () => setTemp(+tR.value - 1));
+  setTemp(72);
+
+  /* ---------- troubleshooter ---------- */
+  const SYM = [
+    { id: 'warm', i: '🌡️', t: 'Blowing warm air', u: 'hi', causes: ['Tripped breaker', 'Dirty or frozen coil', 'Low refrigerant', 'Bad capacitor'], checks: ['Thermostat is set to COOL, not HEAT or FAN', 'Both breakers (inside panel + outside disconnect) are ON', 'Air filter is clean', 'Outside unit fan is spinning'] },
+    { id: 'off', i: '⏻', t: "Won't turn on", u: 'hi', causes: ['Thermostat batteries', 'Tripped breaker', 'Float switch (water)', 'Failed contactor'], checks: ['Replace thermostat batteries', 'Reset the breaker once (only once)', 'Check the drain pan for standing water', 'Wait 5 minutes, then try again'] },
+    { id: 'noise', i: '🔊', t: 'Making strange noises', u: 'md', causes: ['Loose fan blade', 'Failing motor bearing', 'Debris in outside unit', 'Contactor buzzing'], checks: ['Clear leaves and sticks from around the outside unit', 'Note when it happens: start, running or stopping', 'Turn it off if you hear grinding or screeching'] },
+    { id: 'leak', i: '💧', t: 'Water leaking inside', u: 'md', causes: ['Clogged condensate drain', 'Frozen evaporator coil', 'Cracked drain pan'], checks: ['Turn the system off to stop the leak', 'Check the filter (a dirty one freezes the coil)', 'Put a towel or pan under the unit'] },
+    { id: 'ice', i: '🧊', t: 'Ice on the lines', u: 'md', causes: ['Dirty filter', 'Low refrigerant', 'Blocked return vents'], checks: ['Switch to FAN only for 2 hours to melt the ice', 'Replace the air filter', 'Open all supply and return vents'] },
+    { id: 'bill', i: '💸', t: 'High electric bill', u: 'lo', causes: ['Old, low-efficiency system', 'Leaky ducts', 'Dirty coils', 'Thermostat settings'], checks: ['Set 78° when home, 85° when away', 'Close blinds on west windows in the afternoon', 'Try the savings calculator below'] }
+  ];
+  const UL = { hi: ['hi', 'Same-day priority'], md: ['md', 'Book within a few days'], lo: ['lo', 'Not urgent'] };
+  $('#symptoms').innerHTML = SYM.map((s, i) => `<button type="button" class="sym" data-s="${i}" aria-pressed="${i === 0}"><i aria-hidden="true">${s.i}</i>${s.t}</button>`).join('');
+  function showSym(i) {
+    const s = SYM[i];
+    $$('.sym').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+    $('#diag').innerHTML = `<div class="fadein"><p class="mono">Likely causes</p><h3>${s.t}</h3><div class="causes">${s.causes.map((c) => `<span>${c}</span>`).join('')}</div>
+      <p class="urg">Urgency <i class="${UL[s.u][0]}">${UL[s.u][1]}</i></p>
+      <p class="mono" style="margin-bottom:10px">Try these first</p>
+      <ul class="checks">${s.checks.map((c, k) => `<li><label><input type="checkbox">${c}</label></li>`).join('')}</ul>
+      <div class="acts"><a class="btn btn-heat" href="#book" data-svc="repair">Still broken? Book a repair</a>${s.id === 'bill' ? '<a class="btn btn-line" href="#savings">Open calculator</a>' : ''}</div>
+      <p class="fee">$89 diagnostic, waived if you go ahead with the repair.</p></div>`;
+    $$('#diag [data-svc]').forEach((a) => a.addEventListener('click', () => pickSvc(a.dataset.svc)));
+  }
+  $$('.sym').forEach((b) => b.addEventListener('click', () => showSym(+b.dataset.s)));
+  showSym(0);
+
+  /* ---------- savings calculator ---------- */
+  const SEER_OLD = { 8: 13, 10: 11.5, 13: 10, 16: 9 }; // older systems lose efficiency
+  const cs = { age: 13, seer: 17 };
+  let shownSave = 0;
+  function calc() {
+    const sqft = +$('#sqft').value, bill = +$('#bill').value;
+    $('#sqftV').textContent = sqft.toLocaleString('en-US') + ' sq ft'; $('#billV').textContent = `$${bill}/mo`;
+    $('#ageV').textContent = { 8: '< 8 yrs', 10: '8–12 yrs', 13: '12–15 yrs', 16: '15+ yrs' }[cs.age]; $('#seerV').textContent = 'SEER2 ' + cs.seer;
+    const coolShare = .6; // part of a Texas summer bill that's AC
+    const oldCost = bill * coolShare * 7; // April to October
+    const newCost = oldCost * (SEER_OLD[cs.age] / cs.seer);
+    const save = Math.max(0, oldCost - newCost) + (cs.age >= 13 ? 120 : 40); // + fewer repairs
+    const tons = Math.min(5, Math.max(1.5, Math.round(sqft / 550 * 2) / 2));
+    const price = 4200 + tons * 1100 + (cs.seer - 15) * 520;
+    const r = .0799 / 12, n = 120, mo = price * r / (1 - Math.pow(1 + r, -n));
+    $('#oldC').textContent = money(oldCost); $('#newC').textContent = money(newCost);
+    $('#barNew').style.width = (newCost / oldCost * 100).toFixed(1) + '%';
+    $('#tons').textContent = tons + ' ton'; $('#price').textContent = money(Math.round(price / 100) * 100);
+    $('#monthly').textContent = money(mo) + '/mo'; $('#payback').textContent = money(Math.round(save * 10 * 1.15 / 10) * 10);
+    const el = $('#saveY'), from = shownSave, to = Math.round(save); shownSave = to;
+    if (reduce) { el.textContent = money(to); return; }
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); el.textContent = money(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  ['#sqft', '#bill'].forEach((s) => $(s).addEventListener('input', calc));
+  $$('.segs').forEach((g) => g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cs[g.dataset.k] = +b.dataset.v; $$('button', g).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); calc(); }));
+  calc();
+
+  /* ---------- booking ---------- */
+  const SVCS = [
+    { id: 'emergency', t: 'Emergency: no cooling', fee: '$89, waived with repair', em: 1 },
+    { id: 'repair', t: 'AC repair', fee: '$89, waived with repair' },
+    { id: 'heat', t: 'Heating repair', fee: '$89, waived with repair' },
+    { id: 'tune', t: 'Tune-up', fee: '$99 (free for members)' },
+    { id: 'quote', t: 'New system quote', fee: 'Free' }
+  ];
+  const bk = { svc: 'repair', day: 0, win: null, zipOk: false, area: '' };
+  $('#svcOpts').innerHTML = SVCS.map((s) => `<button type="button" class="opt ${s.em ? 'em' : ''}" data-svc="${s.id}" aria-pressed="${s.id === bk.svc}">${s.t}</button>`).join('');
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return d; });
+  function drawDays() {
+    $('#days').innerHTML = days.map((d, i) => `<button type="button" class="opt" data-day="${i}" aria-pressed="${i === bk.day}" aria-label="${d.toDateString()}"><small>${i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${d.getDate()}</b></button>`).join('');
+    $$('#days .opt').forEach((b) => b.onclick = () => { bk.day = +b.dataset.day; bk.win = null; drawDays(); drawWins(); sum(); });
+  }
+  const busy = (d, w) => { let h = 0; for (const c of d.toDateString() + w) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 10) < 3; };
+  function drawWins() {
+    const d = days[bk.day], today = bk.day === 0, em = bk.svc === 'emergency';
+    $('#wins').innerHTML = (em ? [['asap', 'ASAP', 'next available tech']] : []).concat(WINS.map(([a, b]) => [`${a}`, `${fmtH(a)}–${fmtH(b)}`, ''])).map(([v, t, sub]) => {
+      const past = v !== 'asap' && today && +v <= now.h; const full = v !== 'asap' && !em && busy(d, v);
+      return `<button type="button" class="opt" data-win="${v}" aria-pressed="${bk.win === v}" ${past || full ? 'disabled' : ''}>${t}<small>${v === 'asap' ? sub : past ? 'passed' : full ? 'full' : 'open'}</small></button>`;
+    }).join('');
+    $$('#wins .opt').forEach((b) => b.onclick = () => { if (b.disabled) return; bk.win = b.dataset.win; $$('#wins .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); sum(); });
+  }
+  function pickSvc(id) { bk.svc = id; $$('#svcOpts .opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.svc === id))); bk.win = id === 'emergency' ? 'asap' : null; if (id === 'emergency') bk.day = 0; drawDays(); drawWins(); sum(); }
+  $$('#svcOpts .opt').forEach((b) => b.addEventListener('click', () => pickSvc(b.dataset.svc)));
+  $$('[data-svc]').forEach((a) => { if (a.closest('#svcOpts')) return; a.addEventListener('click', () => pickSvc(a.dataset.svc)); });
+  function sum() {
+    const s = SVCS.find((x) => x.id === bk.svc), d = days[bk.day];
+    $('#sSvc').textContent = s.t; $('#sFee').textContent = s.fee;
+    const w = bk.win === 'asap' ? 'ASAP, today' : bk.win ? `${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${fmtH(+bk.win)}–${fmtH(+bk.win + 2)}` : 'Pick a day & time';
+    $('#sWhen').textContent = w; $('#sWhere').textContent = bk.zipOk ? bk.area : 'Enter your ZIP';
+  }
+  drawDays(); drawWins(); sum();
+
+  /* ---------- service area ---------- */
+  const CITIES = [
+    ['Dallas', 380, 250, 75201, 75287, 90, 1], ['Richardson', 400, 168, 75080, 75083, 75, 1], ['Plano', 395, 110, 75023, 75094, 95, 1], ['Garland', 455, 190, 75040, 75049, 80, 1],
+    ['Mesquite', 470, 262, 75149, 75185, 85, 1], ['Irving', 290, 238, 75038, 75063, 80, 1], ['Carrollton', 330, 140, 75006, 75011, 85, 1], ['Frisco', 360, 60, 75033, 75036, 120, 1],
+    ['Grand Prairie', 260, 300, 75050, 75054, 100, 1], ['Arlington', 205, 300, 76001, 76019, 120, 0], ['Fort Worth', 110, 260, 76101, 76199, 150, 0], ['McKinney', 470, 60, 75069, 75072, 130, 0]
+  ];
+  $('#dots').innerHTML = CITIES.map(([n, x, y, , , , ok], i) => `<g class="dot" data-i="${i}"><circle cx="${x}" cy="${y}" r="8" fill="${ok ? '#0A1A2B' : '#fff'}" stroke="#0A1A2B" stroke-width="3"/><text x="${x + (x > 480 ? -12 : 12)}" y="${y + 4}" text-anchor="${x > 480 ? 'end' : 'start'}">${n}</text></g>`).join('');
+  $('#cities').innerHTML = CITIES.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
+  const hi = (i, on) => $$(`#dots [data-i="${i}"], #cities [data-i="${i}"]`).forEach((e) => e.classList.toggle('hi', on));
+  function showCity(i) { const c = CITIES[i]; $$('.hi').forEach((e) => e.classList.remove('hi')); hi(i, true); $('#etaB').textContent = `~${c[5]} min`; $('#etaT').textContent = `Typical arrival in ${c[0]} today${c[6] ? ', no trip fee.' : ', $39 travel fee.'}`; }
+  $$('#cities button, #dots .dot').forEach((e) => { e.addEventListener('click', () => showCity(+e.dataset.i)); e.addEventListener('mouseenter', () => hi(e.dataset.i, true)); e.addEventListener('mouseleave', () => { if (!e.classList.contains('hi') || true) hi(e.dataset.i, false); }); });
+  const zip = $('#zip');
+  zip.addEventListener('input', () => {
+    const z = zip.value.replace(/\D/g, ''); zip.value = z; const m = $('#zmsg');
+    if (z.length < 5) { m.textContent = ''; m.className = 'zmsg'; bk.zipOk = false; sum(); return; }
+    const c = CITIES.find(([, , , a, b]) => +z >= a && +z <= b);
+    if (c) { bk.zipOk = true; bk.area = `${c[0]}, ${z}`; m.className = 'zmsg ' + (c[6] ? 'ok' : 'far'); m.textContent = c[6] ? `✓ ${c[0]}: no trip fee, ~${c[5]} min` : `✓ ${c[0]}: $39 travel fee`; }
+    else if (/^75|^76/.test(z)) { bk.zipOk = true; bk.area = `DFW, ${z}`; m.className = 'zmsg far'; m.textContent = '✓ We cover this area, travel fee may apply'; }
+    else { bk.zipOk = false; m.className = 'zmsg no'; m.textContent = 'Sorry, outside our DFW service area'; }
+    sum();
+  });
+  $('#ph').addEventListener('input', (e) => e.target.setCustomValidity(e.target.value.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a 10-digit number'));
+  $('#bkForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!bk.win) { $('#wins').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); $('#wins').animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); return; }
+    if (!bk.zipOk) { zip.setCustomValidity('Enter a DFW ZIP code'); } else zip.setCustomValidity('');
+    if (!e.target.reportValidity()) return;
+    $('#okText').textContent = `Thanks, ${$('#nm').value.trim().split(' ')[0]}. ${$('#sSvc').textContent} · ${$('#sWhen').textContent} in ${bk.area}. We'll text ${(() => { const d = $('#ph').value.replace(/\D/g, '').slice(-10); return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`; })()} with your tech's name and photo.`;
+    $('#sumBody').hidden = true; $('#ok').classList.add('on');
+  });
+
+  /* ---------- FAQ + reveal ---------- */
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, o = !it.classList.contains('open');
+    $$('.qa.open').forEach((x) => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (o) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 0.07}s`; io.observe(el); });
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage'), canvas = document.getElementById('unit3d');
+let gl = false; try { gl = !!(document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl')); } catch (e) {}
+if (!gl) stage.classList.add('no3d'); else init();
+
+function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(32, 1.25, .1, 60);
+  cam.position.set(4.6, 3.6, 6.4); cam.lookAt(0, .95, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9bb3c6, 1.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(5, 8, 4); scene.add(sun);
+  const warm = new THREE.PointLight(0xff5a1f, 8, 10); warm.position.set(-3, 2, 2); scene.add(warm);
+
+  const root = new THREE.Group(); scene.add(root);
+  // concrete pad
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(3.3, .16, 3.3), new THREE.MeshStandardMaterial({ color: 0xc9d3dc, roughness: .95 }));
+  pad.position.y = .08; root.add(pad);
+
+  // body panels with louver texture
+  const lc = document.createElement('canvas'); lc.width = 512; lc.height = 512; const g = lc.getContext('2d');
+  g.fillStyle = '#d9e1e8'; g.fillRect(0, 0, 512, 512);
+  for (let y = 12; y < 512; y += 14) { g.fillStyle = '#9fb0bf'; g.fillRect(14, y, 484, 5); g.fillStyle = '#eef3f7'; g.fillRect(14, y + 5, 484, 2); }
+  const louver = new THREE.CanvasTexture(lc); louver.colorSpace = THREE.SRGBColorSpace; louver.anisotropy = 4;
+  const bodyMat = new THREE.MeshStandardMaterial({ map: louver, roughness: .55, metalness: .35 });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xe9eef2, roughness: .4, metalness: .3 });
+  const W = 2.5, Hb = 1.9;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(W, Hb, W), [bodyMat, bodyMat, capMat, capMat, bodyMat, bodyMat]);
+  body.position.y = .16 + Hb / 2; root.add(body);
+  // corner posts
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x0a1a2b, roughness: .5, metalness: .4 });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.14, Hb + .06, .14), postMat); p.position.set(x * (W / 2), .16 + Hb / 2, z * (W / 2)); root.add(p); });
+  // top cap ring + fan shroud
+  const topY = .16 + Hb;
+  const top = new THREE.Mesh(new THREE.BoxGeometry(W + .1, .12, W + .1), new THREE.MeshStandardMaterial({ color: 0x0a1a2b, roughness: .5, metalness: .3 }));
+  top.position.y = topY + .06; root.add(top);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, .14, 64, 1, true), new THREE.MeshStandardMaterial({ color: 0x1b2b3c, side: THREE.DoubleSide, roughness: .6 }));
+  hole.position.y = topY + .06; root.add(hole);
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(1.0, 64), new THREE.MeshStandardMaterial({ color: 0x0d1621 }));
+  inner.rotation.x = -Math.PI / 2; inner.position.y = topY - .1; root.add(inner);
+  // fan
+  const fan = new THREE.Group(); fan.position.y = topY - .02; root.add(fan);
+  const bladeShape = new THREE.Shape(); bladeShape.moveTo(0, 0); bladeShape.bezierCurveTo(.25, .15, .55, .35, .9, .28); bladeShape.bezierCurveTo(.95, .05, .7, -.12, .1, -.12); bladeShape.lineTo(0, 0);
+  const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: .02, bevelEnabled: false });
+  const bladeMat = new THREE.MeshStandardMaterial({ color: 0x2a3d50, roughness: .45, metalness: .5, side: THREE.DoubleSide });
+  for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(bladeGeo, bladeMat); b.rotation.x = -Math.PI / 2 + .25; const holder = new THREE.Group(); holder.rotation.y = i * Math.PI * 2 / 3; holder.add(b); fan.add(holder); }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(.16, .18, .12, 24), new THREE.MeshStandardMaterial({ color: 0xff5a1f, roughness: .4 })); fan.add(hub);
+  // grille rings + spokes
+  const wire = new THREE.MeshStandardMaterial({ color: 0x0a1a2b, roughness: .4, metalness: .6 });
+  [.3, .55, .8, 1.0].forEach((r) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 6, 64), wire); t.rotation.x = Math.PI / 2; t.position.y = topY + .13; root.add(t); });
+  for (let i = 0; i < 8; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(2.0, .02, .02), wire); s.rotation.y = i * Math.PI / 8; s.position.y = topY + .13; root.add(s); }
+  // service panel + label
+  const pc = document.createElement('canvas'); pc.width = 256; pc.height = 256; const pg = pc.getContext('2d');
+  pg.fillStyle = '#0a1a2b'; pg.fillRect(0, 0, 256, 256); pg.fillStyle = '#1fb6e8'; pg.font = 'bold 34px Sora, sans-serif'; pg.fillText('BLUE', 24, 70); pg.fillText('NORTHER', 24, 112);
+  pg.fillStyle = '#ff5a1f'; pg.fillRect(24, 130, 60, 8); pg.fillStyle = '#8ea6bc'; pg.font = '20px "IBM Plex Mono", monospace'; pg.fillText('BN-18 · 3 TON', 24, 182); pg.fillText('SEER2 17', 24, 214);
+  const panelTex = new THREE.CanvasTexture(pc); panelTex.colorSpace = THREE.SRGBColorSpace;
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshStandardMaterial({ map: panelTex, roughness: .5 }));
+  panel.position.set(W / 2 - .45, .16 + Hb - .6, W / 2 + .006); root.add(panel);
+  // copper lines to the house
+  const copper = new THREE.MeshStandardMaterial({ color: 0xc2763d, roughness: .3, metalness: .85 });
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-W / 2 - .02, .7, .5), new THREE.Vector3(-1.7, .7, .5), new THREE.Vector3(-1.95, .9, .5), new THREE.Vector3(-1.95, 1.8, .5)]);
+  const line1 = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, .06, 10), copper); root.add(line1);
+  const line2 = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, .035, 10), copper); line2.position.z = -.25; root.add(line2);
+  const ins = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, .09, 10), new THREE.MeshStandardMaterial({ color: 0x0a1a2b, roughness: .9 })); ins.position.z = .0; ins.scale.set(1, 1, 1); ins.visible = false; root.add(ins);
+
+  // air particles rising from the fan: warm (heat out) vs cool tint
+  const N = 160, pos = new Float32Array(N * 3), seed = new Float32Array(N);
+  for (let i = 0; i < N; i++) { seed[i] = Math.random(); }
+  const pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const sc = document.createElement('canvas'); sc.width = sc.height = 64; const s2 = sc.getContext('2d'); const grd = s2.createRadialGradient(32, 32, 0, 32, 32, 32); grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(1, 'rgba(255,255,255,0)'); s2.fillStyle = grd; s2.fillRect(0, 0, 64, 64);
+  const pmat = new THREE.PointsMaterial({ size: .16, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: .8, color: 0xffb08a });
+  const pts = new THREE.Points(pgeo, pmat); root.add(pts);
+  const hotC = new THREE.Color(0xff8a4c), coolC = new THREE.Color(0x9fe3fa);
+
+  // shadow blob
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.MeshBasicMaterial({ color: 0x0a1a2b, transparent: true, opacity: .12 }));
+  sh.rotation.x = -Math.PI / 2; sh.position.y = .001; scene.add(sh);
+
+  // drag to rotate
+  let rotY = -.35, vel = 0, drag = false, lx = 0;
+  canvas.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; rotY += dx * .01; vel = dx * .01; });
+  const up = () => { drag = false; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(canvas); resize();
+  let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
+
+  const clock = new THREE.Clock(); let spin = 0, fanSpeed = 0;
+  (function tick() {
+    requestAnimationFrame(tick); if (!visible) return;
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    const load = (window.__ac || { load: .8 }).load;
+    fanSpeed += ((reduce ? .5 : 3 + load * 22) - fanSpeed) * Math.min(1, dt * 2);
+    spin += fanSpeed * dt; fan.rotation.y = spin;
+    if (!drag) { vel *= .94; rotY += vel + (reduce ? 0 : dt * .12); }
+    root.rotation.y = rotY;
+    body.position.x = Math.sin(t * 60) * .002 * load; // a tiny hum
+    // particles
+    pmat.color.copy(hotC).lerp(coolC, Math.min(1, load * 1.1)); pmat.opacity = .25 + load * .6;
+    const rise = .6 + load * 2.4;
+    for (let i = 0; i < N; i++) {
+      const k = (seed[i] + t * rise * .18) % 1, a = seed[i] * 40 + t * .6, r = .2 + seed[i] * .75 + k * .5;
+      pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = topY + .15 + k * (1.6 + load * 1.4); pos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    pgeo.attributes.position.needsUpdate = true;
+    renderer.render(scene, cam);
+  })();
+}
+</script>
+</body>
+</html>
