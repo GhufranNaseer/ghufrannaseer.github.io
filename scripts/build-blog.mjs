@@ -164,7 +164,7 @@ function renderPageScript() {
                 window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
             }
 
-            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedTheme = localStorage.getItem('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.body.className = savedTheme + '-theme';
 
             document.querySelectorAll('.theme-toggle').forEach(function (btn) {
@@ -175,6 +175,17 @@ function renderPageScript() {
                     localStorage.setItem('theme', next);
                 });
             });
+
+            if (window.matchMedia) {
+                const mq = matchMedia('(prefers-color-scheme: dark)');
+                const followOsTheme = function (e) {
+                    if (!localStorage.getItem('theme')) {
+                        document.body.className = (e.matches ? 'dark' : 'light') + '-theme';
+                    }
+                };
+                if (mq.addEventListener) mq.addEventListener('change', followOsTheme);
+                else if (mq.addListener) mq.addListener(followOsTheme);
+            }
 
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
@@ -366,6 +377,7 @@ ${JSON.stringify(jsonLd, null, 4)}
     </script>
 </head>
 <body class="light-theme">
+    <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.body.className=t+'-theme';}catch(e){}})();</script>
 ${renderHeader(basePath)}
 
     <main class="blog-article-main">
@@ -573,6 +585,7 @@ ${JSON.stringify(jsonLd, null, 4)}
     </script>
 </head>
 <body class="light-theme">
+    <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.body.className=t+'-theme';}catch(e){}})();</script>
 ${renderHeader(basePath)}
 
     <main class="blog-archive-main">
@@ -639,6 +652,23 @@ ${renderPageScript()}
 `;
 }
 
+const STATIC_PAGES = [
+  { path: '/studio/', priority: '0.9', changefreq: 'monthly' },
+  { path: '/showcase/barber/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/brim/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/cleaning/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/coffee/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/dental/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/gym/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/hvac/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/kore/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/medspa/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/nails/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/quellume/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/spa/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/showcase/zeroknot/', priority: '0.6', changefreq: 'yearly' },
+];
+
 function buildSitemapXml(posts) {
   const latestDate = posts[0]?.publishedAt
     ? new Date(posts[0].publishedAt).toISOString().slice(0, 10)
@@ -656,6 +686,15 @@ function buildSitemapXml(posts) {
     })
     .join('\n');
 
+  const staticUrls = STATIC_PAGES
+    .map((page) => `    <url>
+        <loc>${escapeXml(`${SITE_URL}${page.path}`)}</loc>
+        <lastmod>${latestDate}</lastmod>
+        <changefreq>${page.changefreq}</changefreq>
+        <priority>${page.priority}</priority>
+    </url>`)
+    .join('\n');
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
@@ -670,6 +709,7 @@ function buildSitemapXml(posts) {
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
     </url>
+${staticUrls}
 ${postUrls}
 </urlset>
 `;
