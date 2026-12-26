@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Clara Cleaning Co. | House Cleaning in San Antonio, TX (demo by Muhammad Ghufran Naseer)</title>
+<meta name="description" content="Demo website for a San Antonio house cleaning company: before/after slider, instant sample quote, cleaning checklist, photo request form, service area map and English / Spanish.">
+<link rel="canonical" href="https://ghufrannaseer.github.io/cleaning">
+<meta name="theme-color" content="#10343A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310343A'/%3E%3Cpath d='M32 10l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='%23F4B23E'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghufrannaseer.github.io/cleaning">
+<meta property="og:title" content="Casa Clara Cleaning Co. | San Antonio house cleaning (demo)">
+<meta property="og:description" content="Before/after slider, instant sample quote, checklist, photo request form and English / Spanish. A demo website by Muhammad Ghufran Naseer.">
+<meta property="og:image" content="https://ghufrannaseer.github.io/assets/og/cleaning.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/assets/og/cleaning.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Casa Clara Cleaning Co. (demo)","url":"https://ghufrannaseer.github.io/cleaning","image":"https://ghufrannaseer.github.io/assets/og/cleaning.jpg","description":"Demo website for a house cleaning company in San Antonio, Texas, with a before/after slider, instant sample quote, cleaning checklist, photo request form, service area map and English / Spanish.","creator":{"@type":"Person","name":"Muhammad Ghufran Naseer","url":"https://ghufrannaseer.github.io"},"inLanguage":["en","es"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{background:#FBF6EC}
+:root{
+  --cream:#FBF6EC;--paper:#FFFDF8;--ink:#10343A;--ink-2:#2B4A4F;--muted:#5F7477;
+  --teal:#2F7D86;--teal-l:#D7EEEA;--gold:#F4B23E;--gold-l:#FFF1D3;--coral:#E4572E;--sage:#5E9C93;
+  --line:rgba(16,52,58,.12);--r:22px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;
+  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23FBF3E4'/%3E%3Cpath d='M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%232F7D86'/%3E%3Ccircle cx='20' cy='20' r='3.4' fill='%23F4B23E'/%3E%3Cpath d='M0 0h6v6H0zM34 0h6v6h-6zM0 34h6v6H0zM34 34h6v6h-6z' fill='%23E4572E'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16.5px;letter-spacing:-.01em;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #C98A1D}
+.btn-gold:hover{box-shadow:0 8px 0 #C98A1D}
+.btn-gold:active{transform:translateY(4px);box-shadow:0 2px 0 #C98A1D}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 6px 0 #061E22}
+.btn-ink:active{transform:translateY(4px);box-shadow:0 2px 0 #061E22}
+.btn-line{border:2px solid var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* top bar + header */
+.topbar{background:var(--ink);color:#DCEBE8;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar b{color:var(--gold);font-weight:600}
+.topbar .hide-s{display:inline}
+.header{position:sticky;top:0;z-index:40;background:rgba(251,246,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.header.on{border-color:var(--line)}
+.header .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink)}
+.logo i svg{width:22px;height:22px;animation:twinkle 3.2s ease-in-out infinite}
+.logo small{display:block;font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+.nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15.5px}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.nav a:hover::after{transform:scaleX(1)}
+.lang{display:flex;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:3px;font-weight:700;font-size:13.5px}
+.lang button{padding:6px 12px;border-radius:999px;transition:background .25s,color .25s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.header .btn{height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:46px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:var(--teal-l);padding:7px 14px;border-radius:999px}
+.hero h1{font-size:clamp(44px,6.2vw,80px);margin:20px 0 22px}
+.hero h1 .mark{position:relative;white-space:nowrap;display:inline-block}
+.hero h1 .mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.3em;background:var(--gold);border-radius:8px;z-index:-1;transform-origin:left;animation:wipe 1.1s .5s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .lead{font-size:19px;color:var(--muted);max-width:470px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 30px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:14.5px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px;color:var(--teal)}
+.stars{color:var(--gold);letter-spacing:2px}
+
+/* before/after */
+.ba{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:3/2;background:var(--paper);box-shadow:0 30px 60px -30px rgba(16,52,58,.45),0 0 0 8px var(--paper),0 0 0 9.5px var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .tag{position:absolute;top:16px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;z-index:3;pointer-events:none}
+.ba .tag.b{left:16px;background:rgba(16,52,58,.78);color:#fff}
+.ba .tag.a{right:16px;background:var(--gold);color:var(--ink)}
+.squeegee{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:4;pointer-events:none}
+.squeegee::before{content:"";position:absolute;top:0;bottom:0;left:-3px;width:6px;background:var(--ink);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.squeegee .grip{position:absolute;top:50%;left:0;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45),0 0 0 5px rgba(255,255,255,.85);transition:transform .2s}
+.ba:hover .grip,.ba.drag .grip{transform:scale(1.08)}
+.squeegee .grip svg{width:28px;height:28px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.ba .drops{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.drop{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:rgba(255,255,255,.85);opacity:0;animation:dropfall .9s ease-in forwards}
+@keyframes dropfall{0%{opacity:.9;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(60px) scale(.5)}}
+.sparkle{position:absolute;width:22px;height:22px;pointer-events:none;z-index:2;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.ba-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.ba-hint svg{width:22px;height:22px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+/* bubbles */
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(215,238,234,.5) 40%,rgba(47,125,134,.15) 70%,rgba(47,125,134,.05));border:1px solid rgba(47,125,134,.18);animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(24px,-55vh)}100%{transform:translate(-10px,-110vh)}}
+.pop{position:fixed;border-radius:50%;pointer-events:none;z-index:90;border:2px solid rgba(47,125,134,.5);background:radial-gradient(circle at 30% 30%,#fff,rgba(215,238,234,.4));animation:popup .9s ease-out forwards}
+@keyframes popup{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+
+/* tile band */
+.band{height:22px;background:var(--tile);background-size:22px 22px;opacity:.95}
+
+/* sections */
+section{position:relative}
+.sec{padding:110px 0}
+.head{max-width:680px;margin-bottom:54px}
+.head.c{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.head.c .kicker{justify-content:center}
+.kicker::before{content:"";width:22px;height:3px;border-radius:3px;background:currentColor}
+.head h2{font-size:clamp(34px,4.4vw,56px)}
+.head p{margin-top:16px;font-size:18.5px;color:var(--muted)}
+/* squeegee wipe reveal on headings */
+.wipe{position:relative;display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.wipe::after{content:"";position:absolute;top:-6%;bottom:-6%;width:8px;border-radius:6px;background:var(--gold);left:0;opacity:0}
+.wipe.in::after{animation:blade 1s cubic-bezier(.7,0,.2,1)}
+@keyframes blade{0%{left:0;opacity:1}90%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* quick quote */
+.quote{background:var(--ink);color:#fff;border-radius:0}
+.quote .kicker{color:var(--gold)}
+.quote .head p{color:#A9C3C1}
+.qbox{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:stretch}
+.qform{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:34px;display:grid;gap:28px}
+.qrow label.lab,.qrow .lab{display:block;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#A9C3C1;margin-bottom:12px}
+.stepper{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border-radius:999px;padding:5px}
+.stepper button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);font-size:24px;font-weight:700;color:#fff;transition:background .2s,transform .15s}
+.stepper button:hover{background:var(--gold);color:var(--ink)}
+.stepper button:active{transform:scale(.9)}
+.stepper output{min-width:96px;text-align:center;font-family:var(--display);font-weight:800;font-size:28px}
+.steppers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.06);border-radius:18px;padding:6px}
+.seg button{border-radius:14px;padding:14px 10px;font-weight:700;font-size:15px;line-height:1.2;color:#DCEBE8;transition:background .25s,color .25s}
+.seg button small{display:block;font-weight:500;font-size:12.5px;opacity:.75;margin-top:3px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:#fff;color:var(--ink);border-color:#fff}
+.chip:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.chip em{font-style:normal;opacity:.65;font-weight:500}
+.freq{display:flex;flex-wrap:wrap;gap:10px}
+.qres{position:relative;background:var(--gold-l);color:var(--ink);border-radius:28px;padding:34px;display:flex;flex-direction:column;overflow:hidden}
+.qres::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--tile);background-size:16px 16px}
+.qres .lbl{font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(64px,7vw,92px);line-height:1;letter-spacing:-.04em;margin:10px 0 4px}
+.price sup{font-size:.42em;vertical-align:.95em;margin-right:2px}
+.per{font-weight:600;color:var(--muted)}
+.qlist{list-style:none;margin:24px 0;padding:18px 0 0;border-top:2px dashed rgba(16,52,58,.18);display:grid;gap:10px;font-size:15.5px}
+.qlist li{display:flex;justify-content:space-between;gap:12px}
+.qlist b{font-weight:700}
+.qres .fine{font-size:13.5px;color:var(--muted);margin-top:auto;padding-top:18px}
+.qres .btn{margin-top:18px}
+.save{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:middle;opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s}
+.save.on{opacity:1;transform:none}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.svc article{grid-column:span 2;position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .35s,box-shadow .35s,border-color .35s;overflow:hidden}
+.svc article:nth-child(4),.svc article:nth-child(5){grid-column:span 3}
+.svc article:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(16,52,58,.35);border-color:transparent}
+.svc article::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--teal-l);transform:scale(0);transition:transform .5s;z-index:0}
+.svc article:hover::after{transform:scale(1)}
+.svc article>*{position:relative;z-index:1}
+.ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px}
+.ico svg{width:30px;height:30px}
+.ico.t{background:var(--teal-l);color:var(--teal)}.ico.g{background:var(--gold-l);color:#B9761A}.ico.c{background:#FDE3DA;color:var(--coral)}
+.svc h3{font-size:25px;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:16px}
+.svc .from{display:flex;align-items:baseline;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line);font-weight:700}
+.svc .from span{font-family:var(--display);font-size:24px}
+.svc .from a{font-size:14.5px;color:var(--teal);display:flex;align-items:center;gap:6px}
+.svc .from a::after{content:"→";transition:transform .25s}
+.svc .from a:hover::after{transform:translateX(4px)}
+
+/* checklist */
+.check{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tabs button{display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.tabs button svg{width:20px;height:20px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.matrix{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.matrix table{width:100%;border-collapse:collapse;font-size:16px}
+.matrix th,.matrix td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.matrix tr:last-child td{border-bottom:0}
+.matrix thead th{background:var(--cream);font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.01em}
+.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:center;width:16%}
+.matrix tbody tr{transition:background .2s}
+.matrix tbody tr:hover{background:var(--cream)}
+.tick{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal-l);color:var(--teal)}
+.tick svg{width:18px;height:18px}
+.tick path{stroke-dasharray:24;stroke-dashoffset:24}
+.matrix.in .tick path{animation:draw .5s ease forwards;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dash{color:#B6C2C3;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14.5px;color:var(--muted)}
+
+/* request form */
+.req .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.req .side{position:sticky;top:120px}
+.steps3{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;counter-reset:s}
+.steps3 li{display:flex;gap:16px;align-items:flex-start;counter-increment:s}
+.steps3 li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:19px}
+.steps3 b{display:block;font-size:17px}
+.steps3 span{color:var(--muted);font-size:15.5px}
+form.card{background:var(--paper);border:1.5px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 30px 60px -40px rgba(16,52,58,.35)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label,.field .lab{font-weight:700;font-size:14.5px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid rgba(16,52,58,.2);background:#fff;border-radius:14px;padding:13px 15px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-l)}
+.field .hint{font-size:13.5px;color:var(--muted)}
+.drop-zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed rgba(47,125,134,.45);border-radius:18px;padding:26px;background:var(--teal-l);transition:background .2s,border-color .2s;cursor:pointer}
+.drop-zone.over{background:#C4E6E0;border-color:var(--teal)}
+.drop-zone svg{width:34px;height:34px;color:var(--teal)}
+.drop-zone b{font-size:16px}
+.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs figure{position:relative;margin:0;width:78px;height:78px;border-radius:14px;overflow:hidden;box-shadow:0 6px 14px -8px rgba(0,0,0,.4);animation:popin .35s ease}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(16,52,58,.8);color:#fff;font-size:14px;line-height:22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-block;border:1.5px solid rgba(16,52,58,.2);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.pills input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}
+.form-foot p{font-size:13.5px;color:var(--muted);max-width:300px}
+.done{display:none;text-align:center;padding:30px 10px}
+.done.on{display:block;animation:popin .5s ease}
+.done .big{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.done .big svg{width:44px;height:44px}
+.done h3{font-size:32px;margin-bottom:10px}
+.done p{color:var(--muted)}
+.done .demo{margin-top:16px;font-size:14px;background:var(--cream);border-radius:14px;padding:12px 16px;display:inline-block}
+
+/* reviews */
+.reviews{overflow:hidden}
+.reviews .head{display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:30px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:14px 20px}
+.score b{font-family:var(--display);font-size:40px;line-height:1}
+.score small{display:block;font-size:13px;color:var(--muted)}
+.rtrack{display:flex;gap:22px;width:max-content;animation:slide 60s linear infinite;padding:6px 0 10px}
+.reviews:hover .rtrack{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rcard{width:360px;flex:none;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:26px}
+.rcard:nth-child(3n+2){background:var(--teal-l);border-color:transparent}
+.rcard:nth-child(3n){background:var(--gold-l);border-color:transparent}
+.rcard p{font-size:16.5px;margin:12px 0 20px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff}
+.who b{display:block;font-size:16px}
+.who small{color:var(--muted);font-size:13.5px}
+.rnote{text-align:center;font-size:13.5px;color:var(--muted);margin-top:18px}
+
+/* area */
+.area .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.map{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:30px;padding:16px;box-shadow:0 30px 60px -40px rgba(16,52,58,.35)}
+.map svg{width:100%;height:auto}
+.map .ring{fill:none;stroke-linecap:round}
+.map .dot{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.map .dot:hover,.map .dot.hi{transform:scale(1.25)}
+.map text{font-family:var(--body);font-weight:700;font-size:13px;fill:var(--ink);pointer-events:none}
+.map .pulse{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.zip{display:flex;gap:10px;margin:28px 0 12px;max-width:430px}
+.zip input{flex:1;min-width:0;border:1.5px solid rgba(16,52,58,.2);border-radius:999px;padding:0 20px;height:54px;font-size:17px;background:#fff}
+.zip input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-l)}
+.zres{min-height:28px;font-weight:600}
+.zres.ok{color:var(--teal)}.zres.far{color:#B9761A}.zres.no{color:var(--coral)}
+.hoods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hoods button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.hoods button:hover,.hoods button.hi{background:var(--ink);color:#fff}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq .side{position:sticky;top:120px}
+.faq .side .btn{margin-top:28px}
+.qa{border-bottom:1.5px solid var(--line)}
+.qa button{width:100%;display:flex;align-items:center;gap:18px;padding:24px 0;text-align:left;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
+.qa button .q-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal);transition:background .3s,color .3s}
+.qa button .q-ico svg{width:22px;height:22px}
+.qa button .pm{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);position:relative;transition:transform .35s,background .3s}
+.qa button .pm::before,.qa button .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.qa button .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+.qa.open button .pm{background:var(--ink);color:#fff;transform:rotate(180deg)}
+.qa.open button .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa.open button .q-ico{background:var(--gold);color:var(--ink)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 0 24px 62px;color:var(--muted);font-size:17px}
+
+/* final cta + footer */
+.final{padding:0 0 110px}
+.final .box{position:relative;background:var(--gold);border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;overflow:hidden}
+.final .box::before{content:"";position:absolute;inset:0;background:var(--tile);background-size:44px 44px;opacity:.08}
+.final .box>*{position:relative}
+.final h2{font-size:clamp(36px,4.6vw,60px)}
+.final p{font-size:18.5px;margin-top:14px;max-width:520px}
+.final .acts{display:flex;flex-direction:column;gap:14px}
+.final .acts .btn{height:62px;font-size:18px}
+.final .tel{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;text-align:center}
+footer{background:var(--ink);color:#BFD3D1;padding:60px 0 120px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff}
+footer .logo i{background:rgba(255,255,255,.08)}
+footer .logo small{color:#8FAFAC}
+footer h4{color:#fff;font-size:15px;margin:0 0 14px;letter-spacing:.04em}
+footer a{display:block;padding:4px 0}
+footer a:hover{color:var(--gold)}
+footer .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .note a{display:inline;color:var(--gold)}
+
+/* mobile action bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;border-radius:22px;background:rgba(16,52,58,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.on{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;border-radius:16px;color:#fff;font-weight:700;font-size:13px;background:rgba(255,255,255,.08)}
+.mbar a svg{width:20px;height:20px}
+.mbar a.q{background:var(--gold);color:var(--ink);flex-direction:row;gap:8px;font-size:15.5px}
+
+@media (max-width:1060px){
+  .nav{display:none}
+  .header .wrap{gap:14px}
+  .lang{margin-left:auto}
+  .hero .wrap,.qbox,.req .wrap,.area .wrap,.faq .wrap,.final .box{grid-template-columns:minmax(0,1fr)}
+  .area .wrap>*,.hero .wrap>*{min-width:0}
+  .req .side,.faq .side{position:static}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc article,.svc article:nth-child(4),.svc article:nth-child(5){grid-column:span 1}
+  .svc article:nth-child(5){grid-column:1/-1}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .topbar .hide-s{display:none}
+  .header .wrap{height:64px}
+  .header .btn{display:none}
+  .logo{font-size:19px}.logo i{width:34px;height:34px}
+  .hero{padding:28px 0 50px}
+  .hero .lead{font-size:17px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .ba{border-radius:22px}
+  .squeegee .grip{width:50px;height:50px;margin:-25px 0 0 -25px}
+  .sec{padding:76px 0}
+  .head{margin-bottom:36px}
+  .qform,.qres,form.card{padding:24px 20px;border-radius:24px}
+  .steppers{grid-template-columns:1fr}
+  .stepper{width:100%;justify-content:space-between}
+  .seg button{padding:12px 6px;font-size:14px}
+  .svc{grid-template-columns:1fr}
+  .svc article:nth-child(5){grid-column:auto}
+  .matrix{overflow-x:auto}
+  .matrix table{min-width:520px;font-size:15px}
+  .matrix th,.matrix td{padding:12px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .rcard{width:290px}
+  .qa button{font-size:18px;gap:14px}
+  .qa button .q-ico{width:38px;height:38px}
+  .qa .ans p{padding-left:0}
+  .final .box{padding:40px 24px;border-radius:28px}
+  footer .wrap{grid-template-columns:1fr}
+  .mbar{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.wipe{clip-path:none}
+  .rtrack{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E9D6"/><stop offset="1" stop-color="#EFDCC2"/></linearGradient>
+    <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7A56D"/><stop offset="1" stop-color="#C38B52"/></linearGradient>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0E8"/><stop offset=".7" stop-color="#CFEFF4"/><stop offset="1" stop-color="#F8E7C2"/></linearGradient>
+    <linearGradient id="g-sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9C93"/><stop offset="1" stop-color="#4A857D"/></linearGradient>
+    <linearGradient id="g-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A57"/><stop offset="1" stop-color="#A86C3E"/></linearGradient>
+    <linearGradient id="g-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="g-sunpool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".75"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-grime" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6B4A22" stop-opacity=".35"/><stop offset="1" stop-color="#6B4A22" stop-opacity="0"/></radialGradient>
+    <pattern id="p-tile" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#FBF3E4"/>
+      <path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16Z" fill="#2F7D86"/>
+      <circle cx="20" cy="20" r="3.4" fill="#F4B23E"/>
+      <path d="M0 0h6v6H0zM34 0h6v6h-6zM0 34h6v6H0zM34 34h6v6h-6z" fill="#E4572E"/>
+    </pattern>
+
+    <symbol id="room" viewBox="0 0 1200 800">
+      <!-- wall + floor -->
+      <rect width="1200" height="560" fill="url(#g-wall)"/>
+      <rect y="540" width="1200" height="22" fill="url(#p-tile)"/>
+      <rect y="560" width="1200" height="240" fill="url(#g-floor)"/>
+      <g stroke="#B57E47" stroke-width="2" opacity=".55">
+        <path d="M0 602H1200M0 650H1200M0 706H1200M0 768H1200"/>
+        <path d="M140 560v42M520 560v42M910 560v42M300 602v48M760 602v48M1100 602v48M80 650v56M460 650v56M860 650v56M240 706v62M640 706v62M1040 706v62"/>
+      </g>
+      <!-- window -->
+      <g>
+        <rect x="770" y="80" width="330" height="330" rx="10" fill="#FFFDF8"/>
+        <rect x="786" y="96" width="298" height="298" rx="4" fill="url(#g-sky)"/>
+        <circle cx="1010" cy="170" r="34" fill="#FFD66B"/>
+        <path d="M786 330 Q870 290 950 318 T1084 300 V394 H786Z" fill="#A9C98E"/>
+        <path d="M786 360 Q900 330 1000 352 T1084 346 V394 H786Z" fill="#8DB574"/>
+        <g fill="#5E8F55"><rect x="850" y="282" width="16" height="70" rx="8"/><rect x="832" y="300" width="12" height="30" rx="6"/><rect x="868" y="292" width="12" height="34" rx="6"/></g>
+        <rect x="929" y="96" width="12" height="298" fill="#FFFDF8"/>
+        <rect x="786" y="239" width="298" height="12" fill="#FFFDF8"/>
+        <rect x="756" y="404" width="358" height="16" rx="6" fill="#FFFDF8"/>
+        <rect x="756" y="418" width="358" height="6" fill="#E5D2B6"/>
+      </g>
+      <!-- sunlight on floor -->
+      <ellipse cx="900" cy="640" rx="260" ry="60" fill="url(#g-sunpool)"/>
+      <!-- art -->
+      <g>
+        <rect x="190" y="110" width="190" height="150" rx="6" fill="#2B4A4F"/>
+        <rect x="202" y="122" width="166" height="126" fill="#F7E2C4"/>
+        <circle cx="285" cy="196" r="40" fill="#E4572E"/>
+        <rect x="202" y="196" width="166" height="52" fill="#F4B23E" opacity=".9"/>
+        <path d="M202 230 Q250 214 290 228 T368 222 V248 H202Z" fill="#2F7D86"/>
+        <rect x="408" y="136" width="96" height="124" rx="6" fill="#2B4A4F"/>
+        <rect x="418" y="146" width="76" height="104" fill="url(#p-tile)"/>
+      </g>
+      <!-- shelf -->
+      <g>
+        <rect x="560" y="250" width="160" height="10" rx="3" fill="#A86C3E"/>
+        <rect x="574" y="196" width="14" height="54" fill="#E4572E"/><rect x="590" y="204" width="12" height="46" fill="#2F7D86"/><rect x="604" y="190" width="16" height="60" fill="#F4B23E"/>
+        <path d="M668 250 h36 l-5 -28 h-26z" fill="#D9774E"/>
+        <path d="M686 222 c-10 -20 -22 -22 -26 -30 c12 0 22 8 26 22 c2 -16 12 -26 24 -28 c-4 10 -14 18 -24 36z" fill="#5E9C6C"/>
+      </g>
+      <!-- floor lamp -->
+      <g>
+        <rect x="88" y="300" width="6" height="300" fill="#2B4A4F"/>
+        <ellipse cx="91" cy="604" rx="34" ry="8" fill="#2B4A4F"/>
+        <path d="M50 300 h82 l-14 -70 h-54z" fill="#F4B23E"/>
+      </g>
+      <!-- sofa -->
+      <g>
+        <ellipse cx="400" cy="560" rx="300" ry="18" fill="#000" opacity=".12"/>
+        <rect x="150" y="330" width="500" height="130" rx="34" fill="url(#g-sofa)"/>
+        <rect x="170" y="430" width="460" height="92" rx="22" fill="#6FAAA0"/>
+        <path d="M398 436 v80" stroke="#5E9C93" stroke-width="3"/>
+        <rect x="120" y="392" width="76" height="150" rx="30" fill="#4A857D"/>
+        <rect x="604" y="392" width="76" height="150" rx="30" fill="#4A857D"/>
+        <rect x="160" y="540" width="14" height="22" rx="4" fill="#3A2A1A"/><rect x="626" y="540" width="14" height="22" rx="4" fill="#3A2A1A"/>
+      </g>
+      <!-- rug -->
+      <ellipse cx="560" cy="700" rx="420" ry="70" fill="#F3E6CF"/>
+      <ellipse cx="560" cy="700" rx="380" ry="56" fill="none" stroke="#E4572E" stroke-width="5" stroke-dasharray="18 12" opacity=".7"/>
+      <ellipse cx="560" cy="700" rx="330" ry="42" fill="none" stroke="#2F7D86" stroke-width="4" opacity=".55"/>
+      <!-- coffee table -->
+      <g>
+        <ellipse cx="560" cy="696" rx="150" ry="18" fill="#000" opacity=".12"/>
+        <rect x="455" y="628" width="12" height="64" rx="4" fill="#8A5530"/><rect x="653" y="628" width="12" height="64" rx="4" fill="#8A5530"/><rect x="552" y="636" width="12" height="62" rx="4" fill="#7A4826"/>
+        <ellipse cx="560" cy="630" rx="160" ry="30" fill="url(#g-table)"/>
+        <ellipse cx="560" cy="624" rx="160" ry="30" fill="#D49866"/>
+      </g>
+      <!-- plant -->
+      <g>
+        <path d="M1032 600 h96 l-12 92 h-72z" fill="#E4572E"/>
+        <rect x="1028" y="592" width="104" height="16" rx="5" fill="#C9472A"/>
+        <rect x="1076" y="430" width="6" height="166" fill="#4E6B3A"/>
+        <g fill="#5E9C6C">
+          <ellipse cx="1050" cy="470" rx="34" ry="22" transform="rotate(-25 1050 470)"/>
+          <ellipse cx="1112" cy="450" rx="36" ry="22" transform="rotate(22 1112 450)"/>
+          <ellipse cx="1046" cy="530" rx="36" ry="22" transform="rotate(-18 1046 530)"/>
+          <ellipse cx="1116" cy="512" rx="34" ry="21" transform="rotate(20 1116 512)"/>
+          <ellipse cx="1080" cy="410" rx="30" ry="20" transform="rotate(-6 1080 410)"/>
+        </g>
+        <g fill="#4F8A5D"><ellipse cx="1060" cy="570" rx="28" ry="17" transform="rotate(-12 1060 570)"/><ellipse cx="1104" cy="560" rx="28" ry="17" transform="rotate(14 1104 560)"/></g>
+      </g>
+    </symbol>
+
+    <symbol id="mess" viewBox="0 0 1200 800">
+      <!-- grime + dull light -->
+      <rect width="1200" height="800" fill="#5B4022" opacity=".16"/>
+      <ellipse cx="300" cy="700" rx="160" ry="40" fill="url(#g-grime)"/>
+      <ellipse cx="960" cy="760" rx="140" ry="30" fill="url(#g-grime)"/>
+      <ellipse cx="760" cy="620" rx="70" ry="14" fill="#6B4A22" opacity=".25"/>
+      <!-- dirty window -->
+      <g fill="#7A5A30" opacity=".28"><ellipse cx="850" cy="160" rx="50" ry="30"/><ellipse cx="1020" cy="300" rx="60" ry="34"/><ellipse cx="900" cy="330" rx="40" ry="22"/></g>
+      <!-- cobweb -->
+      <g stroke="#fff" stroke-width="1.6" opacity=".7" fill="none"><path d="M0 0 L120 90 M0 0 L60 120 M0 0 L140 30 M28 22 Q46 40 22 50 M56 44 Q90 70 44 96 M84 66 Q126 76 104 18"/></g>
+      <!-- crooked frame shadow -->
+      <!-- clothes heap on sofa -->
+      <path d="M210 430 q40 -50 110 -30 q60 18 90 -4 q30 40 -10 70 q-80 30 -190 10z" fill="#C84B3A"/>
+      <path d="M260 428 q30 -20 70 -6" stroke="#9E3426" stroke-width="5" fill="none"/>
+      <path d="M430 420 q60 -26 120 6 q20 30 -16 56 q-60 18 -110 -6z" fill="#3F6FB0"/>
+      <path d="M520 430 l60 -10 l20 40 l-50 24z" fill="#F0D8A8"/>
+      <path d="M150 470 q20 60 -30 90 l40 10 q20 -40 10 -90z" fill="#7C5BA6"/>
+      <!-- cushions on the floor -->
+      <rect x="250" y="600" width="96" height="70" rx="22" fill="#E07A4F" transform="rotate(-24 298 635)"/>
+      <rect x="720" y="700" width="90" height="64" rx="20" fill="#F4B23E" transform="rotate(18 765 732)"/>
+      <!-- pizza box + mugs on table -->
+      <g transform="rotate(-6 520 612)">
+        <rect x="460" y="596" width="120" height="34" rx="3" fill="#E8C793"/>
+        <path d="M466 596 l54 -60 l60 60z" fill="#D9B279"/>
+        <path d="M480 604 h86 l-43 20z" fill="#F2B24C"/><circle cx="510" cy="610" r="5" fill="#C0392B"/><circle cx="540" cy="612" r="5" fill="#C0392B"/>
+      </g>
+      <g><rect x="606" y="592" width="26" height="30" rx="5" fill="#fff"/><path d="M632 600 q12 2 0 14" stroke="#fff" stroke-width="5" fill="none"/><ellipse cx="619" cy="594" rx="13" ry="4" fill="#6B3E1E"/></g>
+      <g><rect x="650" y="604" width="22" height="28" rx="4" fill="#2F7D86"/><rect x="420" y="608" width="18" height="30" rx="3" fill="#C0392B"/></g>
+      <path d="M640 640 q30 10 60 2" stroke="#6B3E1E" stroke-width="6" opacity=".5" fill="none"/>
+      <!-- papers + toys + shoes on floor -->
+      <rect x="840" y="660" width="70" height="50" fill="#fff" transform="rotate(14 875 685)"/>
+      <rect x="870" y="676" width="70" height="50" fill="#F4F4F4" transform="rotate(-10 905 700)"/>
+      <rect x="380" y="740" width="26" height="26" rx="4" fill="#E4572E"/><rect x="410" y="750" width="26" height="26" rx="4" fill="#3F6FB0"/><rect x="396" y="724" width="26" height="26" rx="4" fill="#F4B23E"/>
+      <path d="M140 720 q10 -30 50 -24 l40 16 q10 14 -6 20 h-80z" fill="#2B2B2B"/><path d="M150 736 h80" stroke="#fff" stroke-width="5"/>
+      <path d="M600 760 q-20 -30 10 -40 q20 30 40 30 q10 16 -14 18z" fill="#fff"/>
+      <!-- dust bunnies + crumbs + fallen leaves -->
+      <g fill="#9A8C7A" opacity=".75"><circle cx="980" cy="700" r="12"/><circle cx="992" cy="694" r="8"/><circle cx="60" cy="660" r="10"/><circle cx="70" cy="666" r="7"/><circle cx="700" cy="780" r="9"/></g>
+      <g fill="#8A5A2B"><circle cx="560" cy="664" r="3"/><circle cx="582" cy="672" r="2.5"/><circle cx="530" cy="676" r="2.5"/><circle cx="610" cy="684" r="3"/><circle cx="500" cy="660" r="2"/></g>
+      <g fill="#A3A35A"><ellipse cx="1010" cy="690" rx="16" ry="7" transform="rotate(30 1010 690)"/><ellipse cx="1150" cy="720" rx="15" ry="7" transform="rotate(-20 1150 720)"/></g>
+    </symbol>
+
+    <symbol id="tidy" viewBox="0 0 1200 800">
+      <!-- neat cushions -->
+      <rect x="196" y="378" width="104" height="74" rx="24" fill="#E07A4F" transform="rotate(-6 248 415)"/>
+      <rect x="296" y="384" width="96" height="70" rx="22" fill="#F4B23E" transform="rotate(4 344 419)"/>
+      <rect x="512" y="380" width="100" height="72" rx="24" fill="#E07A4F" transform="rotate(7 562 416)"/>
+      <!-- folded throw on the arm -->
+      <path d="M604 400 h72 v34 h-72z" fill="#FBF3E4"/><path d="M604 412 h72" stroke="#E4572E" stroke-width="4"/><path d="M604 424 h72" stroke="#2F7D86" stroke-width="3"/>
+      <!-- vase + flowers -->
+      <path d="M544 620 q-8 -32 16 -40 q24 8 16 40z" fill="#2F7D86"/>
+      <g stroke="#4E7B45" stroke-width="3"><path d="M560 584 l-14 -40 M560 584 l2 -50 M560 584 l16 -38"/></g>
+      <g fill="#F4B23E"><circle cx="545" cy="540" r="11"/><circle cx="562" cy="530" r="12"/><circle cx="578" cy="544" r="11"/></g>
+      <g fill="#E4572E"><circle cx="545" cy="540" r="4"/><circle cx="562" cy="530" r="4"/><circle cx="578" cy="544" r="4"/></g>
+      <!-- book + coaster -->
+      <rect x="470" y="604" width="54" height="12" rx="2" fill="#2B4A4F" transform="rotate(-4 497 610)"/>
+      <!-- floor + window shine -->
+      <path d="M60 600 L300 600 L240 790 L0 790Z" fill="url(#g-shine)" opacity=".5"/>
+      <path d="M720 600 L920 600 L860 790 L660 790Z" fill="url(#g-shine)" opacity=".45"/>
+      <path d="M846 104 l44 0 l-52 112 l-44 0z M906 104 l16 0 l-52 112 l-16 0z" fill="#fff" opacity=".55"/>
+      <path d="M1010 258 l36 0 l-48 104 l-36 0z" fill="#fff" opacity=".45"/>
+      <ellipse cx="560" cy="618" rx="120" ry="12" fill="#fff" opacity=".25"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 7.4 7.4l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-deep" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 5h-4z"/><path d="M7 8h10l1 13H6z"/><path d="M10 12v5M14 12v5"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></g></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V4h11v17M15 9h5v12"/><path stroke-linecap="round" d="M8 8h3M8 12h3M8 16h3M2 21h20"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></g></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16M8 6.5h1M8 14v3"/></g></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></g></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></g></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v6H3z"/><path stroke-linecap="round" d="M5 18v2M19 18v2"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></g></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.5" rx="2" ry="2.6"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c3 0 6 4 6 6.5 0 2-2 2.5-3 2-1.2-.6-2-.8-3-.8s-1.8.2-3 .8c-1 .5-3 0-3-2C6 15 9 11 12 11z"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-squeegee" viewBox="0 0 40 40"><g fill="none" stroke="#10343A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14h24"/><path d="M10 14v-3h20v3"/><path d="M20 14v16"/><path d="M14 24l-4 4M26 24l4 4"/></g></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></symbol>
+</svg>
+
+<div class="topbar"><div class="wrap">
+  <span><span class="hide-s" data-i18n="top1">Serving San Antonio &amp; nearby towns · </span><b data-i18n="top2">Se habla español</b></span>
+  <span data-i18n="top3">Mon–Sat · 7am–7pm</span>
+</div></div>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Casa Clara Cleaning Co. home"><i><svg aria-hidden="true" style="color:#F4B23E"><use href="#i-spark"/></svg></i><span>Casa Clara<small data-i18n="logoSub">Cleaning Co.</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#quote" data-i18n="nav1">Quick quote</a>
+      <a href="#services" data-i18n="nav2">Services</a>
+      <a href="#checklist" data-i18n="nav3">Checklist</a>
+      <a href="#area" data-i18n="nav4">Area</a>
+      <a href="#faq" data-i18n="nav5">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+    <a class="btn btn-ink" href="#book" data-i18n="navCta">Book a clean</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="wrap">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="eyebrow">House cleaning · San Antonio, TX</span></span>
+        <h1 data-i18n-html="h1">Come home to a <span class="mark">clean casa.</span></h1>
+        <p class="lead" data-i18n="lead">Friendly, background-checked cleaners for homes, rentals and offices across San Antonio. Get a price in 30 seconds, book in two minutes.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#quote"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="cta1">Get a quote</span></a>
+          <a class="btn btn-line" href="tel:+12105550147"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cta2">Call or text</span></a>
+        </div>
+        <div class="trust">
+          <span><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="trust1">4.9 from 380+ homes</span></span>
+          <span><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="trust2">Insured &amp; bonded</span></span>
+          <span><svg aria-hidden="true"><use href="#i-leaf"/></svg><span data-i18n="trust3">Eco-friendly supplies</span></span>
+        </div>
+      </div>
+      <div style="position:relative;z-index:1">
+        <div class="ba" id="ba" style="--x:62%">
+          <svg class="scene" viewBox="0 0 1200 800" role="img" aria-label="Living room before cleaning: clothes, pizza box and toys everywhere"><use href="#room"/><use href="#mess"/></svg>
+          <svg class="scene after" viewBox="0 0 1200 800" role="img" aria-label="The same living room after cleaning: tidy, shiny and bright"><use href="#room"/><use href="#tidy"/></svg>
+          <div class="drops" id="drops"></div>
+          <span class="tag b" data-i18n="before">Before</span>
+          <span class="tag a" data-i18n="after">After</span>
+          <div class="squeegee" aria-hidden="true"><span class="grip"><svg viewBox="0 0 24 24" style="color:#10343A"><use href="#i-arrows"/></svg></span></div>
+          <input type="range" id="baRange" min="0" max="100" value="62" aria-label="Drag to compare before and after cleaning">
+        </div>
+        <p class="ba-hint"><svg aria-hidden="true"><use href="#i-arrows"/></svg><span data-i18n="drag">Drag the squeegee to clean the room</span></p>
+      </div>
+    </div>
+  </section>
+  <div class="band" aria-hidden="true"></div>
+
+  <!-- QUICK QUOTE -->
+  <section class="sec quote" id="quote">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker" data-i18n="qKick">Quick quote</p>
+        <h2><span class="wipe" data-i18n="qH">See your price in seconds</span></h2>
+        <p data-i18n="qP">Pick your home size and the type of clean. No email, no waiting for a callback.</p>
+      </div>
+      <div class="qbox">
+        <div class="qform">
+          <div class="steppers">
+            <div class="qrow"><span class="lab" id="lbBed" data-i18n="bed">Bedrooms</span>
+              <div class="stepper" role="group" aria-labelledby="lbBed"><button type="button" data-step="bed" data-d="-1" aria-label="Fewer bedrooms">−</button><output id="oBed" aria-live="polite">2</output><button type="button" data-step="bed" data-d="1" aria-label="More bedrooms">+</button></div>
+            </div>
+            <div class="qrow"><span class="lab" id="lbBath" data-i18n="bath">Bathrooms</span>
+              <div class="stepper" role="group" aria-labelledby="lbBath"><button type="button" data-step="bath" data-d="-0.5" aria-label="Fewer bathrooms">−</button><output id="oBath" aria-live="polite">2</output><button type="button" data-step="bath" data-d="0.5" aria-label="More bathrooms">+</button></div>
+            </div>
+          </div>
+          <div class="qrow"><span class="lab" data-i18n="type">Type of clean</span>
+            <div class="seg" role="group" aria-label="Type of clean">
+              <button type="button" data-type="regular" aria-pressed="true"><span data-i18n="t1">Regular</span><small data-i18n="t1s">Keep it fresh</small></button>
+              <button type="button" data-type="deep" aria-pressed="false"><span data-i18n="t2">Deep</span><small data-i18n="t2s">Top to bottom</small></button>
+              <button type="button" data-type="move" aria-pressed="false"><span data-i18n="t3">Move in/out</span><small data-i18n="t3s">Empty home</small></button>
+            </div>
+          </div>
+          <div class="qrow" id="freqRow"><span class="lab" data-i18n="often">How often?</span>
+            <div class="seg" role="group" aria-label="How often" style="grid-template-columns:repeat(4,1fr)">
+              <button type="button" data-freq="0" aria-pressed="true"><span data-i18n="f0">Once</span></button>
+              <button type="button" data-freq="0.10" aria-pressed="false"><span data-i18n="f1">Monthly</span><small>−10%</small></button>
+              <button type="button" data-freq="0.15" aria-pressed="false"><span data-i18n="f2">Every 2 wks</span><small>−15%</small></button>
+              <button type="button" data-freq="0.20" aria-pressed="false"><span data-i18n="f3">Weekly</span><small>−20%</small></button>
+            </div>
+          </div>
+          <div class="qrow"><span class="lab" data-i18n="extras">Add extras</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" data-extra="35"><span data-i18n="x1">Inside fridge</span> <em>+$35</em></label>
+              <label class="chip"><input type="checkbox" data-extra="30"><span data-i18n="x2">Inside oven</span> <em>+$30</em></label>
+              <label class="chip"><input type="checkbox" data-extra="45"><span data-i18n="x3">Inside windows</span> <em>+$45</em></label>
+              <label class="chip"><input type="checkbox" data-extra="25"><span data-i18n="x4">Laundry &amp; fold</span> <em>+$25</em></label>
+              <label class="chip"><input type="checkbox" data-extra="20"><span data-i18n="x5">Pet hair</span> <em>+$20</em></label>
+            </div>
+          </div>
+        </div>
+        <div class="qres" aria-live="polite">
+          <p class="lbl" data-i18n="est">Sample price</p>
+          <p class="price"><sup>$</sup><span id="price">0</span></p>
+          <p class="per"><span id="perTxt" data-i18n="perOnce">for one clean</span><span class="save" id="save"></span></p>
+          <ul class="qlist">
+            <li><span data-i18n="r1">Home</span><b id="rHome">2 bed · 2 bath</b></li>
+            <li><span data-i18n="r2">Clean</span><b id="rType">Regular</b></li>
+            <li><span data-i18n="r3">Team &amp; time</span><b id="rTime">2 cleaners · ~2.5 h</b></li>
+            <li><span data-i18n="r4">Supplies</span><b data-i18n="r4v">Included</b></li>
+          </ul>
+          <a class="btn btn-ink" href="#book" id="bookThis"><span data-i18n="bookThis">Book this clean</span></a>
+          <p class="fine" data-i18n="fine">Sample prices for this demo. A real quote is confirmed after a quick look at your photos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker" data-i18n="sKick">Services</p>
+        <h2><span class="wipe" data-i18n="sH">One team for every kind of mess</span></h2>
+        <p data-i18n="sP">From a weekly tidy to the deep clean before your deposit check.</p>
+      </div>
+      <div class="svc">
+        <article class="rv"><div class="ico t"><svg aria-hidden="true"><use href="#i-home"/></svg></div><h3 data-i18n="s1">Regular cleaning</h3><p data-i18n="s1p">Kitchen, bathrooms, floors and dusting on a schedule that suits you: weekly, every two weeks or monthly.</p><div class="from"><span><small data-i18n="from">from</small> $150</span><a href="#quote" data-type-link="regular" data-i18n="price">Price it</a></div></article>
+        <article class="rv"><div class="ico g"><svg aria-hidden="true"><use href="#i-deep"/></svg></div><h3 data-i18n="s2">Deep cleaning</h3><p data-i18n="s2p">Baseboards, doors, vents, grout and all the corners a normal clean skips. Great for a first visit.</p><div class="from"><span><small data-i18n="from">from</small> $240</span><a href="#quote" data-type-link="deep" data-i18n="price">Price it</a></div></article>
+        <article class="rv"><div class="ico c"><svg aria-hidden="true"><use href="#i-box"/></svg></div><h3 data-i18n="s3">Move in / move out</h3><p data-i18n="s3p">Empty-home clean inside cabinets, closets and appliances, so you get your deposit back.</p><div class="from"><span><small data-i18n="from">from</small> $285</span><a href="#quote" data-type-link="move" data-i18n="price">Price it</a></div></article>
+        <article class="rv"><div class="ico t"><svg aria-hidden="true"><use href="#i-office"/></svg></div><h3 data-i18n="s4">Office cleaning</h3><p data-i18n="s4p">Small offices, clinics and studios, cleaned after hours or on weekends so work never stops.</p><div class="from"><span data-i18n="custom">Custom quote</span><a href="#book" data-i18n="ask">Ask us</a></div></article>
+        <article class="rv"><div class="ico g"><svg aria-hidden="true"><use href="#i-key"/></svg></div><h3 data-i18n="s5">Rental &amp; Airbnb turnovers</h3><p data-i18n="s5p">Fresh linens, restock and photo report between guests. Same-day turnovers for River Walk and Pearl rentals.</p><div class="from"><span><small data-i18n="from">from</small> $110</span><a href="#book" data-i18n="ask">Ask us</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="sec check" id="checklist">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker" data-i18n="cKick">Checklist</p>
+        <h2><span class="wipe" data-i18n="cH">Exactly what's included</span></h2>
+        <p data-i18n="cP">No surprises. Pick a room to see what each clean covers.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Rooms">
+        <button type="button" role="tab" aria-selected="true" data-room="kitchen"><svg aria-hidden="true"><use href="#i-kitchen"/></svg><span data-i18n="k">Kitchen</span></button>
+        <button type="button" role="tab" aria-selected="false" data-room="bath"><svg aria-hidden="true"><use href="#i-bath"/></svg><span data-i18n="b">Bathrooms</span></button>
+        <button type="button" role="tab" aria-selected="false" data-room="bed"><svg aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="bd">Bedrooms</span></button>
+        <button type="button" role="tab" aria-selected="false" data-room="living"><svg aria-hidden="true"><use href="#i-sofa"/></svg><span data-i18n="lv">Living areas</span></button>
+      </div>
+      <div class="matrix rv" id="matrix" role="tabpanel">
+        <table>
+          <thead><tr><th data-i18n="task">Task</th><th data-i18n="t1">Regular</th><th data-i18n="t2">Deep</th><th data-i18n="t3">Move in/out</th></tr></thead>
+          <tbody id="mbody"></tbody>
+        </table>
+      </div>
+      <div class="legend"><span><span class="tick" style="width:22px;height:22px;vertical-align:middle"><svg style="width:14px;height:14px"><use href="#i-check"/></svg></span> <span data-i18n="incl">Included</span></span><span><b class="dash">—</b> <span data-i18n="notIncl">Not included (add it as an extra)</span></span></div>
+    </div>
+  </section>
+
+  <!-- REQUEST FORM -->
+  <section class="sec req" id="book">
+    <div class="wrap">
+      <div class="side">
+        <div class="head" style="margin-bottom:0">
+          <p class="kicker" data-i18n="fKick">Request a clean</p>
+          <h2><span class="wipe" data-i18n="fH">Send a few photos, get a firm price</span></h2>
+          <p data-i18n="fP">Photos help us bring the right team and give you an exact price, no in-person visit needed.</p>
+        </div>
+        <ol class="steps3">
+          <li><div><b data-i18n="st1">Tell us about your home</b><span data-i18n="st1p">Size, date and a few photos.</span></div></li>
+          <li><div><b data-i18n="st2">We text you a firm price</b><span data-i18n="st2p">Usually within the hour.</span></div></li>
+          <li><div><b data-i18n="st3">We clean, you relax</b><span data-i18n="st3p">Not happy? We come back free within 24 h.</span></div></li>
+        </ol>
+      </div>
+      <form class="card rv" id="reqForm" novalidate>
+        <div id="formBody">
+          <div class="grid2">
+            <div class="field"><label for="fName" data-i18n="name">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="fPhone" data-i18n="phone">Phone (for texts)</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(210) 555-0123" required></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="fService" data-i18n="svcL">Service</label>
+              <select id="fService" name="service">
+                <option value="regular" data-i18n="t1">Regular</option>
+                <option value="deep" data-i18n="t2">Deep</option>
+                <option value="move" data-i18n="t3">Move in/out</option>
+                <option value="office" data-i18n="s4">Office cleaning</option>
+                <option value="rental" data-i18n="s5">Rental &amp; Airbnb turnovers</option>
+              </select>
+            </div>
+            <div class="field"><label for="fArea" data-i18n="areaL">Area</label>
+              <select id="fArea" name="area" required>
+                <option value="" data-i18n="pick">Choose your area</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="fDate" data-i18n="dateL">Preferred date</label><input id="fDate" name="date" type="date" required></div>
+            <div class="field"><span class="lab" data-i18n="timeL">Time</span>
+              <div class="pills" role="radiogroup" aria-label="Time">
+                <label><input type="radio" name="time" value="morning" checked><span data-i18n="tm1">Morning</span></label>
+                <label><input type="radio" name="time" value="afternoon"><span data-i18n="tm2">Afternoon</span></label>
+                <label><input type="radio" name="time" value="any"><span data-i18n="tm3">Any time</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field"><span class="lab" data-i18n="photosL">Photos of the rooms (optional)</span>
+            <label class="drop-zone" id="dz"><svg aria-hidden="true"><use href="#i-cam"/></svg><b data-i18n="dz1">Tap to add photos</b><span class="hint" data-i18n="dz2">or drag them here · up to 6</span><input type="file" id="fPhotos" accept="image/*" multiple aria-label="Add photos of the rooms"></label>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><span class="lab" data-i18n="petsL">Pets at home?</span>
+              <div class="pills" role="radiogroup" aria-label="Pets">
+                <label><input type="radio" name="pets" value="no" checked><span data-i18n="no">No</span></label>
+                <label><input type="radio" name="pets" value="dog"><span data-i18n="dog">Dog</span></label>
+                <label><input type="radio" name="pets" value="cat"><span data-i18n="cat">Cat</span></label>
+              </div>
+            </div>
+            <div class="field"><span class="lab" data-i18n="accessL">How do we get in?</span>
+              <div class="pills" role="radiogroup" aria-label="Access">
+                <label><input type="radio" name="access" value="home" checked><span data-i18n="ac1">I'll be home</span></label>
+                <label><input type="radio" name="access" value="code"><span data-i18n="ac2">Door code</span></label>
+                <label><input type="radio" name="access" value="lockbox"><span data-i18n="ac3">Lockbox</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="field"><label for="fNotes" data-i18n="notesL">Anything we should know?</label><textarea id="fNotes" name="notes" data-i18n-ph="notesPh" placeholder="Gate code, parking, rooms to skip…"></textarea></div>
+          <div class="form-foot">
+            <p data-i18n="formFine">We only use your number to text about this clean.</p>
+            <button class="btn btn-gold" type="submit"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="send">Send request</span></button>
+          </div>
+        </div>
+        <div class="done" id="done" role="status">
+          <div class="big"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h3 data-i18n="doneH">¡Gracias! Request received.</h3>
+          <p id="doneP"></p>
+          <p class="demo" data-i18n="demo">Demo website: nothing was sent. On a live site this goes straight to the team and texts you a confirmation.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec reviews" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="kicker" data-i18n="rKick">Reviews</p><h2><span class="wipe" data-i18n="rH">Neighbors love a clean casa</span></h2></div>
+        <div class="score"><b>4.9</b><div><span class="stars" aria-label="5 stars">★★★★★</span><small data-i18n="rCount">380+ reviews</small></div></div>
+      </div>
+    </div>
+    <div class="rtrack" id="rtrack"></div>
+    <p class="rnote" data-i18n="rNote">Sample reviews for this demo website.</p>
+  </section>
+
+  <!-- AREA -->
+  <section class="sec area" id="area" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="map rv">
+        <svg viewBox="0 0 600 520" role="img" aria-label="Service area map of San Antonio between Loop 410 and Loop 1604">
+          <rect width="600" height="520" rx="20" fill="#EEF6F3"/>
+          <g stroke="#D3E4DF" stroke-width="1"><path d="M0 60h600M0 120h600M0 180h600M0 240h600M0 300h600M0 360h600M0 420h600M0 480h600M60 0v520M120 0v520M180 0v520M240 0v520M300 0v520M360 0v520M420 0v520M480 0v520M540 0v520"/></g>
+          <path d="M40 330 C120 300 170 340 250 300 S400 230 470 250 560 200 600 180" stroke="#A9D6E8" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+          <ellipse cx="300" cy="270" rx="230" ry="200" class="ring" stroke="#F4B23E" stroke-width="14" opacity=".85"/>
+          <ellipse cx="300" cy="270" rx="120" ry="104" class="ring" stroke="#2F7D86" stroke-width="10" opacity=".8"/>
+          <g stroke="#10343A" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M60 140 L300 270 L560 420"/><path d="M110 470 L300 270 L520 80"/><path d="M300 40 L300 270 L300 500"/></g>
+          <g font-size="12"><rect x="74" y="420" width="78" height="22" rx="11" fill="#F4B23E"/><text x="113" y="435" text-anchor="middle" style="font-size:12px">Loop 1604</text><rect x="352" y="168" width="72" height="22" rx="11" fill="#2F7D86"/><text x="388" y="183" text-anchor="middle" style="font-size:12px;fill:#fff">Loop 410</text></g>
+          <circle cx="300" cy="270" r="18" fill="#E4572E" class="pulse"/>
+          <g id="dots"></g>
+          <g transform="translate(400 478)"><rect x="-8" y="-16" width="196" height="30" rx="15" fill="#fff" stroke="#D3E4DF"/><circle cx="8" cy="-1" r="6" fill="#10343A"/><text x="20" y="3" style="font-size:11.5px">No travel fee</text><circle cx="104" cy="-1" r="6" fill="#fff" stroke="#10343A" stroke-width="2.5"/><text x="116" y="3" style="font-size:11.5px">+$25 travel</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:0">
+          <p class="kicker" data-i18n="aKick">Service area</p>
+          <h2><span class="wipe" data-i18n="aH">All over San Antonio</span></h2>
+          <p data-i18n="aP">Inside Loop 1604 with no travel fee, plus nearby towns. Check your ZIP code.</p>
+        </div>
+        <form class="zip" id="zipForm"><label class="sr" for="zipIn">ZIP code</label><input id="zipIn" inputmode="numeric" maxlength="5" placeholder="78209" autocomplete="postal-code"><button class="btn btn-ink" type="submit" data-i18n="check">Check</button></form>
+        <p class="zres" id="zres" aria-live="polite"></p>
+        <div class="hoods" id="hoods"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq">
+    <div class="wrap">
+      <div class="side">
+        <div class="head" style="margin-bottom:0">
+          <p class="kicker" data-i18n="qqKick">FAQ</p>
+          <h2><span class="wipe" data-i18n="qqH">Good questions</span></h2>
+          <p data-i18n="qqP">Still unsure? Text us and a real person answers, in English or Spanish.</p>
+        </div>
+        <a class="btn btn-line" href="sms:+12105550147"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="textUs">Text us</span></a>
+      </div>
+      <div id="faqList">
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-deep"/></svg></span><span data-i18n="fq1">Do I need to provide supplies?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa1">No. We bring everything: eco-friendly products, microfiber cloths, mops and a HEPA vacuum. If you prefer your own products, just leave them out and tell us.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-paw"/></svg></span><span data-i18n="fq2">Are you okay with pets?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa2">We love them. Our products are pet-safe. If your dog is nervous with visitors, a crate or closed room helps. Add "pet hair" as an extra for heavy shedding.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-key"/></svg></span><span data-i18n="fq3">Do I need to be home? What about keys?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa3">No. Most clients share a door code or leave a key in a lockbox. Keys are stored coded, never with your address, and we text you when we arrive and leave.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span data-i18n="fq4">What if I need to cancel or reschedule?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa4">Free up to 48 hours before your clean. Inside 48 hours there's a $40 fee, because your team has already planned their day around you.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span data-i18n="fq5">What if I'm not happy with the clean?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa5">Tell us within 24 hours with a photo and we come back to fix it for free.</p></div></div></div>
+        <div class="qa"><button type="button" aria-expanded="false"><span class="q-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span data-i18n="fq6">How do I pay?</span><span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p data-i18n="fa6">Card, Zelle or cash after the clean. Nothing is charged when you book.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <div class="box rv">
+        <div><h2 data-i18n="finH">Ready for a clean casa?</h2><p data-i18n="finP">Get your sample price now, or call and talk to a real person. Same-week slots usually open.</p></div>
+        <div class="acts">
+          <a class="btn btn-ink" href="#quote"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="cta1">Get a quote</span></a>
+          <a class="tel" href="tel:+12105550147">(210) 555-0147</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><i><svg aria-hidden="true" style="color:#F4B23E"><use href="#i-spark"/></svg></i><span>Casa Clara<small data-i18n="logoSub">Cleaning Co.</small></span></a>
+      <p style="margin-top:18px;max-width:320px" data-i18n="footP">House, rental and office cleaning in San Antonio and nearby towns. English &amp; Spanish.</p>
+    </div>
+    <div><h4 data-i18n="footH1">Explore</h4><a href="#quote" data-i18n="nav1">Quick quote</a><a href="#services" data-i18n="nav2">Services</a><a href="#checklist" data-i18n="nav3">Checklist</a><a href="#faq" data-i18n="nav5">FAQ</a></div>
+    <div><h4 data-i18n="footH2">Contact</h4><a href="tel:+12105550147">(210) 555-0147</a><a href="sms:+12105550147" data-i18n="textUs">Text us</a><a href="#book" data-i18n="navCta">Book a clean</a><span style="display:block;padding:4px 0" data-i18n="top3">Mon–Sat · 7am–7pm</span></div>
+    <div class="note"><span>© <span id="yr">2026</span> Casa Clara Cleaning Co.</span><span data-i18n-html="credit">Demo website designed &amp; built by <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. Casa Clara is a fictional company; prices, reviews and phone number are samples.</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a href="tel:+12105550147"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call">Call</span></a>
+  <a href="sms:+12105550147"><svg aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="text">Text</span></a>
+  <a class="q" href="#quote"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="cta1">Get a quote</span></a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang = 'en';
+
+  /* ---------- Spanish text (English lives in the HTML) ---------- */
+  const ES = {
+    top1: 'Limpiamos en San Antonio y pueblos cercanos · ', top2: 'We speak English', top3: 'Lun–Sáb · 7am–7pm',
+    logoSub: 'Limpieza', nav1: 'Cotización', nav2: 'Servicios', nav3: 'Lista', nav4: 'Zona', nav5: 'Preguntas', navCta: 'Reservar',
+    eyebrow: 'Limpieza de casas · San Antonio, TX',
+    h1: 'Vuelve a una <span class="mark">casa limpia.</span>',
+    lead: 'Personal amable y verificado para casas, rentas y oficinas en todo San Antonio. Tu precio en 30 segundos, tu reserva en dos minutos.',
+    cta1: 'Cotizar ahora', cta2: 'Llamar o textear',
+    trust1: '4.9 de más de 380 hogares', trust2: 'Asegurados y afianzados', trust3: 'Productos ecológicos',
+    before: 'Antes', after: 'Después', drag: 'Desliza el limpiavidrios para limpiar el cuarto',
+    qKick: 'Cotización rápida', qH: 'Tu precio en segundos', qP: 'Elige el tamaño de tu casa y el tipo de limpieza. Sin correos, sin esperar una llamada.',
+    bed: 'Recámaras', bath: 'Baños', type: 'Tipo de limpieza',
+    t1: 'Regular', t1s: 'Para mantener', t2: 'Profunda', t2s: 'De arriba a abajo', t3: 'Mudanza', t3s: 'Casa vacía',
+    often: '¿Cada cuánto?', f0: 'Una vez', f1: 'Mensual', f2: 'Cada 2 sem', f3: 'Semanal',
+    extras: 'Extras', x1: 'Dentro del refri', x2: 'Dentro del horno', x3: 'Ventanas por dentro', x4: 'Lavar y doblar ropa', x5: 'Pelo de mascota',
+    est: 'Precio de ejemplo', perOnce: 'por una limpieza', perVisit: 'por visita',
+    r1: 'Casa', r2: 'Limpieza', r3: 'Equipo y tiempo', r4: 'Productos', r4v: 'Incluidos',
+    bookThis: 'Reservar esta limpieza', fine: 'Precios de ejemplo para este demo. El precio real se confirma al ver tus fotos.',
+    sKick: 'Servicios', sH: 'Un equipo para cada tipo de desorden', sP: 'Desde la limpieza semanal hasta la profunda antes de recuperar tu depósito.',
+    s1: 'Limpieza regular', s1p: 'Cocina, baños, pisos y polvo con la frecuencia que prefieras: semanal, cada dos semanas o mensual.',
+    s2: 'Limpieza profunda', s2p: 'Zoclos, puertas, rejillas, juntas y todos los rincones que una limpieza normal no toca. Ideal para la primera visita.',
+    s3: 'Mudanza (entrada / salida)', s3p: 'Limpieza de casa vacía por dentro de gabinetes, clósets y electrodomésticos, para que recuperes tu depósito.',
+    s4: 'Limpieza de oficinas', s4p: 'Oficinas pequeñas, clínicas y estudios, limpiados fuera de horario o en fin de semana.',
+    s5: 'Rentas y Airbnb', s5p: 'Sábanas limpias, reposición y reporte con fotos entre huéspedes. Mismo día para rentas en el River Walk y la Pearl.',
+    from: 'desde', price: 'Cotizar', custom: 'A la medida', ask: 'Pregúntanos',
+    cKick: 'Lista', cH: 'Exactamente lo que incluye', cP: 'Sin sorpresas. Elige un cuarto para ver qué cubre cada limpieza.',
+    k: 'Cocina', b: 'Baños', bd: 'Recámaras', lv: 'Sala y comedor', task: 'Tarea', incl: 'Incluido', notIncl: 'No incluido (agrégalo como extra)',
+    fKick: 'Solicitar limpieza', fH: 'Manda unas fotos y recibe un precio firme', fP: 'Con fotos llevamos el equipo correcto y te damos el precio exacto, sin visita previa.',
+    st1: 'Cuéntanos de tu casa', st1p: 'Tamaño, fecha y unas fotos.', st2: 'Te mandamos un precio firme', st2p: 'Normalmente en menos de una hora.', st3: 'Limpiamos, tú descansas', st3p: '¿No quedaste feliz? Regresamos gratis en 24 h.',
+    name: 'Tu nombre', phone: 'Teléfono (para mensajes)', svcL: 'Servicio', areaL: 'Zona', pick: 'Elige tu zona', dateL: 'Fecha preferida', timeL: 'Horario',
+    tm1: 'Mañana', tm2: 'Tarde', tm3: 'Cualquiera', photosL: 'Fotos de los cuartos (opcional)', dz1: 'Toca para agregar fotos', dz2: 'o arrástralas aquí · hasta 6',
+    petsL: '¿Tienes mascotas?', no: 'No', dog: 'Perro', cat: 'Gato', accessL: '¿Cómo entramos?', ac1: 'Estaré en casa', ac2: 'Código', ac3: 'Caja de llaves',
+    notesL: '¿Algo que debamos saber?', notesPh: 'Código del portón, estacionamiento, cuartos a evitar…',
+    formFine: 'Solo usamos tu número para escribirte sobre esta limpieza.', send: 'Enviar solicitud',
+    doneH: '¡Gracias! Recibimos tu solicitud.', demo: 'Sitio de demostración: no se envió nada. En un sitio real esto llega directo al equipo y te manda un mensaje de confirmación.',
+    rKick: 'Reseñas', rH: 'A los vecinos les encanta una casa limpia', rCount: 'más de 380 reseñas', rNote: 'Reseñas de ejemplo para este sitio de demostración.',
+    aKick: 'Zona de servicio', aH: 'Por todo San Antonio', aP: 'Dentro del Loop 1604 sin cargo de traslado, y pueblos cercanos. Revisa tu código postal.', check: 'Revisar',
+    qqKick: 'Preguntas', qqH: 'Buenas preguntas', qqP: '¿Todavía con dudas? Mándanos un mensaje y te contesta una persona real, en inglés o español.', textUs: 'Mándanos un texto',
+    fq1: '¿Tengo que poner los productos?', fa1: 'No. Llevamos todo: productos ecológicos, trapos de microfibra, trapeadores y aspiradora HEPA. Si prefieres tus productos, déjalos a la vista y avísanos.',
+    fq2: '¿Está bien si tengo mascotas?', fa2: '¡Nos encantan! Nuestros productos son seguros para mascotas. Si tu perro se pone nervioso con visitas, ayuda tenerlo en su jaula o en un cuarto cerrado. Agrega "pelo de mascota" si suelta mucho pelo.',
+    fq3: '¿Tengo que estar en casa? ¿Y las llaves?', fa3: 'No. La mayoría nos comparte un código o deja la llave en una caja. Guardamos las llaves con un código, nunca con tu dirección, y te avisamos al llegar y al salir.',
+    fq4: '¿Y si necesito cancelar o cambiar la fecha?', fa4: 'Gratis hasta 48 horas antes. Con menos de 48 horas hay un cargo de $40, porque tu equipo ya organizó su día para ti.',
+    fq5: '¿Y si no quedo feliz con la limpieza?', fa5: 'Avísanos en las primeras 24 horas con una foto y regresamos a corregirlo gratis.',
+    fq6: '¿Cómo pago?', fa6: 'Tarjeta, Zelle o efectivo después de la limpieza. No se cobra nada al reservar.',
+    finH: '¿Lista tu casa para brillar?', finP: 'Obtén tu precio de ejemplo ahora, o llama y habla con una persona real. Normalmente hay espacios esta misma semana.',
+    footP: 'Limpieza de casas, rentas y oficinas en San Antonio y pueblos cercanos. Inglés y español.', footH1: 'Explora', footH2: 'Contacto',
+    credit: 'Sitio de demostración diseñado y hecho por <a href="https://ghufrannaseer.github.io">Muhammad Ghufran Naseer</a>. Casa Clara es una empresa ficticia; precios, reseñas y teléfono son de ejemplo.',
+    call: 'Llamar', text: 'Texto'
+  };
+  /* strings used only from JS */
+  const T = {
+    en: { bed: (n) => `${n} bed`, bath: (n) => `${n} bath`, crew: (n) => `${n} cleaners`, save: (p) => `save ${p}%`,
+      zOk: (a) => `Yes! We clean in ${a}, no travel fee.`, zFar: (a) => `We come to ${a} with a $25 travel fee.`, zNo: 'Sorry, that ZIP is outside our area for now. Text us and we\'ll see what we can do.', zBad: 'Please enter a 5-digit ZIP code.',
+      done: (n, s, d, p) => `Thanks${n ? ', ' + n : ''}. We'll text ${p} with a firm price for your ${s} clean on ${d}.`,
+      types: { regular: 'regular', deep: 'deep', move: 'move-out', office: 'office', rental: 'rental turnover' } },
+    es: { bed: (n) => `${n} rec.`, bath: (n) => `${n} baño${n == 1 ? '' : 's'}`, crew: (n) => `${n} personas`, save: (p) => `ahorras ${p}%`,
+      zOk: (a) => `¡Sí! Limpiamos en ${a}, sin cargo de traslado.`, zFar: (a) => `Vamos a ${a} con un cargo de traslado de $25.`, zNo: 'Lo sentimos, ese código postal está fuera de nuestra zona por ahora. Escríbenos y vemos qué podemos hacer.', zBad: 'Escribe un código postal de 5 dígitos.',
+      done: (n, s, d, p) => `Gracias${n ? ', ' + n : ''}. Te escribiremos al ${p} con un precio firme para tu limpieza ${s} el ${d}.`,
+      types: { regular: 'regular', deep: 'profunda', move: 'de mudanza', office: 'de oficina', rental: 'de renta' } }
+  };
+  const EN = {};
+  $$('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (!(k in EN)) EN[k] = el.textContent; });
+  $$('[data-i18n-html]').forEach((el) => { EN[el.dataset.i18nHtml] = el.innerHTML; });
+  $$('[data-i18n-ph]').forEach((el) => { EN[el.dataset.i18nPh] = el.placeholder; });
+  EN.perVisit = 'per visit';
+  const tx = (k) => (lang === 'es' && ES[k] != null ? ES[k] : EN[k]);
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    $$('[data-i18n]').forEach((el) => { el.textContent = tx(el.dataset.i18n); });
+    $$('[data-i18n-html]').forEach((el) => { el.innerHTML = tx(el.dataset.i18nHtml); });
+    $$('[data-i18n-ph]').forEach((el) => { el.placeholder = tx(el.dataset.i18nPh); });
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    try { localStorage.setItem('cc-lang', l); } catch (e) {}
+    renderChecklist(); renderQuote(false); renderReviews(); fillAreas();
+    const lg = $$('#area svg text'); lg[lg.length - 2].textContent = l === 'es' ? 'Sin cargo' : 'No travel fee'; lg[lg.length - 1].textContent = l === 'es' ? '+$25 traslado' : '+$25 travel';
+  }
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ---------- header, mobile bar, year ---------- */
+  $('#yr').textContent = new Date().getFullYear();
+  const header = $('#header'), mbar = $('#mbar');
+  const onScroll = () => { header.classList.toggle('on', scrollY > 10); mbar.classList.toggle('on', scrollY > 420); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- soap bubbles ---------- */
+  if (!reduce) {
+    const box = $('#bubbles');
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span'); const s = 10 + Math.random() * 38;
+      b.className = 'bubble';
+      b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;animation-duration:${10 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+      box.appendChild(b);
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.btn, .seg button, .stepper button')) return;
+      for (let i = 0; i < 7; i++) {
+        const p = document.createElement('span'); const s = 8 + Math.random() * 16; const a = Math.random() * Math.PI * 2; const d = 30 + Math.random() * 50;
+        p.className = 'pop';
+        p.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 20}px`;
+        document.body.appendChild(p); setTimeout(() => p.remove(), 950);
+      }
+    });
+  }
+
+  /* ---------- before / after squeegee ---------- */
+  const ba = $('#ba'), range = $('#baRange'), drops = $('#drops');
+  const sparkPos = [[72, 22], [86, 46], [60, 78], [92, 80], [78, 64], [66, 40]];
+  const sparks = sparkPos.map(([x, y], i) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'sparkle'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = `left:${x}%;top:${y}%;color:#fff;animation-delay:${-i * 0.4}s;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))`;
+    s.innerHTML = '<use href="#i-spark"/>'; ba.appendChild(s); return { el: s, x };
+  });
+  let lastDrop = 0;
+  function setX(v, dropping) {
+    ba.style.setProperty('--x', v + '%');
+    sparks.forEach((s) => { s.el.style.display = s.x > v + 2 ? '' : 'none'; });
+    if (dropping && !reduce && performance.now() - lastDrop > 45) {
+      lastDrop = performance.now();
+      const d = document.createElement('span'); d.className = 'drop';
+      d.style.left = `calc(${v}% + ${(Math.random() * 14 - 7).toFixed(1)}px)`; d.style.top = `${10 + Math.random() * 80}%`;
+      drops.appendChild(d); setTimeout(() => d.remove(), 900);
+    }
+  }
+  range.addEventListener('input', () => setX(+range.value, true));
+  range.addEventListener('pointerdown', () => ba.classList.add('drag'));
+  addEventListener('pointerup', () => ba.classList.remove('drag'));
+  setX(62);
+  // intro: the squeegee wipes across once when the slider first comes into view
+  if (!reduce) {
+    const io0 = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return; io0.disconnect();
+      const path = [[0, 96], [900, 18], [1700, 62]]; const t0 = performance.now();
+      const step = (t) => {
+        const e = Math.max(0, t - t0); let v = path[path.length - 1][1];
+        for (let i = 1; i < path.length; i++) if (e < path[i][0]) { const [a, va] = path[i - 1], [b, vb] = path[i]; const k = (e - a) / (b - a); const ease = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; v = va + (vb - va) * ease; break; }
+        range.value = v; setX(v, e > 0 && e < 1700);
+        if (e < 1700 && !ba.classList.contains('drag')) requestAnimationFrame(step);
+      };
+      setTimeout(() => requestAnimationFrame(step), 500);
+    }, { threshold: .5 });
+    io0.observe(ba);
+  }
+
+  /* ---------- quick quote ---------- */
+  const q = { bed: 2, bath: 2, type: 'regular', freq: 0, extras: 0 };
+  const lim = { bed: [1, 6], bath: [1, 5] };
+  let shown = 0;
+  function calc() {
+    const mult = { regular: 1, deep: 1.6, move: 1.9 }[q.type];
+    let base = (95 + 25 * q.bed + 30 * q.bath) * mult;
+    base = Math.round(base / 5) * 5;
+    const disc = q.type === 'regular' ? q.freq : 0;
+    const total = Math.round((base * (1 - disc) + q.extras) / 5) * 5;
+    const ph = (1.2 + 0.6 * q.bed + 0.7 * q.bath) * mult + q.extras / 40;
+    const crew = ph > 7 ? 3 : 2;
+    const hrs = Math.max(1.5, Math.round((ph / crew) * 2) / 2);
+    return { total, disc, crew, hrs };
+  }
+  function renderQuote(animate = true) {
+    const r = calc(), L = T[lang];
+    $('#oBed').textContent = q.bed; $('#oBath').textContent = q.bath;
+    $('#rHome').textContent = `${L.bed(q.bed)} · ${L.bath(q.bath)}`;
+    $('#rType').textContent = tx({ regular: 't1', deep: 't2', move: 't3' }[q.type]);
+    $('#rTime').textContent = `${L.crew(r.crew)} · ~${r.hrs} h`;
+    $('#perTxt').textContent = tx(r.disc ? 'perVisit' : 'perOnce');
+    const sv = $('#save'); sv.textContent = r.disc ? L.save(Math.round(r.disc * 100)) : ''; sv.classList.toggle('on', !!r.disc);
+    $('#freqRow').style.opacity = q.type === 'regular' ? 1 : .4;
+    $$('#freqRow button').forEach((b) => { b.disabled = q.type !== 'regular'; });
+    const el = $('#price'), from = shown, to = r.total; shown = to;
+    if (!animate || reduce) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const tick = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.step; q[k] = Math.min(lim[k][1], Math.max(lim[k][0], +(q[k] + +b.dataset.d).toFixed(1))); renderQuote();
+  }));
+  const pick = (sel, attr, key, cast) => $$(sel).forEach((b) => b.addEventListener('click', () => {
+    if (b.disabled) return;
+    $$(sel).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); q[key] = cast(b.dataset[attr]); renderQuote();
+  }));
+  pick('[data-type]', 'type', 'type', String);
+  pick('[data-freq]', 'freq', 'freq', Number);
+  $$('[data-extra]').forEach((c) => c.addEventListener('change', () => { q.extras = $$('[data-extra]').filter((x) => x.checked).reduce((s, x) => s + +x.dataset.extra, 0); renderQuote(); }));
+  $$('[data-type-link]').forEach((a) => a.addEventListener('click', () => { const b = $(`[data-type="${a.dataset.typeLink}"]`); b && b.click(); }));
+  $('#bookThis').addEventListener('click', () => { $('#fService').value = q.type; });
+  renderQuote(false);
+
+  /* ---------- checklist ---------- */
+  const ROOMS = {
+    kitchen: [['Wipe counters & backsplash', 'Limpiar barras y salpicadero', 1, 1, 1], ['Clean sink & faucet', 'Lavar fregadero y llave', 1, 1, 1], ['Degrease stovetop', 'Desengrasar la estufa', 1, 1, 1], ['Outside of appliances', 'Exterior de electrodomésticos', 1, 1, 1], ['Inside microwave', 'Dentro del microondas', 1, 1, 1], ['Cabinet fronts & handles', 'Frentes y jaladeras de gabinetes', 0, 1, 1], ['Inside cabinets & drawers', 'Dentro de gabinetes y cajones', 0, 0, 1], ['Inside fridge & oven', 'Dentro del refri y horno', 0, 0, 1], ['Vacuum & mop floor', 'Aspirar y trapear', 1, 1, 1]],
+    bath: [['Toilet inside & out', 'Excusado por dentro y fuera', 1, 1, 1], ['Scrub shower & tub', 'Tallar regadera y tina', 1, 1, 1], ['Shine mirrors & fixtures', 'Pulir espejos y llaves', 1, 1, 1], ['Grout & soap scum detail', 'Juntas y sarro a detalle', 0, 1, 1], ['Inside vanity & drawers', 'Dentro del mueble y cajones', 0, 0, 1], ['Mop floor', 'Trapear piso', 1, 1, 1]],
+    bed: [['Dust all surfaces', 'Sacudir todas las superficies', 1, 1, 1], ['Make beds (linens left out)', 'Tender camas (con sábanas a la vista)', 1, 1, 0], ['Vacuum floors & under bed', 'Aspirar pisos y bajo la cama', 1, 1, 1], ['Baseboards & doors', 'Zoclos y puertas', 0, 1, 1], ['Inside closets', 'Dentro de clósets', 0, 0, 1], ['Disinfect switches & handles', 'Desinfectar apagadores y manijas', 1, 1, 1]],
+    living: [['Dust & wipe surfaces', 'Sacudir y limpiar superficies', 1, 1, 1], ['Vacuum sofa & cushions', 'Aspirar sillón y cojines', 0, 1, 0], ['Vacuum & mop floors', 'Aspirar y trapear pisos', 1, 1, 1], ['Baseboards & vents', 'Zoclos y rejillas', 0, 1, 1], ['Window sills & tracks', 'Marcos y rieles de ventanas', 0, 1, 1], ['Ceiling fans', 'Ventiladores de techo', 0, 1, 1], ['Empty trash', 'Sacar la basura', 1, 1, 1]]
+  };
+  let room = 'kitchen';
+  const tick = (i) => `<span class="tick" style="--i:${i}"><svg viewBox="0 0 24 24" aria-label="${tx('incl')}"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  function renderChecklist() {
+    let n = 0;
+    $('#mbody').innerHTML = ROOMS[room].map((r) => `<tr><td>${lang === 'es' ? r[1] : r[0]}</td>${[2, 3, 4].map((c) => `<td>${r[c] ? tick(n++) : '<span class="dash" aria-label="—">—</span>'}</td>`).join('')}</tr>`).join('');
+    const m = $('#matrix'); m.classList.remove('in'); void m.offsetWidth; if (m.dataset.seen) m.classList.add('in');
+  }
+  $$('[data-room]').forEach((b) => b.addEventListener('click', () => {
+    room = b.dataset.room; $$('[data-room]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); renderChecklist();
+  }));
+  renderChecklist();
+
+  /* ---------- area map + ZIP ---------- */
+  const AREAS = [
+    ['Downtown', 300, 262, ['78205', '78215'], 1], ['Southtown', 312, 304, ['78204', '78210'], 1], ['Alamo Heights', 344, 214, ['78209', '78218'], 1],
+    ['Medical Center', 226, 196, ['78229', '78240'], 1], ['Leon Valley', 196, 250, ['78238'], 1], ['Stone Oak', 318, 96, ['78258', '78259', '78260'], 1],
+    ['Live Oak', 432, 150, ['78233'], 1], ['Converse', 470, 238, ['78109'], 1], ['Westover Hills', 132, 310, ['78251', '78245'], 1],
+    ['Southside', 330, 410, ['78221', '78223', '78214'], 1], ['Helotes', 86, 150, ['78023'], 0], ['Schertz', 556, 128, ['78154', '78108'], 0], ['Boerne', 62, 56, ['78006', '78015'], 0]
+  ];
+  const dotsG = $('#dots');
+  dotsG.innerHTML = AREAS.map(([n, x, y, , ok], i) => `<g class="dot" data-i="${i}"><circle cx="${x}" cy="${y}" r="9" fill="${ok ? '#10343A' : '#fff'}" stroke="#10343A" stroke-width="3"/><text x="${x + (x > 480 ? -14 : 14)}" y="${y + 4}" text-anchor="${x > 480 ? 'end' : 'start'}">${n}</text></g>`).join('');
+  const hoods = $('#hoods');
+  hoods.innerHTML = AREAS.map(([n], i) => `<button type="button" data-i="${i}">${n}</button>`).join('');
+  const hi = (i, on) => { $$(`#dots [data-i="${i}"], #hoods [data-i="${i}"]`).forEach((e) => e.classList.toggle('hi', on)); };
+  $$('#hoods button, #dots .dot').forEach((e) => {
+    e.addEventListener('mouseenter', () => hi(e.dataset.i, true)); e.addEventListener('mouseleave', () => hi(e.dataset.i, false));
+    e.addEventListener('click', () => { const a = AREAS[e.dataset.i]; $('#zipIn').value = a[3][0]; checkZip(); });
+  });
+  function checkZip() {
+    const z = $('#zipIn').value.trim(), out = $('#zres'), L = T[lang];
+    $$('.hi').forEach((e) => e.classList.remove('hi'));
+    if (!/^\d{5}$/.test(z)) { out.className = 'zres no'; out.textContent = L.zBad; return; }
+    const i = AREAS.findIndex((a) => a[3].includes(z));
+    if (i > -1) { hi(i, true); out.className = 'zres ' + (AREAS[i][4] ? 'ok' : 'far'); out.textContent = AREAS[i][4] ? L.zOk(AREAS[i][0]) : L.zFar(AREAS[i][0]); return; }
+    const n = +z;
+    if (n >= 78201 && n <= 78266) { out.className = 'zres ok'; out.textContent = L.zOk('San Antonio ' + z); return; }
+    out.className = 'zres no'; out.textContent = L.zNo;
+  }
+  $('#zipForm').addEventListener('submit', (e) => { e.preventDefault(); checkZip(); });
+  function fillAreas() {
+    const sel = $('#fArea'), v = sel.value;
+    sel.innerHTML = `<option value="">${tx('pick')}</option>` + AREAS.map(([n]) => `<option>${n}</option>`).join('') + `<option>${lang === 'es' ? 'Otra' : 'Other'}</option>`;
+    sel.value = v;
+  }
+  fillAreas();
+
+  /* ---------- request form ---------- */
+  const dIn = $('#fDate'), iso = (d) => d.toISOString().slice(0, 10);
+  const today = new Date(); dIn.min = iso(today); const soon = new Date(today); soon.setDate(today.getDate() + 3); dIn.value = iso(soon);
+  let files = [];
+  const thumbs = $('#thumbs');
+  function drawThumbs() {
+    thumbs.innerHTML = '';
+    files.forEach((f, i) => {
+      const fig = document.createElement('figure'); const img = document.createElement('img'); img.alt = f.name; img.src = URL.createObjectURL(f);
+      img.onload = () => URL.revokeObjectURL(img.src);
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + f.name);
+      x.onclick = () => { files.splice(i, 1); drawThumbs(); };
+      fig.append(img, x); thumbs.appendChild(fig);
+    });
+  }
+  const addFiles = (list) => { files = files.concat([...list].filter((f) => f.type.startsWith('image/'))).slice(0, 6); drawThumbs(); };
+  $('#fPhotos').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+  const dz = $('#dz');
+  ['dragenter', 'dragover'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((t) => dz.addEventListener(t, () => dz.classList.remove('over')));
+  dz.addEventListener('drop', (e) => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+  const fPhone = $('#fPhone');
+  fPhone.addEventListener('input', () => { fPhone.setCustomValidity(fPhone.value.replace(/\D/g, '').length >= 10 || !fPhone.value ? '' : (lang === 'es' ? 'Escribe un número de 10 dígitos' : 'Please enter a 10-digit number')); });
+  $('#reqForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target; if (!f.reportValidity()) return;
+    const d = new Date(dIn.value + 'T12:00:00');
+    const ds = d.toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const dg = fPhone.value.replace(/\D/g, '').slice(-10); const pf = `(${dg.slice(0, 3)}) ${dg.slice(3, 6)}-${dg.slice(6)}`;
+    $('#doneP').textContent = T[lang].done($('#fName').value.trim().split(' ')[0], T[lang].types[$('#fService').value], ds, pf);
+    $('#formBody').hidden = true; $('#done').classList.add('on');
+    f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  /* ---------- reviews (sample) ---------- */
+  const REVIEWS = [
+    ['María G.', 'Alamo Heights', 'Llegaron puntuales y dejaron la cocina como nueva. Por fin alguien que limpia los zoclos sin que se lo pida.', '#E4572E'],
+    ['Jordan P.', 'Stone Oak', 'Booked from my phone in two minutes, sent three photos, and the price they texted was exactly what I paid. House smells amazing.', '#2F7D86'],
+    ['Tom W.', 'Airbnb host · Pearl', 'They turn my rental over between same-day guests and send a photo report every time. My cleanliness rating went to 5.0.', '#10343A'],
+    ['Luis & Ana R.', 'Southtown', 'Hicimos la limpieza de mudanza y nos regresaron todo el depósito. Muy amables y hablan español, ¡qué alivio!', '#B9761A'],
+    ['Priya S.', 'Medical Center', 'I work nights, so the lockbox option is perfect. They text when they arrive and leave. Every other Friday, never missed.', '#5E9C93'],
+    ['Chris B.', 'Live Oak', 'Deep clean before my in-laws visited. Ceiling fans, grout, baseboards, everything. Worth every dollar.', '#E4572E'],
+    ['Daniela M.', 'Helotes', 'Tengo dos perros y la casa quedó sin un pelo. Los productos no tienen olor fuerte y a mis perros no les molestó.', '#2F7D86'],
+    ['Kim L.', 'Downtown office', 'They clean our dental office Saturday mornings. Patients notice. Easy to talk to and always on time.', '#10343A']
+  ];
+  function renderReviews() {
+    const card = ([n, where, t, c]) => `<article class="rcard"><span class="stars" aria-label="5 stars">★★★★★</span><p>“${t}”</p><div class="who"><span class="av" style="background:${c}">${n[0]}</span><div><b>${n}</b><small>${where}</small></div></div></article>`;
+    const html = REVIEWS.map(card).join('');
+    $('#rtrack').innerHTML = html + html.replace(/<article class="rcard"/g, '<article class="rcard" aria-hidden="true"');
+  }
+  renderReviews();
+
+  /* ---------- FAQ ---------- */
+  $$('.qa button').forEach((b) => b.addEventListener('click', () => {
+    const it = b.parentElement, open = !it.classList.contains('open');
+    $$('.qa.open').forEach((o) => { o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded', 'false'); });
+    if (open) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; e.target.classList.add('in'); if (e.target.id === 'matrix') e.target.dataset.seen = 1; io.unobserve(e.target);
+  }), { threshold: .15 });
+  $$('.rv, .wipe, #matrix').forEach((el, i) => { if (el.classList.contains('rv')) el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+
+  /* ---------- language: saved choice, else browser language ---------- */
+  let start = 'en';
+  try { start = localStorage.getItem('cc-lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch (e) {}
+  if (start === 'es') setLang('es');
+})();
+
+</script>
+</body>
+</html>
