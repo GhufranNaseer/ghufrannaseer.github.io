@@ -2819,3 +2819,161 @@ a.contact-value:hover {
   opacity: 0.85;
 }
 
+
+
+/* ==========================================================
+   3D & UI/UX Studio Gateway Pill & Spotlight Banner
+   ========================================================== */
+.studio-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0d0d12 0%, #19171f 100%);
+  border: 1px solid rgba(212, 176, 122, 0.55);
+  color: #f1d9a8 !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  box-shadow: 0 4px 16px rgba(212, 176, 122, 0.18), inset 0 0 0 1px rgba(255, 235, 195, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+.studio-mode-pill:hover {
+  transform: translateY(-1.5px);
+  border-color: #f1d9a8;
+  box-shadow: 0 8px 24px rgba(212, 176, 122, 0.32), inset 0 0 0 1px rgba(255, 235, 195, 0.25);
+}
+.studio-mode-spark {
+  color: #d4b07a;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.studio-mode-pill--mobile {
+  justify-content: center;
+  height: 44px;
+  margin-top: 6px;
+}
+
+.studio-gateway-banner {
+  position: relative;
+  margin-top: 3rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: 22px;
+  background: radial-gradient(65% 90% at 85% 20%, rgba(212, 176, 122, 0.16), transparent 70%),
+              linear-gradient(145deg, #0b0b10 0%, #14141c 100%);
+  border: 1px solid rgba(212, 176, 122, 0.36);
+  color: #efe8da;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -24px rgba(8, 8, 11, 0.55);
+}
+.studio-gateway-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.studio-gateway-copy {
+  max-width: 680px;
+}
+.studio-gateway-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4b07a;
+  margin-bottom: 0.65rem;
+}
+.studio-gateway-title {
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #efe8da;
+  margin: 0 0 0.75rem;
+}
+.studio-gateway-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #c4bcac;
+  margin: 0 0 1.2rem;
+}
+.studio-gateway-desc strong {
+  color: #f1d9a8;
+}
+.studio-gateway-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.studio-gateway-chips a {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #dfd7c7;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(236, 226, 205, 0.18);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.studio-gateway-chips a:hover {
+  border-color: #d4b07a;
+  color: #f1d9a8;
+  background: rgba(212, 176, 122, 0.1);
+}
+.studio-gateway-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.studio-gateway-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #1a1408 !important;
+  text-decoration: none !important;
+  background: linear-gradient(180deg, #f1d9a8, #d4b07a 55%, #a9824a);
+  box-shadow: 0 0 0 1px rgba(255, 230, 180, 0.4) inset, 0 14px 34px -10px rgba(212, 176, 122, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+.studio-gateway-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(255, 230, 180, 0.6) inset, 0 18px 42px -10px rgba(212, 176, 122, 0.8);
+}
+.studio-gateway-note {
+  font-size: 0.76rem;
+  color: #9b9486;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 1120px) {
+  .header-actions > .studio-mode-pill {
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 860px) {
+  .header-actions > .studio-mode-pill {
+    display: none;
+  }
+  .studio-gateway-cta, .studio-gateway-btn {
+    width: 100%;
+  }
+}
