@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2R6EY9P1B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X2R6EY9P1B');
+</script>
+<meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Muhammad Ghufran Studio | 3D Websites, Brand UI/UX &amp; Interactive Storefronts</title>
+<meta name="description" content="Creative 3D &amp; Interactive UI/UX Studio by Muhammad Ghufran Naseer, crafting cinematic Three.js product launches, clinic &amp; gym booking platforms, and high-converting e-commerce storefronts for brands worldwide." />
+<meta name="author" content="Muhammad Ghufran Naseer" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://ghufrannaseer.github.io/studio/" />
+<meta name="theme-color" content="#08080b" />
+
+<link rel="icon" href="../favicon.ico?v=2" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2" />
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon.png?v=2" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Muhammad Ghufran | 3D &amp; UI/UX Studio" />
+<meta property="og:url" content="https://ghufrannaseer.github.io/studio/" />
+<meta property="og:title" content="Muhammad Ghufran Studio | Websites people can't scroll past" />
+<meta property="og:description" content="Cinematic 3D websites, high-converting clinic &amp; fitness booking sites, and interactive storefronts. 13 live demos inside." />
+<meta property="og:image" content="https://ghufrannaseer.github.io/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muhammad Ghufran Studio | 3D Websites &amp; Brand UI/UX" />
+<meta name="twitter:description" content="Cinematic 3D websites, clinic &amp; gym booking funnels, and interactive storefronts for global brands." />
+<meta name="twitter:image" content="https://ghufrannaseer.github.io/og-image.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="../css/studio.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to interactive demos</a>
+
+<!-- ===================== HEADER / NAVBAR ===================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Muhammad Ghufran 3D &amp; UI/UX Studio">
+    <span class="brand__mark"><img src="../favicon.png" alt="GN" width="42" height="42" style="background:#08080b;" /></span>
+    <span class="brand__name">Muhammad Ghufran <em>3D &amp; UI/UX Studio</em></span>
+  </a>
+
+  <nav class="nav__links" aria-label="Main">
+    <a href="#work">Live Demos</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#packages">Packages</a>
+    <a href="#sound">Sound</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <div class="nav__right">
+    <a class="mode-back-pill" href="../index.html" title="Switch back to Corporate Laravel &amp; Business Systems Portfolio">
+      <span aria-hidden="true">←</span>
+      <span>Laravel &amp; Systems</span>
+    </a>
+    <button class="sound-pill" id="soundPill" type="button" aria-pressed="false" aria-label="Play studio music">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-pill__txt">Sound off</span>
+    </button>
+    <a class="btn btn--gold btn--sm" href="#contact">Start a project</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="../index.html" style="font-family:var(--mono);font-size:15px;color:var(--gold);margin-bottom:10px;">← Back to Corporate Laravel Portfolio</a>
+  <a href="#work">Live Demos</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#packages">Packages</a>
+  <a href="#sound">Sound</a>
+  <a href="#about">About</a>
+  <a href="#faq">FAQ</a>
+  <a class="mobile-menu__cta" href="#contact">Start a project →</a>
+</div>
+
+<main id="top">
+
+<!-- ===================== HERO + 3D ROTATING BRAND RING ===================== -->
+<section class="hero" aria-label="Introduction">
+  <canvas class="hero__gl" id="ring" aria-hidden="true"></canvas>
+  <div class="hero__fallback" aria-hidden="true">
+    <img src="../assets/uiux/quellume-640.webp" alt="" />
+    <img src="../assets/uiux/kore-640.webp" alt="" />
+    <img src="../assets/uiux/gym-640.webp" alt="" />
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <p class="hero__hint" aria-hidden="true">Drag the ring <span>·</span> tap any brand experience to open it live</p>
+
+  <div class="hero__tip" id="ringTip" role="status" aria-live="polite">
+    <span class="hero__tip-name"></span>
+    <span class="hero__tip-go">Open live demo ↗</span>
+  </div>
+
+  <div class="hero__copy">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Creative UI/UX Division · UK, US, UAE, Europe &amp; Australia</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Websites people</span></span>
+      <span class="line"><span><em>can’t scroll past.</em></span></span>
+    </h1>
+    <div class="hero__row">
+      <p class="hero__lede">I’m <strong>Muhammad Ghufran Naseer</strong>. My creative UI/UX studio designs and engineers cinematic 3D product launches, high-converting clinic &amp; gym booking platforms, and interactive e-commerce storefronts that turn visitors into customers.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold" href="#contact">Request a homepage concept</a>
+        <a class="btn btn--ghost" href="#work">Explore 13 live demos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-label="Creative studio capabilities">
+  <button type="button" class="marquee__toggle" id="marqueeToggle" aria-label="Pause scrolling services banner">Pause</button>
+  <div class="marquee__track">
+    <span>3D product launches</span><i>✦</i>
+    <span>Clinic &amp; dental booking UX</span><i>✦</i>
+    <span>Fitness &amp; gym memberships</span><i>✦</i>
+    <span>Fashion &amp; streetwear drops</span><i>✦</i>
+    <span>Luxury e-commerce storefronts</span><i>✦</i>
+    <span>Interactive quote calculators</span><i>✦</i>
+    <span>Core Web Vitals &amp; SEO</span><i>✦</i>
+    <span>3D product launches</span><i>✦</i>
+    <span>Clinic &amp; dental booking UX</span><i>✦</i>
+    <span>Fitness &amp; gym memberships</span><i>✦</i>
+    <span>Fashion &amp; streetwear drops</span><i>✦</i>
+    <span>Luxury e-commerce storefronts</span><i>✦</i>
+    <span>Interactive quote calculators</span><i>✦</i>
+    <span>Core Web Vitals &amp; SEO</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ===================== 01 13 LIVE BRAND & 3D UI/UX EXPERIENCES ===================== -->
+<section class="section work" id="work" aria-labelledby="workTitle">
+  <div class="section__head">
+    <p class="kicker">01 Interactive Brand &amp; 3D UI/UX Showcase</p>
+    <h2 id="workTitle">Every experience is <em>live.</em><br />Click one and feel it.</h2>
+    <p class="section__sub">No static Figma JPEGs or slideshows, these are 13 real interactive web experiences you can scroll, rotate in 3D, drag, calculate, and test booking flows on right now.</p>
+  </div>
+
+  <div class="work__grid">
+    <a class="card card--xl" href="../showcase/quellume/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/quellume-640.avif 640w, ../assets/uiux/quellume-1024.avif 1024w" sizes="(max-width: 640px) 92vw, 90vw" />
+          <img src="../assets/uiux/quellume-1024.webp" alt="Quellume luxury fragrance website with WebGL fluid shader and 3D glass bottle" width="1024" height="474" fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Luxury Fragrance · Custom WebGL Fluid &amp; 3D Bottle</p>
+        <h3>Quellume Nº 7</h3>
+        <p>A scent you can almost see, real-time fluid simulation swirls around your cursor with interactive bottle sizing.</p>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/kore/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/kore-640.avif 640w, ../assets/uiux/kore-1024.avif 1024w" sizes="(max-width: 640px) 92vw, 46vw" />
+          <img src="../assets/uiux/kore-640.webp" alt="Kore Glide 1 3D Running Shoe Product Launch" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Footwear Launch · Three.js GLTF &amp; Colourway Studio</p>
+        <h3>Kore Glide 1</h3>
+        <p>Scroll-choreographed 3D running shoe chapters with live real-time colourway switching.</p>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/zeroknot/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/zeroknot-640.avif 640w, ../assets/uiux/zeroknot-1024.avif 1024w" sizes="(max-width: 640px) 92vw, 46vw" />
+          <img src="../assets/uiux/zeroknot-640.webp" alt="ZERO/KNOT Streetwear Drop Interactive Clothing Rail" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Streetwear E-Commerce · Spring-Physics Product Rail</p>
+        <h3>ZERO/KNOT Drop 03</h3>
+        <p>Drag 8 heavyweight hoodies along a physics-driven rail with virtual fitting room and drop countdown.</p>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/gym/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/gym-640.avif 640w, ../assets/uiux/gym-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/gym-640.webp" alt="KILN Athletic Club 3D Fitness Website" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Fitness &amp; Gym · 3D Kettlebell &amp; Plan Finder</p>
+        <h3>KILN Athletic Club</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/dental/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/dental-640.avif 640w, ../assets/uiux/dental-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/dental-640.webp" alt="Ivory & Oak Dental Interactive Shade Guide & Booking" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Dental Clinic · Shade Slider &amp; 4-Step Booking</p>
+        <h3>Ivory &amp; Oak Dental</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/medspa/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/medspa-640.avif 640w, ../assets/uiux/medspa-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/medspa-640.webp" alt="Solenne Skin Atelier 3D Glass & MedSpa Membership UX" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Aesthetics &amp; MedSpa · 3D Glass &amp; Calculator</p>
+        <h3>Solenne Skin Atelier</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/hvac/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/hvac-640.avif 640w, ../assets/uiux/hvac-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/hvac-640.webp" alt="Blue Norther Heating & Air 3D Smart HVAC UI" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Home Services · 3D Thermostat &amp; Diagnostics</p>
+        <h3>Blue Norther Heating &amp; Air</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/brim/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/brim-640.avif 640w, ../assets/uiux/brim-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/brim-640.webp" alt="Brim Cola 3D Beverage Can Flavour Switcher" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">D2C Beverage · 3D Can Flavour Carousel</p>
+        <h3>Brim Craft Cola</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/spa/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/spa-640.avif 640w, ../assets/uiux/spa-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/spa-640.webp" alt="HUSH Bathhouse & Spa Luxury Reservation UX" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Hospitality &amp; Wellness · Ritual Booking</p>
+        <h3>HUSH Bathhouse &amp; Spa</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/coffee/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/coffee-640.avif 640w, ../assets/uiux/coffee-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/coffee-640.webp" alt="Pecan & Pour Specialty Coffee Roastery & Menu UX" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Cafe &amp; Roastery · Editorial Ordering UX</p>
+        <h3>Pecan &amp; Pour Coffee</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/barber/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/barber-640.avif 640w, ../assets/uiux/barber-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/barber-640.webp" alt="Gold Chair Barber Chair Booking Interface" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Grooming Lounge · Instant Chair Reservation</p>
+        <h3>Gold Chair Barber</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/cleaning/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/cleaning-640.avif 640w, ../assets/uiux/cleaning-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/cleaning-640.webp" alt="Casa Clara Residential Cleaning Instant Price Estimator" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Local Service · Live Room Quote Estimator</p>
+        <h3>Casa Clara Cleaning</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+
+    <a class="card" href="../showcase/nails/index.html" target="_blank" rel="noopener" data-tilt>
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/uiux/nails-640.avif 640w, ../assets/uiux/nails-1024.avif 1024w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 30vw" />
+          <img src="../assets/uiux/nails-640.webp" alt="Maison Ten Nail Studio Shade Try-On & Appointment UX" width="1024" height="474" loading="lazy" decoding="async" />
+        </picture>
+      </figure>
+      <div class="card__body">
+        <p class="card__meta">Beauty Atelier · Shade Try-On &amp; Calendar</p>
+        <h3>Maison Ten Nail Studio</h3>
+        <span class="card__go">Open live ↗</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== 02 BRAND & UI/UX SERVICES ===================== -->
+<section class="section services" id="services" aria-labelledby="servicesTitle">
+  <div class="section__head">
+    <p class="kicker">02 What We Craft for Brands</p>
+    <h2 id="servicesTitle">Visual theatre in front.<br /><em>Real</em> engineering underneath.</h2>
+    <p class="section__sub">Designed for consumer brands, e-commerce founders, gyms, clinics, and hospitality teams who want unforgettable UI/UX backed by a senior full-stack engineer.</p>
+  </div>
+
+  <ol class="svc">
+    <li class="svc__item">
+      <span class="svc__n">01</span>
+      <div class="svc__main">
+        <h3>Cinematic 3D &amp; WebGL Product Launches</h3>
+        <p>Real-time Three.js product models, fluid shaders, interactive colourway switchers, and scroll-driven storytelling, engineered to load fast and run smoothly on everyday phones.</p>
+      </div>
+      <div class="svc__proof">
+        <span>Live proof</span>
+        <a href="../showcase/kore/index.html" target="_blank" rel="noopener">Kore Glide 3D ↗</a>
+        <a href="../showcase/quellume/index.html" target="_blank" rel="noopener">Quellume Fluid ↗</a>
+        <a href="../showcase/brim/index.html" target="_blank" rel="noopener">Brim Cola 3D ↗</a>
+      </div>
+    </li>
+
+    <li class="svc__item">
+      <span class="svc__n">02</span>
+      <div class="svc__main">
+        <h3>High-Converting E-Commerce &amp; Drop Storefronts</h3>
+        <p>Bespoke WooCommerce or custom storefronts with tactile product rails, shade/fit selectors, countdown drops, Stripe/PayPal checkout, and sub-second LiteSpeed performance.</p>
+      </div>
+      <div class="svc__proof">
+        <span>Live proof</span>
+        <a href="../showcase/zeroknot/index.html" target="_blank" rel="noopener">ZERO/KNOT Drop ↗</a>
+        <a href="../showcase/nails/index.html" target="_blank" rel="noopener">Maison Ten ↗</a>
+      </div>
+    </li>
+
+    <li class="svc__item">
+      <span class="svc__n">03</span>
+      <div class="svc__main">
+        <h3>Fitness, Gym &amp; Wellness Club Experiences</h3>
+        <p>Interactive membership plan quizzes, live class timetable boards, founding-member offer funnels, and free-pass booking flows built to convert local traffic into recurring members.</p>
+      </div>
+      <div class="svc__proof">
+        <span>Live proof</span>
+        <a href="../showcase/gym/index.html" target="_blank" rel="noopener">KILN Athletic Club ↗</a>
+        <a href="../showcase/spa/index.html" target="_blank" rel="noopener">HUSH Bathhouse ↗</a>
+      </div>
+    </li>
+
+    <li class="svc__item">
+      <span class="svc__n">04</span>
+      <div class="svc__main">
+        <h3>Clinics, Dental, MedSpa &amp; Local Service Booking</h3>
+        <p>Visual treatment explorers, interactive price &amp; savings calculators, instant room/service estimators, and multi-step appointment calendars connected directly to WhatsApp, SMS, or CRM.</p>
+      </div>
+      <div class="svc__proof">
+        <span>Live proof</span>
+        <a href="../showcase/dental/index.html" target="_blank" rel="noopener">Ivory &amp; Oak Dental ↗</a>
+        <a href="../showcase/medspa/index.html" target="_blank" rel="noopener">Solenne MedSpa ↗</a>
+        <a href="../showcase/hvac/index.html" target="_blank" rel="noopener">Blue Norther ↗</a>
+      </div>
+    </li>
+
+    <li class="svc__item">
+      <span class="svc__n">05</span>
+      <div class="svc__main">
+        <h3>Full-Stack Backend, Custom CRM &amp; Portal Power</h3>
+        <p>Need custom booking dashboards, role-based portals, Stripe/QuickBooks sync, or custom Laravel APIs behind the UI? Our enterprise engineering division builds the complete backend in-house.</p>
+      </div>
+      <div class="svc__proof">
+        <span>Enterprise division</span>
+        <a href="../index.html#projects">11 Laravel &amp; CMS Case Studies →</a>
+      </div>
+    </li>
+  </ol>
+
+  <div class="industries">
+    <p class="kicker">Built for</p>
+    <ul>
+      <li>D2C &amp; Fashion Brands</li>
+      <li>Gyms &amp; Athletic Clubs</li>
+      <li>Dental &amp; Medical Aesthetics</li>
+      <li>Spas, Salons &amp; Grooming</li>
+      <li>Cafes, Beverages &amp; Hospitality</li>
+      <li>Home &amp; Trade Services</li>
+      <li>Product Launches &amp; Agencies</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 03 PROCESS ===================== -->
+<section class="section process" id="process" aria-labelledby="processTitle">
+  <div class="section__head">
+    <p class="kicker">03 How It Works</p>
+    <h2 id="processTitle">From first sketch to<br /><em>live</em> launch, directly with me.</h2>
+  </div>
+  <div class="steps">
+    <article class="step">
+      <span class="step__n">01</span>
+      <h3>Visual direction &amp; UX flow</h3>
+      <p>Tell me about your brand, store, or clinic. We align on aesthetic mood, interactive elements, and the exact booking or checkout conversion goal.</p>
+    </article>
+    <article class="step">
+      <span class="step__n">02</span>
+      <h3>Fixed scope &amp; milestone price</h3>
+      <p>You receive a written breakdown of pages, interactive 3D/UX components, CMS or backend setup, and exact delivery dates upfront.</p>
+    </article>
+    <article class="step">
+      <span class="step__n">03</span>
+      <h3>Build on a live staging link</h3>
+      <p>Review real animations, mobile responsiveness, and interactive flows in your browser as they come together, no waiting in the dark.</p>
+    </article>
+    <article class="step">
+      <span class="step__n">04</span>
+      <h3>Speed-tuned launch &amp; SEO</h3>
+      <p>Domain, SSL, Core Web Vitals tuning, structured SEO schema, analytics, and booking/payment connections handed over ready to scale.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== 04 BRAND & UI/UX PACKAGES ===================== -->
+<section class="section fiverr" id="packages" aria-labelledby="packagesTitle">
+  <div class="section__head">
+    <p class="kicker">04 Studio Packages</p>
+    <h2 id="packagesTitle">Transparent packages for<br /><em>brands</em> &amp; local leaders.</h2>
+    <p class="fiverr__lead">Choose a focused UI/UX build, a signature 3D product experience, or a complete interactive storefront paired with WordPress/WooCommerce or a custom Laravel backend.</p>
+  </div>
+
+  <div class="gigs">
+    <article class="gig">
+      <p class="gig__cat">Business, Clinic &amp; Gym UX</p>
+      <h3>Conversion Websites That Book</h3>
+      <p class="gig__pitch">Bespoke UI/UX for clinics, gyms, salons, cafes, and service brands with interactive estimators and booking flows.</p>
+      <ul class="gig__tiers">
+        <li><div><b>High-Impact Landing Page</b><span>Custom UX, interactive booking/quote section, mobile speed &amp; SEO</span></div><em>$500</em></li>
+        <li><div><b>Multi-Section Brand / Clinic Site</b><span>4–6 bespoke pages/sections, calculator or schedule &amp; CMS setup</span></div><em>$850</em></li>
+        <li><div><b>Full Flagship + CRM/WhatsApp</b><span>Complete custom theme, booking funnel, analytics &amp; automations</span></div><em>$1,200</em></li>
+      </ul>
+      <a class="btn btn--ghost gig__cta" href="#contact" data-select-chip="Clinic / Gym / Business Booking UX">Start a business site →</a>
+    </article>
+
+    <article class="gig gig--feature">
+      <p class="gig__cat">Signature · Three.js &amp; WebGL</p>
+      <h3>Cinematic 3D Brand Websites</h3>
+      <p class="gig__pitch">Unforgettable scroll-driven 3D product launches and WebGL experiences tailored for mobile and desktop.</p>
+      <ul class="gig__tiers">
+        <li><div><b>3D Hero + Launch Landing</b><span>Interactive Three.js hero scene, scroll reveals &amp; lead capture</span></div><em>$750</em></li>
+        <li><div><b>Multi-Chapter 3D Story</b><span>Choreographed 3D scroll chapters, colour/variant switcher &amp; sound</span></div><em>$1,400</em></li>
+        <li><div><b>Bespoke WebGL + Full Site</b><span>Custom shaders, 3D product explorer, full brand pages &amp; SEO</span></div><em>$2,200</em></li>
+      </ul>
+      <a class="btn btn--gold gig__cta" href="#contact" data-select-chip="3D Product / Brand Website">Start a 3D experience →</a>
+    </article>
+
+    <article class="gig">
+      <p class="gig__cat">E-Commerce &amp; Custom Portals</p>
+      <h3>Interactive Stores &amp; Full-Stack</h3>
+      <p class="gig__pitch">Pair luxury frontend UI/UX with WooCommerce or a custom Laravel booking/customer portal.</p>
+      <ul class="gig__tiers">
+        <li><div><b>Custom WooCommerce Store</b><span>Bespoke product UX, cart drawer, speed caching &amp; gateways</span></div><em>$800</em></li>
+        <li><div><b>Interactive Drop Storefront</b><span>Physics/3D product showcase + checkout &amp; inventory workflows</span></div><em>$1,500</em></li>
+        <li><div><b>UI/UX + Custom Laravel Portal</b><span>Luxury brand frontend backed by custom multi-role Laravel app</span></div><em>$2,000+</em></li>
+      </ul>
+      <a class="btn btn--ghost gig__cta" href="#contact" data-select-chip="E-Commerce / Interactive Storefront">Scope a store or portal →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== 05 STUDIO SOUND ===================== -->
+<section class="section sound" id="sound" aria-labelledby="soundTitle">
+  <div class="sound__grid">
+    <div class="sound__copy">
+      <p class="kicker">05 Studio Sound</p>
+      <h2 id="soundTitle">Put on a track<br />while you <em>explore.</em></h2>
+      <p class="section__sub">Three ambient tracks synthesized live in your browser using the Web Audio API, no MP3s downloaded, and the 3D hero ring subtly breathes with the beat.</p>
+
+      <ul class="tracks" role="list">
+        <li>
+          <button class="track is-active" type="button" data-track="0">
+            <span class="track__n">01</span>
+            <span class="track__t">Champagne Hours<small>Warm Rhodes chords · 64 BPM</small></span>
+            <span class="track__state" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="track" type="button" data-track="1">
+            <span class="track__n">02</span>
+            <span class="track__t">Karachi Rain<small>Soft rain &amp; late-night synth arp · 78 BPM</small></span>
+            <span class="track__state" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li>
+          <button class="track" type="button" data-track="2">
+            <span class="track__n">03</span>
+            <span class="track__t">Orbit<small>Deep pulse &amp; gold shimmer · 112 BPM</small></span>
+            <span class="track__state" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="player" id="player">
+      <canvas class="player__viz" id="viz" width="520" height="520" aria-hidden="true"></canvas>
+      <div class="player__center">
+        <button class="player__play" id="playBtn" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="player__bar">
+        <div>
+          <p class="player__now" id="nowTitle">Champagne Hours</p>
+          <p class="player__sub"><span id="nowTime">0:00</span> · Live Web Audio Synth</p>
+        </div>
+        <div class="player__ctrl">
+          <button type="button" id="prevBtn" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6V6zm3.5 6 8.5 6V6l-8.5 6z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" id="nextBtn" aria-label="Next track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2V6zM6 18l8.5-6L6 6v12z" fill="currentColor"/></svg>
+          </button>
+          <label class="vol" aria-label="Volume">
+            <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 ABOUT ===================== -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="about__grid">
+    <figure class="about__photo" style="aspect-ratio: 16 / 11; background:#0b0b10;">
+      <img src="../og-image.jpg" alt="Muhammad Ghufran Naseer, Creative UI/UX &amp; Full-Stack Engineer" width="1200" height="630" loading="lazy" decoding="async" style="object-fit:contain; padding:18px; filter:none;" />
+      <figcaption class="about__badge">Karachi · GMT+5 &amp; Glasgow UK<br />Serving UK · US · UAE · Europe &amp; AU</figcaption>
+    </figure>
+    <div class="about__copy">
+      <p class="kicker">06 Behind the Studio</p>
+      <h2 id="aboutTitle">Creative craft meets<br /><em>senior</em> engineering.</h2>
+      <p class="about__lede">I’m <strong>Muhammad Ghufran Naseer</strong>. Most creative designers stop at static mockups, while most backend developers ignore visual emotion. This studio bridges both: luxury 3D &amp; conversion UI/UX on the surface, backed by years of production Laravel, WooCommerce, and API engineering underneath.</p>
+      <dl class="facts">
+        <div><dt>Frontend &amp; 3D</dt><dd>Three.js · WebGL / GLSL · Modern CSS Motion · Responsive Conversion UX</dd></div>
+        <div><dt>Store &amp; CMS</dt><dd>Custom WordPress Themes · WooCommerce · LiteSpeed Cache · Rank Math SEO</dd></div>
+        <div><dt>Backend Power</dt><dd>Laravel 10–12 · Livewire 3 · Custom Booking/CRM Portals · Stripe &amp; PayPal</dd></div>
+        <div><dt>Enterprise Hub</dt><dd><a href="../index.html" style="color:var(--gold-2);border-bottom:1px solid rgba(212,176,122,.4);">Switch to Corporate Laravel &amp; Systems Portfolio →</a></dd></div>
+      </dl>
+      <div class="about__links">
+        <a class="btn btn--ghost btn--sm" href="../index.html">← Corporate Engineering Portfolio</a>
+        <a class="link" href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener">Profile (PDF) ↗</a>
+        <a class="link" href="https://github.com/GhufranNaseer" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="link" href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 FAQ ===================== -->
+<section class="section faq" id="faq" aria-labelledby="faqTitle">
+  <div class="faq__grid">
+    <div class="section__head">
+      <p class="kicker">07 Answers</p>
+      <h2 id="faqTitle">Questions brands<br />usually <em>ask.</em></h2>
+    </div>
+
+    <div class="faq__list">
+      <details class="faq__item" open>
+        <summary><h3 class="faq__q">Will a 3D or interactive website feel slow on mobile phones?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+        <p class="faq__a">No. Every 3D scene here initializes after first paint (`requestIdleCallback`), pauses rendering automatically when scrolled offscreen, reduces particle counts on mobile viewports, and serves lightweight AVIF/WebP imagery so mobile visitors get smooth 60fps scrolling.</p>
+      </details>
+
+      <details class="faq__item">
+        <summary><h3 class="faq__q">Can we edit text, prices, products, or bookings ourselves after launch?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+        <p class="faq__a">Yes. Depending on your workflow, I can wire your design into a clean custom WordPress/WooCommerce dashboard or a tailored Laravel admin panel so your team can update products, schedules, and leads without touching code.</p>
+      </details>
+
+      <details class="faq__item">
+        <summary><h3 class="faq__q">Can you customize one of the 13 industry concepts above for our brand?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+        <p class="faq__a">Absolutely. Whether you run a gym, dental/aesthetic clinic, D2C fragrance or apparel store, cafe, or home-service company, we can adapt any interactive flow here to your exact brand identity, photography, 3D product model, and booking/checkout stack.</p>
+      </details>
+
+      <details class="faq__item">
+        <summary><h3 class="faq__q">What if we also need a custom CRM, portal, or payment/API integration?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+        <p class="faq__a">That’s my core engineering specialty. You can explore my <a href="../index.html">Corporate Laravel &amp; Business Systems Portfolio</a> to see 11 production CRM, PMS, registration, and multi-gateway billing systems built for international clients.</p>
+      </details>
+
+      <details class="faq__item">
+        <summary><h3 class="faq__q">How fast can we launch and how do we collaborate across timezones?</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+        <p class="faq__a">Focused landing pages and clinic/business sites typically launch in 1–2 weeks; multi-chapter 3D brand builds or custom storefronts take 2–4 weeks. I maintain daily overlap across UK, European, UAE, and US business hours with a live staging link from week one.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 CONTACT ===================== -->
+<section class="section contact" id="contact" aria-labelledby="contactTitle">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="section__head section__head--center">
+    <p class="kicker">08 Start Your Brand Project</p>
+    <h2 id="contactTitle">Tell me what your <em>brand</em><br />wants to launch.</h2>
+    <p class="section__sub">Share your brand, store, gym, or clinic idea, I reply personally within 24 hours with visual direction ideas and a clear milestone quote.</p>
+  </div>
+
+  <form class="brief" id="brief" novalidate>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <fieldset>
+      <legend>What are we building?</legend>
+      <div class="chips" data-multi>
+        <button type="button" class="chip" data-val="3D Product / Brand Website">3D product / brand website</button>
+        <button type="button" class="chip" data-val="E-Commerce / Interactive Storefront">E-commerce / fashion drop</button>
+        <button type="button" class="chip" data-val="Clinic / Gym / Business Booking UX">Clinic / Dental / MedSpa UX</button>
+        <button type="button" class="chip" data-val="Fitness / Gym / Hospitality Website">Gym / Fitness / Hospitality</button>
+        <button type="button" class="chip" data-val="Interactive Quote Calculator & Funnel">Interactive calculator / booking</button>
+        <button type="button" class="chip" data-val="UI/UX + Custom Laravel / WordPress CMS">UI/UX + WordPress or Laravel backend</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Estimated budget (USD)</legend>
+      <div class="chips" data-single data-budget>
+        <button type="button" class="chip" data-val="$500–$1,000">$500 – $1,000</button>
+        <button type="button" class="chip" data-val="$1,000–$2,000">$1,000 – $2,000</button>
+        <button type="button" class="chip" data-val="$2,000–$5,000">$2,000 – $5,000</button>
+        <button type="button" class="chip" data-val="$5,000+">$5,000+</button>
+        <button type="button" class="chip" data-val="Exploring scope">Not sure yet</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Expected timeline</legend>
+      <div class="chips" data-single data-timeline>
+        <button type="button" class="chip" data-val="Urgent (1–2 weeks)">Urgent (1–2 weeks)</button>
+        <button type="button" class="chip" data-val="Standard (2–4 weeks)">Standard (2–4 weeks)</button>
+        <button type="button" class="chip" data-val="1–2 months">1–2 months</button>
+        <button type="button" class="chip" data-val="Flexible / Exploring scope">Flexible / Exploring</button>
+      </div>
+    </fieldset>
+
+    <div class="brief__fields">
+      <label><span>Your name *</span><input id="briefName" type="text" name="name" autocomplete="name" required placeholder="Your full name" /></label>
+      <label><span>Email *</span><input id="briefEmail" type="email" name="email" autocomplete="email" required placeholder="you@brand.com" /></label>
+      <label><span>Brand or current website (optional)</span><input type="text" name="biz" autocomplete="organization" placeholder="Brand name or current URL" /></label>
+      <label class="wide"><span>Project vision</span><textarea name="msg" rows="4" placeholder="Tell me about your product, store, gym, or clinic, or mention which of the 13 live demos above caught your eye…"></textarea></label>
+    </div>
+
+    <p class="brief__err" id="briefErr" role="alert" aria-live="polite"></p>
+
+    <div class="brief__send">
+      <button class="btn btn--gold" type="submit" data-via="email"><span class="btn__label">Send project brief</span></button>
+      <button class="btn btn--wa" type="submit" data-via="wa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Send on WhatsApp
+      </button>
+    </div>
+  </form>
+
+  <div class="sent" id="sent" hidden tabindex="-1">
+    <span class="sent__icon" aria-hidden="true">✓</span>
+    <h3>Thank you, your brand brief is in my inbox.</h3>
+    <p>I’ll review it and reply within 24 hours. For instant chat, message me on <a href="https://wa.me/923218283392" target="_blank" rel="noopener">WhatsApp (+92 321 8283392)</a>.</p>
+  </div>
+
+  <div class="direct">
+    <a href="mailto:me.ghufrannaseer@gmail.com">me.ghufrannaseer@gmail.com</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://wa.me/923218283392" target="_blank" rel="noopener">WhatsApp +92 321 8283392</a>
+    <span aria-hidden="true">·</span>
+    <a href="../index.html">← Enterprise Laravel &amp; CRM Portfolio</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top" aria-label="Muhammad Ghufran Studio, back to top">
+          <img src="../favicon.png" alt="GN" width="48" height="48" loading="lazy" decoding="async" style="background:#08080b;" />
+          <span>Muhammad Ghufran<em>Studio</em></span>
+        </a>
+        <p class="footer__about">Creative 3D websites, high-converting clinic &amp; gym booking platforms, and interactive e-commerce storefronts by Muhammad Ghufran Naseer.</p>
+        <p class="footer__status"><span class="footer__dot" aria-hidden="true"></span>Available for new brand builds · Worldwide</p>
+        <p class="footer__time">Karachi · <span id="footTime">PKT</span> · Glasgow UK Correspondence</p>
+        <ul class="footer__social" aria-label="Profiles">
+          <li><a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.14h-4z"/></svg></a></li>
+          <li><a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a></li>
+          <li><a href="https://wa.me/923218283392" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.84zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.17.24-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.85-.86 2.07 0 1.22.88 2.4 1 2.56.13.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a></li>
+          <li><a href="mailto:me.ghufrannaseer@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v11H3z M3.5 7l8.5 6.5L20.5 7"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="Divisions and Services">
+        <p class="footer__head">Divisions</p>
+        <a href="../index.html">← Enterprise Laravel &amp; CRM</a>
+        <a href="#services">3D product launches</a>
+        <a href="#services">E-commerce &amp; drops</a>
+        <a href="#services">Clinic &amp; gym booking UX</a>
+        <a href="#packages">Studio packages</a>
+        <a href="../blog/index.html">Engineering blog</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Featured live demos">
+        <p class="footer__head">Featured Demos</p>
+        <a href="../showcase/quellume/index.html" target="_blank" rel="noopener">Quellume Nº 7</a>
+        <a href="../showcase/kore/index.html" target="_blank" rel="noopener">Kore Glide 1</a>
+        <a href="../showcase/gym/index.html" target="_blank" rel="noopener">KILN Athletic Club</a>
+        <a href="../showcase/dental/index.html" target="_blank" rel="noopener">Ivory &amp; Oak Dental</a>
+        <a href="../showcase/zeroknot/index.html" target="_blank" rel="noopener">ZERO/KNOT Drop</a>
+        <a href="#work">All 13 demos →</a>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__head">Get in touch</p>
+        <a href="mailto:me.ghufrannaseer@gmail.com">me.ghufrannaseer@gmail.com</a>
+        <a href="https://wa.me/923218283392" target="_blank" rel="noopener">WhatsApp +92 321 8283392</a>
+        <a href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener">Download Profile (PDF) ↗</a>
+        <a class="btn btn--gold btn--sm footer__btn" href="#contact">Start a project</a>
+      </div>
+    </div>
+
+    <p class="footer__big" aria-hidden="true">Ghufran <em>Studio</em></p>
+
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Muhammad Ghufran Naseer. All rights reserved.</p>
+      <p>6 Valeview Terrace, Glasgow, UK · Creative 3D &amp; Full-Stack Studio</p>
+      <a class="footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<script src="./ring-textures.js"></script>
+<script src="../js/music.js" defer></script>
+<script src="../js/studio.js" defer></script>
+<script type="module">
+/* ==========================================================
+   Hero, 3D rotating ring of 13 live Brand, Store, Fitness,
+   Clinic & 3D Product UI/UX showcases by Muhammad Ghufran.
+   ========================================================== */
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+
+const PROJECTS = [
+  { name: 'Quellume Nº 7 · WebGL Fragrance', img: '../assets/uiux/quellume.webp', url: '../showcase/quellume/index.html' },
+  { name: 'ZERO/KNOT Streetwear Drop UX', img: '../assets/uiux/zeroknot.webp', url: '../showcase/zeroknot/index.html' },
+  { name: 'Ivory & Oak · Dental Clinic UX', img: '../assets/uiux/dental.webp', url: '../showcase/dental/index.html' },
+  { name: 'Maison Ten · Nail Atelier Booking', img: '../assets/uiux/nails.webp', url: '../showcase/nails/index.html' },
+  { name: 'Casa Clara · Instant Quote UX', img: '../assets/uiux/cleaning.webp', url: '../showcase/cleaning/index.html' },
+  { name: 'Gold Chair · Grooming & Booking', img: '../assets/uiux/barber.webp', url: '../showcase/barber/index.html' },
+  { name: 'Pecan & Pour · Specialty Coffee', img: '../assets/uiux/coffee.webp', url: '../showcase/coffee/index.html' },
+  { name: 'Blue Norther · 3D Smart HVAC', img: '../assets/uiux/hvac.webp', url: '../showcase/hvac/index.html' },
+  { name: 'KILN Athletic Club · 3D Fitness', img: '../assets/uiux/gym.webp', url: '../showcase/gym/index.html' },
+  { name: 'Solenne Skin Atelier · 3D MedSpa', img: '../assets/uiux/medspa.webp', url: '../showcase/medspa/index.html' },
+  { name: 'HUSH Bathhouse & Spa', img: '../assets/uiux/spa.webp', url: '../showcase/spa/index.html' },
+  { name: 'Kore Glide 1 · 3D Footwear Launch', img: '../assets/uiux/kore.webp', url: '../showcase/kore/index.html' },
+  { name: 'Brim Cola · 3D Flavour Experience', img: '../assets/uiux/brim.webp', url: '../showcase/brim/index.html' },
+];
+
+const canvas = document.getElementById('ring');
+const tip = document.getElementById('ringTip');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.documentElement.classList.add('no-webgl');
+}
+
+if (renderer) {
+  const go = () => run();
+  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(go, { timeout: 600 });
+  else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(go, { timeout: 600 }), { once: true });
+}
+
+function run() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x08080b, 14, 30);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+
+  const N = PROJECTS.length, R = 6;
+  const SLOT = (Math.PI * 2) / N, TL = SLOT * 0.84;
+  const H = (R * TL) * (474 / 1024);
+
+  const world = new THREE.Group(); scene.add(world);
+  const ring = new THREE.Group(); world.add(ring);
+
+  const loader = new THREE.TextureLoader();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const gold = new THREE.Color(0xd4b07a);
+  const panels = [];
+  const panelGeo = new THREE.CylinderGeometry(R, R, H, 32, 1, true, -TL / 2, TL);
+  const frameGeo = new THREE.CylinderGeometry(R - 0.015, R - 0.015, H + 0.07, 32, 1, true, -TL / 2 - 0.006, TL + 0.012);
+
+  PROJECTS.forEach((p, i) => {
+    const pivot = new THREE.Group(); pivot.rotation.y = i * SLOT; ring.add(pivot);
+    const rawUrl = innerWidth < 760 ? p.img.replace('.webp', '-640.webp') : p.img;
+    const texUrl = (location.protocol === 'file:' && window.__STUDIO_TEXTURES && window.__STUDIO_TEXTURES[p.img])
+      ? window.__STUDIO_TEXTURES[p.img]
+      : rawUrl;
+    const tex = loader.load(texUrl);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0, fog: true });
+    const mesh = new THREE.Mesh(panelGeo, mat);
+    const frame = new THREE.Mesh(frameGeo, new THREE.MeshBasicMaterial({ color: gold, side: THREE.DoubleSide, transparent: true, opacity: 0, fog: true }));
+    const holder = new THREE.Group(); holder.add(frame); holder.add(mesh); pivot.add(holder);
+    mesh.userData = { i };
+    panels.push({ p, pivot, holder, mesh, frame, push: 0, lift: 0 });
+  });
+
+  const railMat = new THREE.MeshBasicMaterial({ color: 0xd4b07a, transparent: true, opacity: 0.55, fog: true });
+  [-1, 1].forEach((s) => {
+    const rail = new THREE.Mesh(new THREE.TorusGeometry(R + 0.02, 0.012, 6, 240), railMat);
+    rail.rotation.x = Math.PI / 2; rail.position.y = s * (H / 2 + 0.32); ring.add(rail);
+  });
+  const ticks = new THREE.Group();
+  for (let i = 0; i < 120; i++) {
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.012, i % 15 === 0 ? 0.16 : 0.06, 0.012), railMat);
+    const a = (i / 120) * Math.PI * 2;
+    t.position.set(Math.sin(a) * (R + 0.02), H / 2 + 0.32 + (i % 15 === 0 ? 0.08 : 0.03), Math.cos(a) * (R + 0.02));
+    ticks.add(t);
+  }
+  ring.add(ticks);
+
+  const core = new THREE.Group(); world.add(core);
+  const lattice = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.25, 1)),
+    new THREE.LineBasicMaterial({ color: 0xe8c992, transparent: true, opacity: 0.45, fog: true })
+  );
+  core.add(lattice);
+  const lattice2 = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.62, 0)),
+    new THREE.LineBasicMaterial({ color: 0xf6e2b8, transparent: true, opacity: 0.7, fog: true })
+  );
+  core.add(lattice2);
+  const glowTex = radialTexture([[0, 'rgba(255,226,170,1)'], [0.25, 'rgba(230,190,120,.55)'], [1, 'rgba(212,176,122,0)']]);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.75 }));
+  glow.scale.setScalar(4.2); core.add(glow);
+
+  const halo = new THREE.Mesh(
+    new THREE.PlaneGeometry(26, 26),
+    new THREE.MeshBasicMaterial({ map: radialTexture([[0, 'rgba(212,176,122,.38)'], [0.42, 'rgba(212,176,122,.08)'], [0.46, 'rgba(212,176,122,.22)'], [0.48, 'rgba(212,176,122,.04)'], [1, 'rgba(212,176,122,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  halo.rotation.x = -Math.PI / 2; halo.position.y = -H / 2 - 1.3; world.add(halo);
+
+  const small = innerWidth < 700;
+  const COUNT = small ? 380 : 900;
+  const pos = new Float32Array(COUNT * 3), seed = new Float32Array(COUNT);
+  for (let i = 0; i < COUNT; i++) {
+    const r = 3 + Math.pow(Math.random(), 0.7) * 13, a = Math.random() * Math.PI * 2;
+    pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = (Math.random() - 0.4) * 9; pos[i * 3 + 2] = Math.sin(a) * r;
+    seed[i] = Math.random();
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dustMat = new THREE.PointsMaterial({
+    size: 0.07, map: radialTexture([[0, 'rgba(255,236,200,1)'], [0.3, 'rgba(240,205,140,.6)'], [1, 'rgba(212,176,122,0)']]),
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85, sizeAttenuation: true, fog: true,
+  });
+  const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust);
+
+  let mobile = false;
+  function layout() {
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    mobile = camera.aspect < 0.9;
+    if (mobile) {
+      camera.fov = 36; camera.position.set(0, 3.6, 23); camera.lookAt(0, 0.4, 0);
+      world.position.set(0, 3.95 + Math.min(0, camera.aspect - 0.46) * 4, 0);
+    } else {
+      camera.fov = 30; camera.position.set(0, 2.8, 18.8); camera.lookAt(0, 0.3, 0);
+      world.position.set(0, 2.45 - Math.max(0, 1.6 - camera.aspect) * 0.9, 0);
+    }
+    camera.updateProjectionMatrix();
+  }
+  layout();
+  addEventListener('resize', layout);
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
+  let rot = -1.0, vel = 0, drag = null, moved = 0, hovered = -1, lastX = 0, px = 0, py = 0, mx = 0, my = 0;
+  const auto = reduce ? 0 : 0.075;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; lastX = e.clientX; moved = 0;
+  });
+  addEventListener('pointermove', (e) => {
+    px = e.clientX; py = e.clientY;
+    mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    moved += Math.abs(dx);
+    if (moved > 6) {
+      if (!canvas.classList.contains('is-drag')) { canvas.classList.add('is-drag'); try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
+      const k = mobile ? 0.008 : 0.0045;
+      rot += dx * k; vel = dx * k * 60;
+    }
+  }, { passive: true });
+
+  const end = (e) => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const wasClick = moved <= 6 && e && e.type === 'pointerup';
+    canvas.classList.remove('is-drag'); drag = null;
+    if (wasClick) {
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      const i = pick();
+      if (i >= 0) window.open(PROJECTS[i].url, '_blank', 'noopener');
+    }
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  canvas.addEventListener('pointerleave', () => { ndc.set(9, 9); });
+
+  let lastScroll = scrollY;
+  addEventListener('scroll', () => { const d = scrollY - lastScroll; lastScroll = scrollY; if (!reduce) vel += d * 0.012; }, { passive: true });
+
+  const meshes = panels.map((p) => p.mesh);
+  const tmp = new THREE.Vector3();
+  function pick() {
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(meshes, false);
+    for (const h of hits) {
+      tmp.copy(h.point); world.worldToLocal(tmp);
+      if (tmp.z > -0.5) return h.object.userData.i;
+    }
+    return -1;
+  }
+
+  let onScreen = true;
+  new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) loopStart(); }, { threshold: 0 }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loopStart(); });
+
+  const clock = new THREE.Clock();
+  const t0 = performance.now();
+  let running = false;
+  const wp = new THREE.Vector3();
+  function loopStart() { if (!running) { running = true; clock.getDelta(); requestAnimationFrame(frame); } }
+
+  function frame() {
+    if (!onScreen || document.hidden) { running = false; return; }
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = (performance.now() - t0) / 1000;
+    const intro = Math.min(1, t / 2.2), ie = 1 - Math.pow(1 - intro, 3);
+    const lvl = window.__audioLevel || 0;
+
+    if (!drag) { vel *= Math.pow(0.04, dt); rot += (vel + auto * (hovered >= 0 ? 0.25 : 1)) * dt; }
+    else vel *= 0.9;
+    ring.rotation.y = rot + (1 - ie) * -0.9;
+
+    const tx = reduce ? 0.06 : 0.06 + my * 0.05, tz = reduce ? 0 : -mx * 0.035;
+    world.rotation.x += (tx - world.rotation.x) * 0.05;
+    world.rotation.z += (tz - world.rotation.z) * 0.05;
+    const s = (0.86 + 0.14 * ie) * (1 + lvl * 0.035);
+    world.scale.setScalar(s);
+
+    const hit = (!drag && ndc.x < 2) ? pick() : -1;
+    if (hit !== hovered) {
+      hovered = hit;
+      canvas.classList.toggle('is-hover', hit >= 0);
+      if (hit >= 0) { tip.querySelector('.hero__tip-name').textContent = PROJECTS[hit].name; tip.classList.add('is-on'); }
+      else tip.classList.remove('is-on');
+    }
+    if (hovered >= 0) tip.style.transform = `translate(${px}px, ${py}px) translate(-50%, -150%)`;
+
+    panels.forEach((pn, i) => {
+      pn.mesh.getWorldPosition(wp);
+      const a = ring.rotation.y + i * SLOT;
+      const facing = Math.cos(a);
+      const b = THREE.MathUtils.smoothstep(facing, -1, 1);
+      const bright = 0.16 + 0.84 * Math.pow(b, 1.4);
+      pn.mesh.material.color.setScalar(bright * (1 + lvl * 0.25));
+      const stagger = THREE.MathUtils.clamp((t - 0.2 - i * 0.12) / 0.9, 0, 1);
+      pn.mesh.material.opacity = stagger;
+      pn.frame.material.opacity = stagger * (0.12 + 0.5 * b) * (i === hovered ? 1.6 : 1);
+      const target = i === hovered ? 1 : 0;
+      pn.push += (target - pn.push) * 0.12;
+      pn.holder.position.z = pn.push * 0.55 + Math.sin(t * 1.3 + i) * 0.03 + lvl * 0.25 * (0.5 + 0.5 * Math.sin(i * 1.7 + t * 4));
+      pn.holder.position.y = Math.sin(t * 0.9 + i * 0.8) * 0.06 + pn.push * 0.1;
+      pn.holder.scale.setScalar(1 + pn.push * 0.04);
+    });
+
+    lattice.rotation.y = t * 0.18; lattice.rotation.x = t * 0.11;
+    lattice2.rotation.y = -t * 0.3; lattice2.rotation.z = t * 0.2;
+    core.scale.setScalar((0.9 + 0.1 * ie) * (1 + lvl * 0.45 + Math.sin(t * 1.6) * 0.02));
+    glow.material.opacity = 0.55 + lvl * 0.45;
+    railMat.opacity = 0.45 + lvl * 0.4;
+    halo.material.opacity = 0.75 + lvl * 0.5;
+
+    const arr = dustGeo.attributes.position.array;
+    for (let i = 0; i < COUNT; i++) {
+      arr[i * 3 + 1] += dt * (0.08 + seed[i] * 0.18) * (1 + lvl * 3);
+      if (arr[i * 3 + 1] > 6) arr[i * 3 + 1] = -4;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+    dust.rotation.y = t * 0.02;
+    dustMat.size = (mobile ? 0.09 : 0.07) * (1 + lvl * 0.8);
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  loopStart();
+}
+
+function radialTexture(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col));
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+</script>
+
+<!-- Tawk.to Live Chat -->
+<script type="text/javascript">
+var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+(function () {
+  if (location.protocol === 'file:') return;
+  var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+  s1.async = true;
+  s1.src = 'https://embed.tawk.to/68d839db5028ac194d1f8a3c/1j66a4168';
+  s1.charset = 'UTF-8';
+  s1.setAttribute('crossorigin', '*');
+  s0.parentNode.insertBefore(s1, s0);
+})();
+</script>
+</body>
+</html>
