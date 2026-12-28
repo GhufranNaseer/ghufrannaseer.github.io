@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2R6EY9P1B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-X2R6EY9P1B');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals | Muhammad Ghufran Naseer</title>
+    <meta name="description" content="Learn why operational spreadsheets eventually fail growing teams and how to architect a resilient Laravel portal with audit trails and state-driven approvals.">
+    <meta name="keywords" content="Laravel custom portal, spreadsheet to web app, business workflow automation, Laravel state machine, audit trail implementation">
+    <meta name="author" content="Muhammad Ghufran Naseer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://ghufrannaseer.github.io/blog/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals/">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="../../favicon.png">
+    <link rel="shortcut icon" type="image/png" href="../../favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+
+    <!-- Open Graph / LinkedIn / Meta -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Muhammad Ghufran Naseer">
+    <meta property="og:title" content="Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals">
+    <meta property="og:description" content="Learn why operational spreadsheets eventually fail growing teams and how to architect a resilient Laravel portal with audit trails and state-driven approvals.">
+    <meta property="og:url" content="https://ghufrannaseer.github.io/blog/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals/">
+    <meta property="og:image" content="https://ghufrannaseer.github.io/blog/images/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals">
+    <meta property="article:published_time" content="2026-12-28T23:12:57.253Z">
+    <meta property="article:author" content="Muhammad Ghufran Naseer">
+    <meta property="article:section" content="Custom Laravel Systems">
+    <meta property="article:tag" content="Laravel">
+    <meta property="article:tag" content="Business Logic">
+    <meta property="article:tag" content="RBAC">
+    <meta property="article:tag" content="System Architecture">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals">
+    <meta name="twitter:description" content="Learn why operational spreadsheets eventually fail growing teams and how to architect a resilient Laravel portal with audit trails and state-driven approvals.">
+    <meta name="twitter:image" content="https://ghufrannaseer.github.io/blog/images/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals.webp">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="../../styles.css">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BlogPosting",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://ghufrannaseer.github.io/blog/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals/"
+            },
+            "headline": "Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals",
+            "description": "Learn why operational spreadsheets eventually fail growing teams and how to architect a resilient Laravel portal with audit trails and state-driven approvals.",
+            "image": [
+                "https://ghufrannaseer.github.io/blog/images/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals.webp"
+            ],
+            "datePublished": "2026-12-28T23:12:57.253Z",
+            "dateModified": "2026-12-28T23:12:57.253Z",
+            "articleSection": "Custom Laravel Systems",
+            "keywords": "Laravel custom portal, spreadsheet to web app, business workflow automation, Laravel state machine, audit trail implementation",
+            "author": {
+                "@type": "Person",
+                "name": "Muhammad Ghufran Naseer",
+                "url": "https://ghufrannaseer.github.io",
+                "sameAs": [
+                    "https://github.com/GhufranNaseer",
+                    "https://www.linkedin.com/in/ghufran-naseer/"
+                ]
+            },
+            "publisher": {
+                "@type": "Person",
+                "name": "Muhammad Ghufran Naseer",
+                "url": "https://ghufrannaseer.github.io"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://ghufrannaseer.github.io/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Articles",
+                    "item": "https://ghufrannaseer.github.io/blog/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals",
+                    "item": "https://ghufrannaseer.github.io/blog/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals/"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+</head>
+<body class="light-theme">
+    <script>(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.body.className=t+'-theme';}catch(e){}})();</script>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo" data-testid="header-logo">
+                    <a href="../../index.html" class="logo-link">
+                        <span class="logo-mark" aria-hidden="true">MG</span>
+                        <span class="logo-text">Muhammad Ghufran</span>
+                    </a>
+                </div>
+                <nav class="nav-desktop" aria-label="Primary">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
+                    <a href="../../blog/">Articles</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
+                    <a href="../../index.html#contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    <a href="../../index.html#contact" class="btn-primary header-cta" style="text-decoration:none;">
+                        Discuss Project
+                    </a>
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                        <i data-lucide="menu" class="menu-icon"></i>
+                        <i data-lucide="x" class="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mobile-menu" id="mobile-menu">
+                <nav class="mobile-nav" aria-label="Mobile">
+                    <a href="../../index.html#services">Services &amp; Pricing</a>
+                    <a href="../../index.html#about">Capabilities</a>
+                    <a href="../../index.html#projects">Case Studies</a>
+                    <a href="../../blog/">Articles</a>
+                    <a href="../../index.html#testimonials">How I Work</a>
+                    <a href="../../index.html#contact">Contact</a>
+                    <div class="mobile-theme-toggle">
+                        <span class="mobile-theme-label">Theme</span>
+                        <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
+                            <i data-lucide="sun" class="sun-icon"></i>
+                            <i data-lucide="moon" class="moon-icon"></i>
+                        </button>
+                    </div>
+                    <a href="../../index.html#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="blog-article-main">
+        <article class="blog-article-container" itemscope itemtype="https://schema.org/BlogPosting">
+            <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+                <a href="../../index.html">Home</a>
+                <span>/</span>
+                <a href="../../blog/">Articles</a>
+                <span>/</span>
+                <span>Custom Laravel Systems</span>
+            </nav>
+
+            <header class="blog-article-header">
+                <div class="blog-article-meta">
+                    <span class="blog-category-badge">Custom Laravel Systems</span>
+                    <span class="blog-meta-item">
+                        <i data-lucide="calendar"></i>
+                        <time datetime="2026-12-28T23:12:57.253Z" itemprop="datePublished">December 29, 2026</time>
+                    </span>
+                    <span class="blog-meta-item">
+                        <i data-lucide="clock"></i>
+                        <span>5 min read</span>
+                    </span>
+                    <span class="blog-meta-item" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                        <i data-lucide="user"></i>
+                        <span itemprop="name">Muhammad Ghufran Naseer</span>
+                    </span>
+                </div>
+
+                <h1 class="blog-article-title" itemprop="headline">Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals</h1>
+                <p class="blog-article-subtitle" itemprop="description">Learn why operational spreadsheets eventually fail growing teams and how to architect a resilient Laravel portal with audit trails and state-driven approvals.</p>
+
+                <div class="blog-share-bar">
+                    <span class="blog-share-label">Share:</span>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fghufrannaseer.github.io%2Fblog%2Fbeyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals%2F" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on LinkedIn">
+                        <i data-lucide="linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fghufrannaseer.github.io%2Fblog%2Fbeyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals%2F&text=Beyond%20the%20Shared%20Spreadsheet%3A%20Transitioning%20to%20State-Driven%20Laravel%20Portals" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on X">
+                        <i data-lucide="share-2"></i> X / Twitter
+                    </a>
+                    <button type="button" id="copy-link-btn" class="blog-share-btn">
+                        <i data-lucide="link"></i> <span class="copy-label">Copy Link</span>
+                    </button>
+                </div>
+
+                <figure class="blog-cover-figure">
+                    <img src="../../blog/images/beyond-the-shared-spreadsheet-transitioning-to-state-driven-laravel-portals.webp" alt="Beyond the Shared Spreadsheet: Transitioning to State-Driven Laravel Portals" class="blog-cover-img" itemprop="image">
+                </figure>
+            </header>
+
+            <div class="blog-prose" itemprop="articleBody">
+<h2>The Hidden Cost of Spreadsheet Operations</h2><p>For many small to medium enterprises (SMEs), Microsoft Excel or Google Sheets is the first step toward digital transformation. It is flexible, free, and requires no specialized training. However, as a business scales, these spreadsheets evolve from productivity tools into operational liabilities. When multiple departments rely on a single shared file to manage procurement, visitor logs, or project approvals, the system inevitably breaks. Data is overwritten, history is lost, and the lack of structured roles leads to unauthorized changes.</p><p>As a senior engineer, I often see companies reaching a breaking point where the manual effort to verify spreadsheet integrity exceeds the time spent on the actual work. This is the moment to transition to a custom Laravel portal. The goal is not just to replicate the spreadsheet on the web, but to replace static rows with a state-driven workflow engine that enforces business rules automatically.</p><h2>The Audit Trail Deficit</h2><p>The primary failure of a shared spreadsheet is the lack of a verifiable history. While some cloud sheets offer version history, they rarely capture the 'why' behind a change. In a custom Laravel application, we implement an audit trail that records every state transition. This is not merely logging who changed a value, but capturing the context of the business event.</p><p>A robust implementation utilizes Eloquent observers or dedicated activity logging packages to ensure that every sensitive change is immutable. For instance, if a purchase order is approved, the system should record the user ID, the timestamp, the previous status, and the new status in a separate ledger table. This provides a clear path for compliance and troubleshooting that a spreadsheet simply cannot match.</p><h2>Architecting State-Driven Workflows</h2><p>Most manual processes are actually state machines. A request moves from 'Draft' to 'Pending Approval' to 'Approved' or 'Rejected.' In a spreadsheet, this is usually managed by a dropdown column that anyone can edit. This is dangerous because it allows 'illegal' transitions, such as moving a request from 'Rejected' back to 'Approved' without re-verification.</p><p>In Laravel, we define these transitions explicitly. By using a state machine pattern, we ensure that a model can only move to a valid next step. This logic resides in the backend, making it impossible for a user to bypass the workflow via the UI or an API call.</p><pre><code>// Example of a simple state transition check in a Laravel Service
+public function approveRequest(OperationRequest $request, User $user)
+{
+    if (!$request-&gt;canBeApproved()) {
+        throw new InvalidStateTransitionException("Request cannot be approved from current state.");
+    }
+
+    $request-&gt;update([
+        'status' =&gt; RequestStatus::APPROVED,
+        'approved_at' =&gt; now(),
+        'approved_by' =&gt; $user-&gt;id,
+    ]);
+}</code></pre><h2>Enforcing Security with Role-Based Access Control (RBAC)</h2><p>Spreadsheet security is usually binary: you either have access to the file or you do not. This lack of granularity is a significant risk for SMEs handling sensitive vendor data or financial approvals. A custom Laravel portal allows for fine-grained Role-Based Access Control (RBAC).</p><p>Using Laravel's native Gates and Policies, we can define precisely what an 'Editor' can do versus an 'Approver.' For example, a junior staff member might be able to create a record but not see the financial margins associated with it. An operations manager might see the margins but cannot delete the record once it has been sent for external review. This separation of concerns reduces the surface area for human error and internal fraud.</p><h2>The Single Source of Truth vs. Data Silos</h2><p>When departments maintain their own spreadsheets, data silos emerge. The procurement team has one version of a vendor list, while the accounting team has another. Discrepancies lead to missed payments or duplicate orders. A custom Laravel portal centralizes this data into a single relational database.</p><p>By leveraging Eloquent relationships, we ensure data integrity. A 'Vendor' record is linked to 'Invoices,' which are linked to 'Approval Logs.' If a vendor's bank details change, the update happens in one place and is immediately reflected across the entire system. This structural integrity is the foundation of a scalable business system.</p><h2>Implementation Strategy: The MVP Approach</h2><p>Transitioning from a spreadsheet to a custom system does not require a 'big bang' rewrite of every business process. The most successful migrations follow a phased approach:</p><ul><li><strong>Identify the Critical Path:</strong> Choose the one spreadsheet that causes the most friction or has the highest error rate.</li><li><strong>Define the Schema:</strong> Map the spreadsheet columns to structured database fields, ensuring data types (dates, integers, booleans) are strictly enforced.</li><li><strong>Build the State Logic:</strong> Map out the lifecycle of a single record. Who starts it? Who ends it?</li><li><strong>Import and Validate:</strong> Clean the legacy data before migrating it into the new system to prevent 'garbage in, garbage out' scenarios.</li></ul><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Spreadsheet (Manual)</th><th>Laravel Portal (Automated)</th></tr></thead><tbody><tr><td>Data Integrity</td><td>Low (Manual entry errors)</td><td>High (Validation rules)</td></tr><tr><td>Audit Trail</td><td>Basic (Version history)</td><td>Complete (State-change logging)</td></tr><tr><td>Permissions</td><td>Binary (View/Edit)</td><td>Granular (Role-based)</td></tr><tr><td>Scalability</td><td>Slows down with more rows</td><td>Consistent performance</td></tr></tbody></table></div><h2>Closing Considerations</h2><p>Custom software is an investment in operational maturity. While a spreadsheet is easy to start, its long-term cost is hidden in the hours spent fixing broken formulas and reconciling data. By moving to a state-driven Laravel portal, business owners gain more than just a digital tool: they gain a predictable, secure, and auditable environment that allows the team to focus on growth rather than data maintenance. The goal is to build a system that works for the business, rather than forcing the business to work around the limitations of a document.</p>
+            </div>
+
+            <div class="blog-tags-footer">
+                <span class="blog-tag-chip">#Laravel</span><span class="blog-tag-chip">#Business Logic</span><span class="blog-tag-chip">#RBAC</span><span class="blog-tag-chip">#System Architecture</span>
+            </div>
+
+            <aside class="blog-cta-box">
+                <h2 class="blog-cta-title">Need a Custom Laravel System, CRM, or API Integration?</h2>
+                <p class="blog-cta-desc">I help businesses replace spreadsheets, customize management platforms, and connect payment or workflow APIs reliably, with starting scopes from $500.</p>
+                <div class="blog-cta-actions">
+                    <a href="../../index.html#contact" class="btn-primary" style="text-decoration:none;">
+                        Discuss Your Project
+                    </a>
+                    <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20Laravel%20or%20business%20system%20project." target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </aside>
+
+            <aside class="blog-author-box">
+                <div class="blog-author-avatar">MG</div>
+                <div class="blog-author-info">
+                    <div class="blog-author-name">Muhammad Ghufran Naseer</div>
+                    <p class="blog-author-bio">Laravel Developer specializing in custom business management systems, CRM/PMS/EMS platforms, registration portals, and API integrations.</p>
+                    <div class="blog-author-links">
+                        <a href="../../index.html#projects">Case Studies</a>
+                        <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="../../index.html#contact">Discuss Project</a>
+                    </div>
+                </div>
+            </aside>
+
+            <nav class="blog-prev-next" aria-label="Article navigation">
+                <div></div>
+<a href="../the-woocommerce-performance-ceiling-decoupling-design-from-bloat-for-scalable-ro/" class="blog-nav-card blog-nav-card-right">
+            <span class="blog-nav-dir">Older Article <i data-lucide="arrow-right"></i></span>
+            <span class="blog-nav-title">The WooCommerce Performance Ceiling: Decoupling Design from Bloat for Scalable ROI</span>
+         </a>
+            </nav>
+
+            <div class="blog-back-row">
+                <a href="../../blog/" class="btn-outline" style="text-decoration:none;">
+                    <i data-lucide="arrow-left"></i> All Articles
+                </a>
+                <a href="../../index.html#blogs" class="btn-primary" style="text-decoration:none;">
+                    Back to Portfolio
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-name">Muhammad Ghufran Naseer</div>
+                    <p class="footer-tagline">Laravel Developer | Custom Business Systems, CRM &amp; API Integrations</p>
+                    <p class="footer-description">Building and customizing reliable Laravel business platforms, registration portals, and API integrations.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-links-title">Quick Links</h4>
+                    <div class="footer-links-list">
+                        <a href="../../index.html#services">Services &amp; Pricing</a>
+                        <a href="../../index.html#about">Capabilities</a>
+                        <a href="../../index.html#projects">Case Studies</a>
+                        <a href="../../blog/">Articles</a>
+                        <a href="../../index.html#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-connect">
+                    <h4 class="footer-connect-title">Connect</h4>
+                    <div class="footer-connect-list">
+                        <a href="mailto:me.ghufrannaseer@gmail.com">
+                            <i data-lucide="mail"></i>
+                            Email
+                        </a>
+                        <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="message-circle"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="linkedin"></i>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://drive.google.com/file/d/1WB3pzAW-gBEmJHYLA5R-wG2PmJs7jXRH/view" target="_blank" rel="noopener noreferrer" class="footer-profile-btn">
+                            <i data-lucide="download"></i>
+                            Download Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Muhammad Ghufran Naseer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            const ANALYTICS_CONFIG = {
+                CLOUDFLARE_TOKEN: '',
+                GA4_MEASUREMENT_ID: ''
+            };
+
+            if (ANALYTICS_CONFIG.CLOUDFLARE_TOKEN) {
+                const cf = document.createElement('script');
+                cf.defer = true;
+                cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+                cf.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS_CONFIG.CLOUDFLARE_TOKEN }));
+                document.head.appendChild(cf);
+            }
+
+            if (ANALYTICS_CONFIG.GA4_MEASUREMENT_ID) {
+                const ga = document.createElement('script');
+                ga.async = true;
+                ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_CONFIG.GA4_MEASUREMENT_ID);
+                document.head.appendChild(ga);
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', ANALYTICS_CONFIG.GA4_MEASUREMENT_ID, { anonymize_ip: true });
+            }
+
+            const savedTheme = localStorage.getItem('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.body.className = savedTheme + '-theme';
+
+            document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const isDark = document.body.classList.contains('dark-theme');
+                    const next = isDark ? 'light' : 'dark';
+                    document.body.className = next + '-theme';
+                    localStorage.setItem('theme', next);
+                });
+            });
+
+            if (window.matchMedia) {
+                const mq = matchMedia('(prefers-color-scheme: dark)');
+                const followOsTheme = function (e) {
+                    if (!localStorage.getItem('theme')) {
+                        document.body.className = (e.matches ? 'dark' : 'light') + '-theme';
+                    }
+                };
+                if (mq.addEventListener) mq.addEventListener('change', followOsTheme);
+                else if (mq.addListener) mq.addListener(followOsTheme);
+            }
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('active');
+                    mobileBtn.classList.toggle('active');
+                });
+                mobileMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.remove('active');
+                        mobileBtn.classList.remove('active');
+                    });
+                });
+            }
+
+            const copyBtn = document.getElementById('copy-link-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText(window.location.href).then(function () {
+                        const label = copyBtn.querySelector('.copy-label');
+                        if (label) {
+                            const prev = label.textContent;
+                            label.textContent = 'Copied!';
+                            setTimeout(function () { label.textContent = prev; }, 2000);
+                        }
+                    });
+                });
+            }
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        })();
+    </script>
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/68d839db5028ac194d1f8a3c/1j66a4168';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+</body>
+</html>
