@@ -376,7 +376,7 @@ ${articleTagsMeta}
 
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="${basePath}styles.css">
 
     <script type="application/ld+json">
@@ -585,7 +585,7 @@ function renderArchivePage(posts) {
     <meta name="twitter:image" content="${latestImage}">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="${basePath}styles.css">
 
     <script type="application/ld+json">
