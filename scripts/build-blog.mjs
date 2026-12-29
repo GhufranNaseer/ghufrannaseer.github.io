@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import {
   AUTHOR_NAME,
   AUTHOR_SHORT,
@@ -273,8 +274,9 @@ function renderPostPage(post, prevPost, nextPost) {
         keywords,
         author: {
           '@type': 'Person',
+          '@id': `${SITE_URL}/#person`,
           name: AUTHOR_NAME,
-          url: SITE_URL,
+          url: `${SITE_URL}/`,
           sameAs: [
             'https://github.com/GhufranNaseer',
             'https://www.linkedin.com/in/ghufran-naseer/',
@@ -282,8 +284,9 @@ function renderPostPage(post, prevPost, nextPost) {
         },
         publisher: {
           '@type': 'Person',
+          '@id': `${SITE_URL}/#person`,
           name: AUTHOR_NAME,
-          url: SITE_URL,
+          url: `${SITE_URL}/`,
         },
       },
       {
@@ -335,7 +338,11 @@ function renderPostPage(post, prevPost, nextPost) {
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(post.title)} | ${AUTHOR_NAME}</title>
+    <title>${escapeHtml(
+      `${post.title} | ${AUTHOR_NAME}`.length <= 65
+        ? `${post.title} | ${AUTHOR_NAME}`
+        : post.title
+    )}</title>
     <meta name="description" content="${escapeHtml(metaDescription)}">
     <meta name="keywords" content="${escapeHtml(keywords)}">
     <meta name="author" content="${escapeHtml(author)}">
@@ -424,7 +431,7 @@ ${renderHeader(basePath)}
                 </div>
 
                 <figure class="blog-cover-figure">
-                    <img src="${escapeHtml(relativeImage)}" alt="${escapeHtml(post.title)}" class="blog-cover-img" itemprop="image">
+                    <img src="${escapeHtml(relativeImage)}" alt="${escapeHtml(post.title)}" class="blog-cover-img" width="1200" height="630" itemprop="image">
                 </figure>
             </header>
 
@@ -506,7 +513,7 @@ function renderArchivePage(posts) {
       return `
                 <article class="card project-card blog-archive-card" data-category="${escapeHtml(post.category || 'Engineering')}" data-title="${escapeHtml((post.title + ' ' + (post.excerpt || '')).toLowerCase())}">
                     <a href="./${post.slug}/" class="project-image-container" style="display:block;">
-                        <img class="project-image" src="${escapeHtml(relImg)}" alt="${escapeHtml(post.title)}" loading="lazy">
+                        <img class="project-image" src="${escapeHtml(relImg)}" alt="${escapeHtml(post.title)}" width="1200" height="630" loading="lazy">
                     </a>
                     <div class="project-content">
                         <div class="project-category">${escapeHtml(post.category || 'Engineering')}</div>
@@ -538,8 +545,9 @@ function renderArchivePage(posts) {
     url: canonicalUrl,
     author: {
       '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
       name: AUTHOR_NAME,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
   };
 
@@ -653,26 +661,39 @@ ${renderPageScript()}
 }
 
 const STATIC_PAGES = [
-  { path: '/studio/', priority: '0.9', changefreq: 'monthly' },
-  { path: '/showcase/barber/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/brim/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/cleaning/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/coffee/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/dental/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/gym/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/hvac/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/kore/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/medspa/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/nails/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/quellume/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/spa/', priority: '0.6', changefreq: 'yearly' },
-  { path: '/showcase/zeroknot/', priority: '0.6', changefreq: 'yearly' },
+  { path: '/studio/', file: 'studio/index.html' },
+  { path: '/showcase/barber/', file: 'showcase/barber/index.html' },
+  { path: '/showcase/brim/', file: 'showcase/brim/index.html' },
+  { path: '/showcase/cleaning/', file: 'showcase/cleaning/index.html' },
+  { path: '/showcase/coffee/', file: 'showcase/coffee/index.html' },
+  { path: '/showcase/dental/', file: 'showcase/dental/index.html' },
+  { path: '/showcase/gym/', file: 'showcase/gym/index.html' },
+  { path: '/showcase/hvac/', file: 'showcase/hvac/index.html' },
+  { path: '/showcase/kore/', file: 'showcase/kore/index.html' },
+  { path: '/showcase/medspa/', file: 'showcase/medspa/index.html' },
+  { path: '/showcase/nails/', file: 'showcase/nails/index.html' },
+  { path: '/showcase/quellume/', file: 'showcase/quellume/index.html' },
+  { path: '/showcase/spa/', file: 'showcase/spa/index.html' },
+  { path: '/showcase/zeroknot/', file: 'showcase/zeroknot/index.html' },
 ];
+
+function getGitLastMod(relFile, fallbackDate) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', relFile], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8',
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch (_) {}
+  return fallbackDate;
+}
 
 function buildSitemapXml(posts) {
   const latestDate = posts[0]?.publishedAt
     ? new Date(posts[0].publishedAt).toISOString().slice(0, 10)
     : new Date().toISOString().slice(0, 10);
+
+  const homeLastMod = getGitLastMod('index.html', latestDate);
 
   const postUrls = posts
     .map((post) => {
@@ -680,8 +701,6 @@ function buildSitemapXml(posts) {
       return `    <url>
         <loc>${escapeXml(`${SITE_URL}/blog/${post.slug}/`)}</loc>
         <lastmod>${lastmod}</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
     </url>`;
     })
     .join('\n');
@@ -689,9 +708,7 @@ function buildSitemapXml(posts) {
   const staticUrls = STATIC_PAGES
     .map((page) => `    <url>
         <loc>${escapeXml(`${SITE_URL}${page.path}`)}</loc>
-        <lastmod>${latestDate}</lastmod>
-        <changefreq>${page.changefreq}</changefreq>
-        <priority>${page.priority}</priority>
+        <lastmod>${getGitLastMod(page.file, homeLastMod)}</lastmod>
     </url>`)
     .join('\n');
 
@@ -699,15 +716,11 @@ function buildSitemapXml(posts) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>${SITE_URL}/</loc>
-        <lastmod>${latestDate}</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
+        <lastmod>${homeLastMod}</lastmod>
     </url>
     <url>
         <loc>${SITE_URL}/blog/</loc>
         <lastmod>${latestDate}</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>0.9</priority>
     </url>
 ${staticUrls}
 ${postUrls}

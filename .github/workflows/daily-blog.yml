@@ -70,6 +70,15 @@ jobs:
           git pull --rebase origin main
           git push origin main
 
+      - name: Notify IndexNow (Bing and partner search engines)
+        continue-on-error: true
+        run: |
+          sleep 90
+          SLUG=$(node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('data/posts.json','utf8'));process.stdout.write(p[0].slug);")
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json" \
+            -d "{\"host\":\"ghufrannaseer.github.io\",\"key\":\"f4a8c2e91b7d403e8a5c6d9f2b1e0a74\",\"keyLocation\":\"https://ghufrannaseer.github.io/f4a8c2e91b7d403e8a5c6d9f2b1e0a74.txt\",\"urlList\":[\"https://ghufrannaseer.github.io/blog/${SLUG}/\",\"https://ghufrannaseer.github.io/blog/\"]}"
+
       - name: Publish blog highlight and diagram to LinkedIn
         continue-on-error: true
         env:
