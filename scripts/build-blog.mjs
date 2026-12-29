@@ -34,25 +34,25 @@ function renderHeader(basePath) {
         <div class="header-container">
             <div class="header-content">
                 <div class="logo" data-testid="header-logo">
-                    <a href="${basePath}index.html" class="logo-link">
+                    <a href="/" class="logo-link">
                         <span class="logo-mark" aria-hidden="true">MG</span>
                         <span class="logo-text">${AUTHOR_SHORT}</span>
                     </a>
                 </div>
                 <nav class="nav-desktop" aria-label="Primary">
-                    <a href="${basePath}index.html#services">Services &amp; Pricing</a>
-                    <a href="${basePath}index.html#about">Capabilities</a>
-                    <a href="${basePath}index.html#projects">Case Studies</a>
+                    <a href="/#services">Services &amp; Pricing</a>
+                    <a href="/#about">Capabilities</a>
+                    <a href="/#projects">Case Studies</a>
                     <a href="${basePath}blog/">Articles</a>
-                    <a href="${basePath}index.html#testimonials">How I Work</a>
-                    <a href="${basePath}index.html#contact">Contact</a>
+                    <a href="/#testimonials">How I Work</a>
+                    <a href="/#contact">Contact</a>
                 </nav>
                 <div class="header-actions">
                     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                         <i data-lucide="sun" class="sun-icon"></i>
                         <i data-lucide="moon" class="moon-icon"></i>
                     </button>
-                    <a href="${basePath}index.html#contact" class="btn-primary header-cta" style="text-decoration:none;">
+                    <a href="/#contact" class="btn-primary header-cta" style="text-decoration:none;">
                         Discuss Project
                     </a>
                     <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
@@ -63,12 +63,12 @@ function renderHeader(basePath) {
             </div>
             <div class="mobile-menu" id="mobile-menu">
                 <nav class="mobile-nav" aria-label="Mobile">
-                    <a href="${basePath}index.html#services">Services &amp; Pricing</a>
-                    <a href="${basePath}index.html#about">Capabilities</a>
-                    <a href="${basePath}index.html#projects">Case Studies</a>
+                    <a href="/#services">Services &amp; Pricing</a>
+                    <a href="/#about">Capabilities</a>
+                    <a href="/#projects">Case Studies</a>
                     <a href="${basePath}blog/">Articles</a>
-                    <a href="${basePath}index.html#testimonials">How I Work</a>
-                    <a href="${basePath}index.html#contact">Contact</a>
+                    <a href="/#testimonials">How I Work</a>
+                    <a href="/#contact">Contact</a>
                     <div class="mobile-theme-toggle">
                         <span class="mobile-theme-label">Theme</span>
                         <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle theme">
@@ -76,7 +76,7 @@ function renderHeader(basePath) {
                             <i data-lucide="moon" class="moon-icon"></i>
                         </button>
                     </div>
-                    <a href="${basePath}index.html#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
+                    <a href="/#contact" class="btn-primary mobile-cta" style="text-decoration:none;">
                         Discuss Your Project
                     </a>
                 </nav>
@@ -98,11 +98,11 @@ function renderFooter(basePath) {
                 <div class="footer-links">
                     <h4 class="footer-links-title">Quick Links</h4>
                     <div class="footer-links-list">
-                        <a href="${basePath}index.html#services">Services &amp; Pricing</a>
-                        <a href="${basePath}index.html#about">Capabilities</a>
-                        <a href="${basePath}index.html#projects">Case Studies</a>
+                        <a href="/#services">Services &amp; Pricing</a>
+                        <a href="/#about">Capabilities</a>
+                        <a href="/#projects">Case Studies</a>
                         <a href="${basePath}blog/">Articles</a>
-                        <a href="${basePath}index.html#contact">Contact</a>
+                        <a href="/#contact">Contact</a>
                     </div>
                 </div>
                 <div class="footer-connect">
@@ -390,7 +390,7 @@ ${renderHeader(basePath)}
     <main class="blog-article-main">
         <article class="blog-article-container" itemscope itemtype="https://schema.org/BlogPosting">
             <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-                <a href="${basePath}index.html">Home</a>
+                <a href="/">Home</a>
                 <span>/</span>
                 <a href="${basePath}blog/">Articles</a>
                 <span>/</span>
@@ -447,7 +447,7 @@ ${post.contentHtml}
                 <h2 class="blog-cta-title">Need a Custom Laravel System, CRM, or API Integration?</h2>
                 <p class="blog-cta-desc">I help businesses replace spreadsheets, customize management platforms, and connect payment or workflow APIs reliably, with starting scopes from $500.</p>
                 <div class="blog-cta-actions">
-                    <a href="${basePath}index.html#contact" class="btn-primary" style="text-decoration:none;">
+                    <a href="/#contact" class="btn-primary" style="text-decoration:none;">
                         Discuss Your Project
                     </a>
                     <a href="https://wa.me/923218283392?text=Hi%20Muhammad%2C%20I%20read%20your%20article%20and%20would%20like%20to%20discuss%20a%20Laravel%20or%20business%20system%20project." target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">
@@ -462,10 +462,10 @@ ${post.contentHtml}
                     <div class="blog-author-name">${AUTHOR_NAME}</div>
                     <p class="blog-author-bio">Laravel Developer specializing in custom business management systems, CRM/PMS/EMS platforms, registration portals, and API integrations.</p>
                     <div class="blog-author-links">
-                        <a href="${basePath}index.html#projects">Case Studies</a>
+                        <a href="/#projects">Case Studies</a>
                         <a href="https://github.com/GhufranNaseer" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://www.linkedin.com/in/ghufran-naseer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="${basePath}index.html#contact">Discuss Project</a>
+                        <a href="/#contact">Discuss Project</a>
                     </div>
                 </div>
             </aside>
@@ -478,7 +478,7 @@ ${post.contentHtml}
                 <a href="${basePath}blog/" class="btn-outline" style="text-decoration:none;">
                     <i data-lucide="arrow-left"></i> All Articles
                 </a>
-                <a href="${basePath}index.html#blogs" class="btn-primary" style="text-decoration:none;">
+                <a href="/#blogs" class="btn-primary" style="text-decoration:none;">
                     Back to Portfolio
                 </a>
             </div>
@@ -766,6 +766,44 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 }
 
+function updateHomepageBlogCards(posts) {
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  if (!fs.existsSync(indexPath)) return;
+  const startMarker = '<!-- BLOG_CARDS_START -->';
+  const endMarker = '<!-- BLOG_CARDS_END -->';
+  let html = fs.readFileSync(indexPath, 'utf8');
+  if (!html.includes(startMarker) || !html.includes(endMarker)) return;
+
+  const latest = posts.slice(0, 6);
+  const cards = latest
+    .map((post) => {
+      const relImg = resolveRelativeAsset(post.coverImage, '');
+      const dateLabel = formatShortDate(post.publishedAt || post.createdAt);
+      const readingTime = post.readingTime || estimateReadingTime(post.contentHtml || '');
+      return `
+                            <article class="card blog-card">
+                                <a href="blog/${escapeHtml(post.slug)}/" class="blog-card-link" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%;">
+                                    <div class="blog-image-container">
+                                        <img class="blog-image" src="${escapeHtml(relImg)}" alt="${escapeHtml(post.title)}" width="1200" height="630" loading="lazy">
+                                    </div>
+                                    <div class="blog-content">
+                                        <div class="blog-meta">
+                                            <span class="blog-category">${escapeHtml(post.category || 'Engineering')}</span>
+                                            <span class="blog-date">${escapeHtml(dateLabel)} · ${escapeHtml(readingTime)}</span>
+                                        </div>
+                                        <h3 class="blog-title">${escapeHtml(post.title)}</h3>
+                                        <p class="blog-excerpt">${escapeHtml(post.excerpt || '')}</p>
+                                    </div>
+                                </a>
+                            </article>`;
+    })
+    .join('\n');
+
+  const re = new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`);
+  html = html.replace(re, `${startMarker}\n${cards}\n                            ${endMarker}`);
+  fs.writeFileSync(indexPath, html, 'utf8');
+}
+
 export function buildAllBlogPages() {
   const posts = readPosts();
   ensureDir(BLOG_DIR);
@@ -784,6 +822,7 @@ export function buildAllBlogPages() {
   fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), renderArchivePage(posts), 'utf8');
   fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), buildSitemapXml(posts), 'utf8');
   fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), buildRobotsTxt(), 'utf8');
+  updateHomepageBlogCards(posts);
 
   console.log(`Built ${posts.length} static blog pages, blog/index.html, sitemap.xml, and robots.txt.`);
 }

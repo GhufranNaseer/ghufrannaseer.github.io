@@ -5,19 +5,19 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 
 const PROJECTS = [
-  { name: 'Quellume Nº 7 · WebGL Fragrance', img: '../assets/uiux/quellume.webp', url: '../showcase/quellume/index.html' },
-  { name: 'ZERO/KNOT Streetwear Drop UX', img: '../assets/uiux/zeroknot.webp', url: '../showcase/zeroknot/index.html' },
-  { name: 'Ivory & Oak · Dental Clinic UX', img: '../assets/uiux/dental.webp', url: '../showcase/dental/index.html' },
-  { name: 'Maison Ten · Nail Atelier Booking', img: '../assets/uiux/nails.webp', url: '../showcase/nails/index.html' },
-  { name: 'Casa Clara · Instant Quote UX', img: '../assets/uiux/cleaning.webp', url: '../showcase/cleaning/index.html' },
-  { name: 'Gold Chair · Grooming & Booking', img: '../assets/uiux/barber.webp', url: '../showcase/barber/index.html' },
-  { name: 'Pecan & Pour · Specialty Coffee', img: '../assets/uiux/coffee.webp', url: '../showcase/coffee/index.html' },
-  { name: 'Blue Norther · 3D Smart HVAC', img: '../assets/uiux/hvac.webp', url: '../showcase/hvac/index.html' },
-  { name: 'KILN Athletic Club · 3D Fitness', img: '../assets/uiux/gym.webp', url: '../showcase/gym/index.html' },
-  { name: 'Solenne Skin Atelier · 3D MedSpa', img: '../assets/uiux/medspa.webp', url: '../showcase/medspa/index.html' },
-  { name: 'HUSH Bathhouse & Spa', img: '../assets/uiux/spa.webp', url: '../showcase/spa/index.html' },
-  { name: 'Kore Glide 1 · 3D Footwear Launch', img: '../assets/uiux/kore.webp', url: '../showcase/kore/index.html' },
-  { name: 'Brim Cola · 3D Flavour Experience', img: '../assets/uiux/brim.webp', url: '../showcase/brim/index.html' },
+  { name: 'Quellume Nº 7 · WebGL Fragrance', img: '../assets/uiux/quellume.webp', url: '/showcase/quellume/' },
+  { name: 'ZERO/KNOT Streetwear Drop UX', img: '../assets/uiux/zeroknot.webp', url: '/showcase/zeroknot/' },
+  { name: 'Ivory & Oak · Dental Clinic UX', img: '../assets/uiux/dental.webp', url: '/showcase/dental/' },
+  { name: 'Maison Ten · Nail Atelier Booking', img: '../assets/uiux/nails.webp', url: '/showcase/nails/' },
+  { name: 'Casa Clara · Instant Quote UX', img: '../assets/uiux/cleaning.webp', url: '/showcase/cleaning/' },
+  { name: 'Gold Chair · Grooming & Booking', img: '../assets/uiux/barber.webp', url: '/showcase/barber/' },
+  { name: 'Pecan & Pour · Specialty Coffee', img: '../assets/uiux/coffee.webp', url: '/showcase/coffee/' },
+  { name: 'Blue Norther · 3D Smart HVAC', img: '../assets/uiux/hvac.webp', url: '/showcase/hvac/' },
+  { name: 'KILN Athletic Club · 3D Fitness', img: '../assets/uiux/gym.webp', url: '/showcase/gym/' },
+  { name: 'Solenne Skin Atelier · 3D MedSpa', img: '../assets/uiux/medspa.webp', url: '/showcase/medspa/' },
+  { name: 'HUSH Bathhouse & Spa', img: '../assets/uiux/spa.webp', url: '/showcase/spa/' },
+  { name: 'Kore Glide 1 · 3D Footwear Launch', img: '../assets/uiux/kore.webp', url: '/showcase/kore/' },
+  { name: 'Brim Cola · 3D Flavour Experience', img: '../assets/uiux/brim.webp', url: '/showcase/brim/' },
 ];
 
 const canvas = document.getElementById('ring');
