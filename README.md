@@ -4,7 +4,8 @@ A modern, responsive personal portfolio website showcasing Laravel development s
 
 ## 🌐 Live Demo
 
-The portfolio is deployed and accessible at: **[https://ghufrannaseer.github.io/](https://ghufrannaseer.github.io/)**
+- **Corporate Laravel & Systems Portfolio:** **[https://ghufrannaseer.github.io/](https://ghufrannaseer.github.io/)**
+- **3D & Brand UI/UX Studio (13 Live Demos):** **[https://ghufrannaseer.github.io/studio/](https://ghufrannaseer.github.io/studio/)**
 
 ---
 
